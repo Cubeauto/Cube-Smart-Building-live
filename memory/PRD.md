@@ -1,0 +1,29 @@
+# PRD — Cube Smart Building Group
+
+## Original problem statement
+Cube Smart Building Group Pty Ltd will provide smart building with all services ABB Free@home, Security, Networking and Energy solar and battey. Main focus will b modular Building https://gsmodular.com/single-double-storey-home/ from this site will be modular single and double story with Smart devices
+
+User choices: own homes (stock images until own photos), quote/enquiry form + online package builder + consultation booking, email alert + admin page, style = blend of dark high-tech / light architectural / bold corporate, contact & socials from cubeautomation.com.au, admin + alert email 101@cubeautomation.com.au.
+
+## Architecture
+- React (CRA) + framer-motion + lenis + Tailwind; FastAPI + MongoDB.
+- Auth: Emergent-managed Clerk; admin = verified email in ADMIN_EMAIL (cached in `admins` collection).
+- Email: Emergent managed email (Resend) — alert to ADMIN_EMAIL on every enquiry (background task).
+- API: POST /api/enquiries (public, rate-limited, kinds quote|build|booking), GET /api/me, GET /api/admin/enquiries, PATCH /api/admin/enquiries/{id}.
+
+## Personas
+- Home buyers anywhere in Australia looking for smart modular homes.
+- Cube admin/sales staff managing enquiries.
+
+## Implemented (2026-12-17)
+- Landing: kinetic masked hero + 3D tilt visual, marquee, homes showcase (single/double filter, 4 sample models), smart systems bento (interactive ABB scene demo), process timeline, package builder (home → free@home level → add-ons → contact), consultation booking + quote tabs, footer with contacts/socials.
+- Original SVG cube logo + favicon.
+- /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
+
+## Placeholders
+- Home model names/sizes/beds/modules and all photos are sample (lib/content.js).
+
+## Backlog
+- P1: Real Cube photos & floor plans; per-model detail pages with floor plans.
+- P1: Customer confirmation email after enquiry.
+- P2: Indicative price ranges in builder (needs real pricing); blog/case studies; SEO.

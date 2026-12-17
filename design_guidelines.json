@@ -1,0 +1,385 @@
+{
+  "brand_identity": {
+    "company_name": "Cube Smart Building Group Pty Ltd",
+    "short_brand": "CUBE Modular & Smart",
+    "product_lines": [
+      {
+        "series": "Cube Monolith Series",
+        "description": "Architectural single-storey precision-built modules with fully integrated ABB free@home and high-yield rooftop solar arrays."
+      },
+      {
+        "series": "Cube Apex Duplex & Multi-Storey",
+        "description": "Double-storey modular structural cantilever homes engineered for rapid crane-in deployment and whole-premise automated energy & security."
+      }
+    ],
+    "tagline": "Next-Gen Precision Modular Homes with Native ABB Intelligence",
+    "contact_info": {
+      "phone": "1300 991 272",
+      "phone_badge": "24HR / 7 Days Nationwide Assistance",
+      "email": "101@cubeautomation.com.au",
+      "office_hours": "Mon-Fri 8:00 AM - 5:00 PM AEST",
+      "coverage": "Australia-Wide Delivery & Engineering Commissioning"
+    },
+    "style_synthesis": "High-Tech Obsidian Core (Dark) blended seamlessly into crisp Architectural Sand & Chalk modules (Light) with Bold Structural Swiss Monospace & Serif typography (Corporate Authority).",
+    "original_logo_spec": "Geometric isometric wireframe cube with electric cyan/amber focal node, rendering pure SVG at vector scale without external raster dependencies."
+  },
+  "typography": {
+    "pairing_philosophy": "Swiss Brutalist & Architectural Precision: Outfit / Syne Display for Headings, JetBrains Mono for Technical Specs & telemetry, Plus Jakarta Sans / Inter for body legibility.",
+    "google_fonts_import": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+    "heading_font": "'Outfit', -apple-system, sans-serif",
+    "mono_font": "'JetBrains Mono', monospace",
+    "body_font": "'Plus Jakarta Sans', -apple-system, sans-serif",
+    "scale": {
+      "hero_h1": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none",
+      "section_h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight",
+      "subsection_h3": "text-xl sm:text-2xl font-semibold tracking-tight",
+      "card_h4": "text-lg sm:text-xl font-medium",
+      "specs_label": "text-xs font-mono uppercase tracking-[0.2em]",
+      "body": "text-sm sm:text-base leading-relaxed text-muted-foreground"
+    }
+  },
+  "colors": {
+    "palette_name": "Obsidian Kinetic & Architectural Sand",
+    "theme_strategy": "Hybrid: High-tech dark kinetic canvas in Hero, Process & Smart Bento, alternating into pristine warm architectural off-white in Floorplans & Configurator with high contrast dark cards.",
+    "tokens": {
+      "background_dark": "#0B0D11",
+      "surface_dark": "#12161E",
+      "surface_dark_highlight": "#19202D",
+      "background_light": "#F8F9FA",
+      "surface_light": "#FFFFFF",
+      "text_light_primary": "#0F172A",
+      "text_light_muted": "#475569",
+      "text_dark_primary": "#F1F5F9",
+      "text_dark_muted": "#94A3B8",
+      "accent_cyan": "#06B6D4",
+      "accent_amber": "#F59E0B",
+      "accent_emerald": "#10B981",
+      "border_dark": "rgba(255, 255, 255, 0.08)",
+      "border_dark_hover": "rgba(6, 182, 212, 0.4)",
+      "border_light": "rgba(15, 23, 42, 0.08)"
+    }
+  },
+  "image_urls": {
+    "hero_modular": {
+      "url": "https://images.unsplash.com/photo-1706164971302-e30c0640cc3b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBtb2R1bGFyJTIwcHJlZmFiJTIwaG9tZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc5NzUwNTkyN3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "Cube Modular Luxury Single and Multi-Module Pavilion Villa",
+      "category": "Hero Showcase / Modular Architecture",
+      "context": "Main hero background or 3D card tilt view highlighting modern steel-frame architectural design"
+    },
+    "single_storey_model_1": {
+      "url": "https://images.unsplash.com/photo-1712924833046-1c54abac2840?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBtb2R1bGFyJTIwcHJlZmFiJTIwaG9tZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc5NzUwNTkyN3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "Cube Single Storey Modular Retreat Studio / 2 Bed Villa",
+      "category": "Modular Model Showcase - Single Storey",
+      "context": "Model: Cube Mono-60 (Compact 1-2 Bed Studio/Retreat, 60m², rapid 10-day build)"
+    },
+    "single_storey_model_2": {
+      "url": "https://images.unsplash.com/photo-1726471809607-b7f016a1696e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBtb2R1bGFyJTIwcHJlZmFiJTIwaG9tZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc5NzUwNTkyN3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "Cube Single Storey Courtyard Residence 3 Bed",
+      "category": "Modular Model Showcase - Single Storey Large",
+      "context": "Model: Cube Mono-120 (3 Bed, 2 Bath Luxury Pavilion, 120m², Factory Fabricated)"
+    },
+    "double_storey_model_1": {
+      "url": "https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBkb3VibGUlMjBzdG9yZXklMjBtb2Rlcm4lMjBob3VzZSUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3OTc1MDU5Mjd8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Cube Apex Multi-Storey Modular Architectural Residence",
+      "category": "Modular Model Showcase - Double Storey",
+      "context": "Model: Cube Apex-220 (4 Bed, 3 Bath, Double Storey Stacked Cantilever, 220m²)"
+    },
+    "double_storey_model_2": {
+      "url": "https://images.unsplash.com/photo-1723110994499-df46435aa4b3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBkb3VibGUlMjBzdG9yZXklMjBtb2Rlcm4lMjBob3VzZSUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3OTc1MDU5Mjd8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Cube Duplex Executive Double Storey Smart Home",
+      "category": "Modular Model Showcase - Double Storey Executive",
+      "context": "Model: Cube Apex-280 Dual Living (5 Bed, 4 Bath, Dual Lock-up Smart Security, 280m²)"
+    },
+    "smart_solar_battery": {
+      "url": "https://images.unsplash.com/photo-1605980413988-9ff24c537935?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwyfHxzbWFydCUyMGhvbWUlMjBhdXRvbWF0aW9uJTIwdG91Y2hzY3JlZW4lMjBzZWN1cml0eSUyMHNvbGFyfGVufDB8fHx8MTc5NzUwNTkyN3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "Integrated Smart Solar and Storage Roofing on Cube Modular Homes",
+      "category": "Services Bento / Energy Ecosystem",
+      "context": "Highlighting 10kW - 25kW high efficiency black PV modules + lithium battery backup"
+    }
+  },
+  "modules_and_specs_data": [
+    {
+      "id": "mono-60",
+      "type": "single",
+      "name": "Cube Monolith 60",
+      "tagline": "The Minimalist Eco-Villa or Executive Secondary Dwelling",
+      "area": "62 m²",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "build_time": "12 Days Factory Assembly",
+      "base_price_aud": 185000,
+      "smart_tier": "ABB free@home Essential",
+      "image": "https://images.unsplash.com/photo-1712924833046-1c54abac2840?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBtb2R1bGFyJTIwcHJlZmFiJTIwaG9tZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc5NzUwNTkyN3ww&ixlib=rb-4.1.0&q=85",
+      "dimensions": "14.2m x 4.5m single module",
+      "features": ["Engineered steel portal frame", "Double glazed acoustic glass", "ABB 7-inch touch panel", "6.6kW PV ready"]
+    },
+    {
+      "id": "mono-120",
+      "type": "single",
+      "name": "Cube Monolith 120",
+      "tagline": "Contemporary Expansive Single-Storey Family Home",
+      "area": "128 m²",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "build_time": "18 Days Factory Assembly",
+      "base_price_aud": 298000,
+      "smart_tier": "ABB free@home Advanced + Energy Sync",
+      "image": "https://images.unsplash.com/photo-1726471809607-b7f016a1696e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBtb2R1bGFyJTIwcHJlZmFiJTIwaG9tZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc5NzUwNTkyN3ww&ixlib=rb-4.1.0&q=85",
+      "dimensions": "Dual interconnected 15m modules with internal courtyard",
+      "features": ["Spacious master suite", "Integrated ABB climate zoning", "Smart door lock with intercom", "10kW Solar + 13.5kWh battery ready"]
+    },
+    {
+      "id": "apex-220",
+      "type": "double",
+      "name": "Cube Apex 220",
+      "tagline": "Architectural Double-Storey Cantilevered Masterpiece",
+      "area": "224 m²",
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "build_time": "26 Days Factory Assembly",
+      "base_price_aud": 475000,
+      "smart_tier": "ABB free@home Enterprise Automation",
+      "image": "https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBkb3VibGUlMjBzdG9yZXklMjBtb2Rlcm4lMjBob3VzZSUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3OTc1MDU5Mjd8MA&ixlib=rb-4.1.0&q=85",
+      "dimensions": "Four precision stacked steel modules with suspended terrace",
+      "features": ["Multi-level climate zoning", "Hikvision/ABB perimeter security AI", "Structured Gigabit mesh networking", "EV Charger 22kW fast-port"]
+    },
+    {
+      "id": "apex-280",
+      "type": "double",
+      "name": "Cube Apex 280 Dual Living",
+      "tagline": "Palatial Multi-Generational High-Yield Double Storey",
+      "area": "285 m²",
+      "bedrooms": 5,
+      "bathrooms": 4,
+      "build_time": "32 Days Factory Assembly",
+      "base_price_aud": 585000,
+      "smart_tier": "Full Autonomous Building OS",
+      "image": "https://images.unsplash.com/photo-1723110994499-df46435aa4b3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBkb3VibGUlMjBzdG9yZXklMjBtb2Rlcm4lMjBob3VzZSUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3OTc1MDU5Mjd8MA&ixlib=rb-4.1.0&q=85",
+      "dimensions": "Configurable dual-entry floorplan with acoustic isolation core",
+      "features": ["Dual ABB master control stations", "Dual battery storage with microgrid failover", "Biometric access gates", "Central server rack rackmount networking"]
+    }
+  ],
+  "smart_services_bento": [
+    {
+      "id": "abb-free-at-home",
+      "title": "ABB free@home® Automation",
+      "badge": "Core Intelligence",
+      "icon": "Cpu",
+      "highlights": [
+        "Capacitive glass touch displays in every zone",
+        "Geofencing & automated away/arrive scenes",
+        "Blind & motorized louver solar tracking",
+        "iOS & Android encrypted remote control"
+      ],
+      "quote_addon_price": 8500
+    },
+    {
+      "id": "security-cctv",
+      "title": "Military-Grade Security & Intercom",
+      "badge": "Zero Blindspots",
+      "icon": "ShieldCheck",
+      "highlights": [
+        "4K AI perimeter detection cameras",
+        "Smart video door station with remote gate release",
+        "Multi-zone anti-intrusion sensors",
+        "Direct 24/7 Australian monitoring linkage"
+      ],
+      "quote_addon_price": 6200
+    },
+    {
+      "id": "gigabit-networking",
+      "title": "Enterprise Networking & Wi-Fi 7",
+      "badge": "100% Signal Guarantee",
+      "icon": "Wifi",
+      "highlights": [
+        "Cat6A shielded infrastructure to all modules",
+        "Ceiling-recessed PoE Wi-Fi 7 mesh access points",
+        "Lockable central AV & network wall rack",
+        "Pre-wired Starlink & NBN fiber bypass"
+      ],
+      "quote_addon_price": 4400
+    },
+    {
+      "id": "solar-energy-storage",
+      "title": "Solar Energy & High-Density Battery",
+      "badge": "Off-Grid Capable",
+      "icon": "SunMedium",
+      "highlights": [
+        "Tier-1 all-black integrated rooftop solar arrays",
+        "Modular 10kWh to 28kWh lithium iron phosphate storage",
+        "ABB dynamic load management & export limiter",
+        "Full blackout protection seamless transfer switch"
+      ],
+      "quote_addon_price": 14900
+    },
+    {
+      "id": "ev-fast-charging",
+      "title": "ABB Terra AC EV Fast Charger",
+      "badge": "Clean Mobility",
+      "icon": "Zap",
+      "highlights": [
+        "22kW high-speed smart electric vehicle charging",
+        "Solar solar-divert mode (charge on free sunshine)",
+        "RFID authentication & dynamic load balancing"
+      ],
+      "quote_addon_price": 2800
+    }
+  ],
+  "factory_process_timeline": [
+    {
+      "step": "01",
+      "phase": "BIM Modeling & Custom Engineering",
+      "duration": "Days 1 - 5",
+      "detail": "Every structural steel beam, ABB bus wire, and plumbing trunk is precision 3D-modeled to 0.5mm tolerances prior to fabrication cutting."
+    },
+    {
+      "step": "02",
+      "phase": "Precision Factory Production (90% Completed)",
+      "duration": "~10 Days / Module",
+      "detail": "Built indoors in climate-controlled conditions. Frame, insulation, ABB free@home wiring looms, luxury cabinetry, and tiling installed without weather delays."
+    },
+    {
+      "step": "03",
+      "phase": "Factory Pre-Commissioning & Quality Audit",
+      "duration": "Days 16 - 20",
+      "detail": "Every ABB sensor, circuit breaker, inverter, and smart water valve is stress-tested on factory power before modules leave the cleanroom bay."
+    },
+    {
+      "step": "04",
+      "phase": "Australia-Wide Transport & Crane-In",
+      "duration": "48 - 72 Hours on Site",
+      "detail": "Heavy-lift cranes hoist modules onto engineered screw piles or concrete footings. Inter-module structural locks and smart bus connectors clip in seamlessly."
+    },
+    {
+      "step": "05",
+      "phase": "Occupancy Handover & App Setup",
+      "duration": "Day 25 Handover",
+      "detail": "Cube engineers conduct on-site walk-through, personalizing ABB automation scenes, solar battery priorities, and security alerts on the owner's devices."
+    }
+  ],
+  "page_sections_architecture": [
+    {
+      "section_id": "top_status_ribbon",
+      "type": "Dark Architectural Ribbon",
+      "features": "Direct phone 1300 991 272 (24HR/7 Days) clickable, Email 101@cubeautomation.com.au, Mon-Fri 8am-5pm indicator badge, Nationwide Deployment notice"
+    },
+    {
+      "section_id": "navigation",
+      "type": "Crystal Glass Sticky Nav (backdrop-blur-xl bg-[#0B0D11]/85 border-b border-white/10)",
+      "links": [
+        {"name": "Modular Homes", "href": "#modular-models"},
+        {"name": "Smart Ecosystem", "href": "#smart-services"},
+        {"name": "Factory Process", "href": "#factory-process"},
+        {"name": "Configurator", "href": "#package-configurator"},
+        {"name": "Consultation", "href": "#consultation-booking"},
+        {"name": "Client Portal", "href": "/admin"}
+      ],
+      "cta": {"label": "Design Your Cube", "target": "#package-configurator"}
+    },
+    {
+      "section_id": "hero_kinetic",
+      "type": "Cinematic Asymmetric Tech & Architecture Hero",
+      "headline": "Modular Architecture Engineered for the Smart Era",
+      "subheadline": "Precision factory-crafted single and double storey residences with built-in ABB free@home®, industrial cybersecurity, and infinite clean solar power. Delivered anywhere in Australia in weeks, not years.",
+      "metrics": [
+        {"value": "90%", "label": "Built in Factory"},
+        {"value": "10 Days", "label": "Per Module Cycle"},
+        {"value": "100%", "label": "ABB Native Wired"},
+        {"value": "NatHERS 8.5+", "label": "Thermal Rating"}
+      ]
+    },
+    {
+      "section_id": "editorial_marquee",
+      "type": "Subtle Living Ribbon (react-fast-marquee)",
+      "content": "ABB FREE@HOME® NATIVE INTEGRATION • FACTORY-BUILT MODULAR HOMES • AUSTRALIA-WIDE FREIGHT & INSTALL • HIGH-DENSITY SOLAR BATTERY • 4K AI CCTV & BIOMETRICS • RAPID 10-DAY MODULE CYCLE • 25-YEAR STRUCTURAL GUARANTEE"
+    },
+    {
+      "section_id": "modular_homes_showcase",
+      "type": "Interactive Tabbed Grid (Single Storey vs Double Storey)",
+      "interactive_tabs": ["All Architecture", "Single Storey Residences", "Double Storey Cantilever"],
+      "card_specs": "Model area, bedroom count, estimated crane-in duration, ABB tier, floorplan preview trigger, instant 'Configure This Model' button"
+    },
+    {
+      "section_id": "smart_services_bento",
+      "type": "Tetris Bento Grid (Mode A) with interactive feature accordions",
+      "features": "ABB automation demo simulator with lighting/blinds/scenes toggle, Solar & Battery real-time consumption graph with Recharts, Security live feed mockup"
+    },
+    {
+      "section_id": "factory_process_timeline",
+      "type": "Industrial Blueprint Visualizer",
+      "highlights": "Visual timeline of 90% factory assembly vs traditional sluggish building sites"
+    },
+    {
+      "section_id": "package_configurator",
+      "type": "High-Conversion Interactive Multi-Step Builder",
+      "steps": [
+        "1. Select Architectural Model (Mono-60, Mono-120, Apex-220, Apex-280)",
+        "2. Choose Smart Automation Package (Standard, ABB Advanced, ABB Enterprise)",
+        "3. Configure Energy & Mobility (Solar, Battery, 22kW EV Charger)",
+        "4. Choose Security Tier (Standard AI CCTV, Comprehensive Biometric)",
+        "5. Live Price & Delivery Estimator + Direct Quote Submission to Backend /admin"
+      ]
+    },
+    {
+      "section_id": "consultation_and_quote_forms",
+      "type": "Dual Purpose Form with Date-Picker for Booking",
+      "specs": "Enquiry & Quotation modal/section, booking preferred date & time slots, location in Australia"
+    },
+    {
+      "section_id": "admin_dashboard_clerk",
+      "type": "Fullstack Admin Console (/admin)",
+      "features": "Protected view for Cube management with simulated/Clerk-ready authentication, listing Enquiries, Custom Builds from Configurator, and Consultation Bookings with Status Toggles ('New', 'Contacted', 'Engineering Review', 'Contract Sent', 'Completed'), CSV export, and metric counters."
+    },
+    {
+      "section_id": "footer",
+      "type": "Massive Architectural Contrast Footer",
+      "specs": "Large CUBE typography, Australian phone 1300 991 272, email, license numbers, terms, and site index"
+    }
+  ],
+  "accessibility_and_testing": {
+    "data_testids_required": [
+      "nav-brand-logo",
+      "nav-link-modular-models",
+      "nav-link-smart-services",
+      "nav-link-factory-process",
+      "nav-link-package-configurator",
+      "nav-link-consultation",
+      "nav-link-admin",
+      "hero-cta-configure",
+      "hero-cta-call",
+      "filter-tab-all",
+      "filter-tab-single",
+      "filter-tab-double",
+      "model-card-mono-60",
+      "model-card-mono-120",
+      "model-card-apex-220",
+      "model-card-apex-280",
+      "configurator-step-model-select",
+      "configurator-step-smart-select",
+      "configurator-step-energy-select",
+      "configurator-total-price-display",
+      "configurator-submit-button",
+      "quote-form-name-input",
+      "quote-form-email-input",
+      "quote-form-phone-input",
+      "quote-form-location-input",
+      "quote-form-submit-button",
+      "booking-form-date-picker",
+      "booking-form-time-select",
+      "booking-form-submit-button",
+      "admin-status-filter",
+      "admin-enquiry-row-status-select",
+      "admin-export-csv-button"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Read this file thoroughly before writing frontend components in /app/frontend/src.",
+    "Implement the entire project using clean React JSX (.js/.jsx files) with Tailwind CSS and pre-installed Lucide icons, Framer Motion, Lenis, Sonner, and Recharts.",
+    "Create an original modern vector SVG logo mark for Cube Smart Building Group Pty Ltd, featuring an isometric precision cube with smart automation interconnect dots. Export and embed it as an SVG component and as a favicon.",
+    "Ensure both Light architectural sections and Dark high-tech sections harmonize without jarring clashes, maintaining high APCA contrast.",
+    "Make the Configurator fully operational: updating selections dynamically updates the summary card with real-time Australian Dollar (AUD) totals, and submitting posts to the backend API (`/api/quotes` and `/api/bookings`).",
+    "Provide an operational Admin Dashboard accessible at `/admin` (with quick admin bypass / password or demo auth) that displays live quotes, configured builds, and booked site consultations with status changers.",
+    "All interactive elements must carry the exact data-testid attributes listed in accessibility_and_testing.",
+    "Never use raw external AI slop gradients. Use 1px subtle borders, crisp glassmorphism with backdrop filters, and generous spacing (p-8 to p-16)."
+  ]
+}

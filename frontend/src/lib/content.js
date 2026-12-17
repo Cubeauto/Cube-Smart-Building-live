@@ -1,0 +1,90 @@
+export const CONTACT = {
+  company: "Cube Smart Building Group Pty Ltd",
+  phone: "1300 991 272",
+  phoneHref: "tel:1300991272",
+  phoneNote: "24HR / 7 Days",
+  email: "101@cubeautomation.com.au",
+  hours: "Mon – Fri: 8:00 am – 5:00 pm",
+  coverage: "Australia-wide",
+  socials: [
+    { id: "facebook", label: "Facebook", href: "https://www.facebook.com/Cubeautomation/" },
+    { id: "instagram", label: "Instagram", href: "https://www.instagram.com/cubeautomation/" },
+    { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/cubeautomation/" },
+    { id: "youtube", label: "YouTube", href: "https://www.youtube.com/channel/UCP3usfbmryh-TWZqV0awlaQ" },
+  ],
+};
+
+export const IMG = {
+  hero: "https://images.unsplash.com/photo-1706164971302-e30c0640cc3b?crop=entropy&cs=srgb&fm=jpg&q=85&w=1800",
+  night: "https://images.unsplash.com/photo-1657346088167-b982455bf29a?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
+  panel: "https://images.pexels.com/photos/16423104/pexels-photo-16423104.jpeg?auto=compress&cs=tinysrgb&w=1200",
+  cctv: "https://images.pexels.com/photos/207574/pexels-photo-207574.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  solar: "https://images.unsplash.com/photo-1605980413988-9ff24c537935?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+  crane: "https://images.unsplash.com/photo-1686358244570-631340cbbd22?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+};
+
+// Sample homes: sizes and layouts are placeholders until Cube supplies its own plans and photos.
+export const HOMES = [
+  {
+    id: "monolith-60", storeys: "single", series: "Monolith", name: "Monolith 60",
+    tagline: "Compact single-storey retreat or secondary dwelling",
+    area: "62 m²", beds: 2, baths: 1, modules: 2,
+    image: "https://images.unsplash.com/photo-1712924833046-1c54abac2840?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+  },
+  {
+    id: "monolith-120", storeys: "single", series: "Monolith", name: "Monolith 120",
+    tagline: "Contemporary single-storey family home",
+    area: "128 m²", beds: 3, baths: 2, modules: 4,
+    image: "https://images.unsplash.com/photo-1726471809607-b7f016a1696e?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+  },
+  {
+    id: "apex-220", storeys: "double", series: "Apex", name: "Apex 220",
+    tagline: "Double-storey home with stacked modules and terrace",
+    area: "224 m²", beds: 4, baths: 3, modules: 8,
+    image: "https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+  },
+  {
+    id: "apex-280", storeys: "double", series: "Apex", name: "Apex 280 Dual Living",
+    tagline: "Double-storey home with dual-living layout",
+    area: "285 m²", beds: 5, baths: 4, modules: 10,
+    image: "https://images.unsplash.com/photo-1723110994499-df46435aa4b3?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+  },
+];
+
+export const AUTOMATION = [
+  { id: "essentials", name: "free@home Essentials", detail: "Smart lighting, switches and scenes for the main living areas, controlled from the app." },
+  { id: "advanced", name: "free@home Advanced", detail: "Whole-home lighting, blinds, climate and scenes with a wall touch panel." },
+  { id: "whole-home", name: "free@home Whole Home", detail: "Every room automated, plus energy, security and intercom tied into one system." },
+];
+
+export const ADDONS = [
+  { id: "security", name: "Security & CCTV", detail: "Alarm, cameras and remote alerts" },
+  { id: "intercom", name: "Intercom & access control", detail: "Video door station and smart locks" },
+  { id: "networking", name: "Networking & Wi-Fi", detail: "Data cabling, rack and whole-home Wi-Fi" },
+  { id: "solar", name: "Solar power", detail: "Rooftop solar system sized to the home" },
+  { id: "battery", name: "Home battery", detail: "Store solar for night use and backup" },
+  { id: "ev", name: "EV charger", detail: "ABB home EV charging" },
+];
+
+export const SERVICES = [
+  { id: "abb", title: "ABB free@home", tag: "Automation" },
+  { id: "security", title: "Security", tag: "CCTV · Alarm · Intercom · Access" },
+  { id: "networking", title: "Networking", tag: "Data · Wi-Fi · Rack" },
+  { id: "energy", title: "Solar + Battery", tag: "Energy" },
+  { id: "ev", title: "EV Charging", tag: "ABB Terra" },
+];
+
+export const PROCESS = [
+  { n: "01", title: "Choose & design", text: "Pick a single or double storey home, then choose the smart packages, finishes and layout that suit how you live." },
+  { n: "02", title: "Built in the factory", text: "Up to 90% of the build happens indoors: frame, finishes, plumbing, electrical and fittings. Around 10 days per module." },
+  { n: "03", title: "Smart pre-wired", text: "ABB free@home, security, data cabling and solar-ready wiring go in while the modules are still in the factory." },
+  { n: "04", title: "Delivered & craned in", text: "Modules travel to your site anywhere in Australia, are lifted onto the foundation and locked together." },
+  { n: "05", title: "Handover & app setup", text: "Our team commissions every system and sets up scenes, alerts and energy settings on your phone." },
+];
+
+export const MARQUEE = [
+  "ABB free@home", "Single storey", "Double storey", "Security & CCTV", "Networking",
+  "Solar + Battery", "EV charging", "Factory-built", "Australia-wide",
+];
+
+export const TIMES = ["8:00 am", "9:00 am", "10:00 am", "11:00 am", "1:00 pm", "2:00 pm", "3:00 pm", "4:00 pm"];

@@ -1,0 +1,83 @@
+import { Check } from "lucide-react";
+import { HOMES, AUTOMATION, ADDONS } from "../../lib/content";
+import { Reveal, Eyebrow } from "./Reveal";
+import { ContactForm } from "./ContactForm";
+
+const Step = ({ n, title, children, testid }) => (
+  <div data-testid={testid} className="border-t border-white/10 pt-8">
+    <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Step {n}</p>
+    <h3 className="font-display mt-2 text-2xl font-bold text-white">{title}</h3>
+    <div className="mt-6">{children}</div>
+  </div>
+);
+
+const Option = ({ active, onClick, title, detail, testid }) => (
+  <button type="button" data-testid={testid} onClick={onClick}
+    className={`relative w-full rounded-2xl border p-5 text-left transition-[border-color,background-color] duration-300 ${active ? "border-cyan-400 bg-cyan-400/10" : "border-white/10 bg-[#12161E] hover:border-white/30"}`}>
+    <span className={`absolute right-4 top-4 flex h-5 w-5 items-center justify-center rounded-full border ${active ? "border-cyan-400 bg-cyan-400 text-[#0B0D11]" : "border-white/25"}`}>{active && <Check className="h-3 w-3" />}</span>
+    <span className="block pr-8 font-semibold text-white">{title}</span>
+    <span className="mt-1 block text-sm text-slate-300">{detail}</span>
+  </button>
+);
+
+const Summary = ({ home, auto, addons }) => (
+  <div data-testid="builder-summary" className="rounded-[24px] border border-white/10 bg-[#12161E] p-7">
+    <p className="font-mono text-xs uppercase tracking-[0.2em] text-slate-400">Your package</p>
+    {home && <img src={home.image} alt={home.name} className="mt-5 aspect-[16/10] w-full rounded-xl object-cover" />}
+    <dl className="mt-6 space-y-4 text-sm">
+      <div><dt className="text-slate-400">Home</dt><dd data-testid="summary-home" className="mt-1 font-display text-xl font-bold text-white">{home ? home.name : "Not selected"}</dd>
+        {home && <dd className="text-slate-300">{home.storeys === "single" ? "Single" : "Double"} storey · {home.area} · {home.beds} bed</dd>}</div>
+      <div><dt className="text-slate-400">Automation</dt><dd data-testid="summary-automation" className="mt-1 text-white">{auto?.name ?? "Not selected"}</dd></div>
+      <div><dt className="text-slate-400">Add-ons</dt>
+        <dd data-testid="summary-addons" className="mt-2 flex flex-wrap gap-2">
+          {addons.length ? addons.map((a) => <span key={a} className="rounded-full border border-white/15 px-3 py-1 text-xs text-slate-200">{a}</span>) : <span className="text-slate-300">None yet</span>}
+        </dd></div>
+    </dl>
+    <p className="mt-6 border-t border-white/10 pt-5 text-xs leading-relaxed text-slate-400">Pricing depends on your site, finishes and system sizes. We'll send a written quote for this package.</p>
+  </div>
+);
+
+export const Builder = ({ state, setState }) => {
+  const { homeId, autoId, addons } = state;
+  const home = HOMES.find((h) => h.id === homeId);
+  const auto = AUTOMATION.find((a) => a.id === autoId);
+  const addonNames = ADDONS.filter((a) => addons.includes(a.id)).map((a) => a.name);
+  const toggle = (id) => setState({ ...state, addons: addons.includes(id) ? addons.filter((x) => x !== id) : [...addons, id] });
+
+  return (
+    <section id="builder" data-testid="builder-section" className="grain relative bg-[#0B0D11] py-24 text-white lg:py-36">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <Reveal>
+          <Eyebrow>04 — Build your package</Eyebrow>
+          <h2 className="font-display mt-6 max-w-4xl text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl lg:text-6xl">Pick a home. Add the brains. <span className="text-stroke">Get a quote.</span></h2>
+        </Reveal>
+        <div className="mt-16 grid gap-12 lg:grid-cols-12">
+          <div className="space-y-12 lg:col-span-7">
+            <Step n="1" title="Choose your home" testid="configurator-step-model-select">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {HOMES.map((h) => <Option key={h.id} testid={`builder-home-${h.id}`} active={homeId === h.id} onClick={() => setState({ ...state, homeId: h.id })} title={h.name} detail={`${h.storeys === "single" ? "Single" : "Double"} storey · ${h.area} · ${h.beds} bed`} />)}
+              </div>
+            </Step>
+            <Step n="2" title="ABB free@home level" testid="configurator-step-smart-select">
+              <div className="grid gap-3">
+                {AUTOMATION.map((a) => <Option key={a.id} testid={`builder-auto-${a.id}`} active={autoId === a.id} onClick={() => setState({ ...state, autoId: a.id })} title={a.name} detail={a.detail} />)}
+              </div>
+            </Step>
+            <Step n="3" title="Security, network & energy" testid="configurator-step-energy-select">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {ADDONS.map((a) => <Option key={a.id} testid={`builder-addon-${a.id}`} active={addons.includes(a.id)} onClick={() => toggle(a.id)} title={a.name} detail={a.detail} />)}
+              </div>
+            </Step>
+            <Step n="4" title="Where should we send your quote?" testid="configurator-step-details">
+              <ContactForm dark kind="build" prefix="builder" submitLabel="Request my package quote" disabled={!home}
+                extra={{ home_model: home?.name ?? "", storeys: home?.storeys ?? "", automation: auto?.name ?? "", addons: addonNames }}>
+                {!home && <p data-testid="builder-select-home-hint" className="text-sm text-amber-400">Choose a home in step 1 to continue.</p>}
+              </ContactForm>
+            </Step>
+          </div>
+          <div className="lg:col-span-5"><div className="lg:sticky lg:top-28"><Summary home={home} auto={auto} addons={addonNames} /></div></div>
+        </div>
+      </div>
+    </section>
+  );
+};
