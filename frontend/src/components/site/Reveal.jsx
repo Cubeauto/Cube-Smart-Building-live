@@ -13,7 +13,7 @@ export const Reveal = ({ children, delay = 0, className = "", y = 28 }) => (
 );
 
 export const Eyebrow = ({ children, light = false }) => (
-  <p className={`font-mono text-xs uppercase tracking-[0.24em] ${light ? "text-cyan-700" : "text-cyan-400"}`}>
+  <p className={`font-mono text-xs uppercase tracking-[0.24em] text-[#9A5220]`}>
     <span className="mr-3 inline-block h-px w-8 align-middle bg-current" />
     {children}
   </p>

@@ -1,12 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ClerkProvider } from "@clerk/react";
-import { dark } from "@clerk/ui/themes";
 
 const appearance = {
-  theme: dark,
-  variables: { colorPrimary: "#06B6D4", colorBackground: "#13305A", fontFamily: "'Plus Jakarta Sans', sans-serif", borderRadius: "0.9rem" },
-  captcha: { theme: "dark" },
+  variables: { colorPrimary: "#B0602A", colorBackground: "#FFFFFF", colorForeground: "#2B2620", fontFamily: "'Plus Jakarta Sans', sans-serif", borderRadius: "0.9rem" },
 };
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -31,7 +28,7 @@ export default function ClerkAuthProvider({ children }) {
     return () => { cancelled = true; };
   }, []);
 
-  if (unavailable) return <p style={{ padding: 24, color: "#F1F5F9" }}>Sign-in is unavailable right now. Refresh the page to try again.</p>;
+  if (unavailable) return <p style={{ padding: 24, color: "#2B2620" }}>Sign-in is unavailable right now. Refresh the page to try again.</p>;
   if (!config) return null;
   return (
     <ClerkProvider

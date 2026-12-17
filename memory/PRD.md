@@ -20,6 +20,9 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Original SVG cube logo + favicon.
 - /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
 
+## Iteration 3 (2026-12-17)
+- Whole site re-themed to warm architectural white: base #FAF7F2, sand #F1EBE1, stone #E6DFD3, ink #2B2620, timber accent #B0602A (text #9A5220). Logo recoloured timber + charcoal; favicon updated. Clerk + toasts light theme.
+
 ## Iteration 2 (2026-12-17)
 - Palette changed from black to deep navy (#0A1F3D / #13305A) with cyan accents.
 - User's own CUBE logo (background removed) in nav/footer/auth; favicon from its CB mark.

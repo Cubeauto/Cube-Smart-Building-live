@@ -7,10 +7,11 @@ body {
     font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background: #0a1f3d;
+    background: #faf7f2;
+    color: #2b2620;
 }
 
-::selection { background: #06b6d4; color: #0a1f3d; }
+::selection { background: #b0602a; color: #ffffff; }
 
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -48,16 +49,16 @@ html.lenis, html.lenis body { height: auto; }
 @layer utilities {
     .font-display { font-family: "Outfit", sans-serif; }
     .font-mono { font-family: "JetBrains Mono", monospace; }
-    .text-stroke { color: transparent; -webkit-text-stroke: 1.5px #06b6d4; }
-    .glass { background: rgba(19, 48, 90, 0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); }
-    .spotlight { background: radial-gradient(120% 80% at 70% 10%, transparent 30%, rgba(10, 31, 61, 0.75) 100%); }
+    .text-stroke { color: transparent; -webkit-text-stroke: 1.5px #b0602a; }
+    .glass { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(43, 38, 32, 0.1); box-shadow: 0 18px 40px -20px rgba(43,38,32,.35); }
+    .spotlight { background: linear-gradient(to top, rgba(43, 38, 32, 0.55), transparent 40%); }
     .blueprint {
-        background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+        background-image: linear-gradient(rgba(43,38,32,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(43,38,32,0.05) 1px, transparent 1px);
         background-size: 64px 64px;
         mask-image: radial-gradient(ellipse at 30% 30%, #000 30%, transparent 75%);
     }
     .grain::after {
-        content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06; z-index: 1;
+        content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.035; z-index: 1;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
     .grain > * { position: relative; z-index: 2; }
@@ -65,33 +66,33 @@ html.lenis, html.lenis body { height: auto; }
 
 @layer components {
     .btn-primary {
-        @apply inline-flex items-center gap-2 rounded-full bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#0A1F3D];
+        @apply inline-flex items-center gap-2 rounded-full bg-[#B0602A] px-6 py-3 text-sm font-semibold text-white;
         transition: background-color .3s, transform .3s;
     }
-    .btn-primary:hover { background-color: #F59E0B; transform: translateY(-2px); }
+    .btn-primary:hover { background-color: #8E4A1C; transform: translateY(-2px); }
     .btn-dark {
-        @apply inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white;
+        @apply inline-flex items-center gap-2 rounded-full bg-[#2B2620] px-6 py-3 text-sm font-semibold text-white;
         transition: background-color .3s, transform .3s;
     }
-    .btn-dark:hover { background-color: #0e7490; transform: translateY(-2px); }
+    .btn-dark:hover { background-color: #B0602A; transform: translateY(-2px); }
     .btn-ghost {
-        @apply inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white;
+        @apply inline-flex items-center gap-2 rounded-full border border-[#2B2620]/25 px-6 py-3 text-sm font-semibold text-[#2B2620];
         transition: border-color .3s, background-color .3s;
     }
-    .btn-ghost:hover { border-color: #06b6d4; background-color: rgba(6,182,212,0.08); }
+    .btn-ghost:hover { border-color: #b0602a; background-color: rgba(176,96,42,0.08); }
     .field-light {
-        @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 outline-none;
+        @apply w-full rounded-xl border border-[#2B2620]/20 bg-white px-4 py-3 text-base text-[#2B2620] outline-none;
         transition: border-color .2s, box-shadow .2s;
     }
-    .field-light:focus { border-color: #0e7490; box-shadow: 0 0 0 3px rgba(6,182,212,.18); }
+    .field-light:focus { border-color: #b0602a; box-shadow: 0 0 0 3px rgba(176,96,42,.18); }
     .field-dark {
-        @apply w-full rounded-xl border border-white/15 bg-[#0A1F3D] px-4 py-3 text-base text-white outline-none;
+        @apply w-full rounded-xl border border-[#2B2620]/20 bg-white px-4 py-3 text-base text-[#2B2620] outline-none;
         transition: border-color .2s, box-shadow .2s;
     }
-    .field-dark:focus { border-color: #06b6d4; box-shadow: 0 0 0 3px rgba(6,182,212,.2); }
+    .field-dark:focus { border-color: #b0602a; box-shadow: 0 0 0 3px rgba(176,96,42,.18); }
     .nav-link { position: relative; transition: color .3s; }
-    .nav-link::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 1px; width: 100%; background: #06b6d4; transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+    .nav-link::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 1px; width: 100%; background: #b0602a; transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.22,1,.36,1); }
     .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
-    .bento-card { transition: border-color .4s; }
-    .bento-card:hover { border-color: rgba(6,182,212,.4); }
+    .bento-card { transition: border-color .4s, box-shadow .4s; }
+    .bento-card:hover { border-color: rgba(176,96,42,.45); box-shadow: 0 24px 50px -30px rgba(43,38,32,.4); }
 }
