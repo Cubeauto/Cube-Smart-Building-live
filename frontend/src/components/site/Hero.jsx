@@ -73,7 +73,7 @@ export const Hero = () => {
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
 
   return (
-    <section ref={ref} id="top" data-testid="hero-section" className="grain relative overflow-hidden bg-[#0B0D11] pb-20 pt-32 text-white lg:pb-28 lg:pt-40">
+    <section ref={ref} id="top" data-testid="hero-section" className="grain relative overflow-hidden bg-[#0A1F3D] pb-20 pt-32 text-white lg:pb-28 lg:pt-40">
       <div className="blueprint absolute inset-0 opacity-60" />
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12">
         <motion.div style={{ y, opacity: fade }} className="lg:col-span-7">
@@ -96,7 +96,7 @@ export const Hero = () => {
           </motion.div>
           <div className="mt-14 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4">
             {[["90%", "Built in factory"], ["~10", "Days per module"], ["1–2", "Storeys"], ["AU", "Wide delivery"]].map(([v, l]) => (
-              <div key={l} className="bg-[#0B0D11] p-4">
+              <div key={l} className="bg-[#0A1F3D] p-4">
                 <div className="font-display text-2xl font-bold text-white">{v}</div>
                 <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">{l}</div>
               </div>

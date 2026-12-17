@@ -13,15 +13,15 @@ const Step = ({ n, title, children, testid }) => (
 
 const Option = ({ active, onClick, title, detail, testid }) => (
   <button type="button" data-testid={testid} onClick={onClick}
-    className={`relative w-full rounded-2xl border p-5 text-left transition-[border-color,background-color] duration-300 ${active ? "border-cyan-400 bg-cyan-400/10" : "border-white/10 bg-[#12161E] hover:border-white/30"}`}>
-    <span className={`absolute right-4 top-4 flex h-5 w-5 items-center justify-center rounded-full border ${active ? "border-cyan-400 bg-cyan-400 text-[#0B0D11]" : "border-white/25"}`}>{active && <Check className="h-3 w-3" />}</span>
+    className={`relative w-full rounded-2xl border p-5 text-left transition-[border-color,background-color] duration-300 ${active ? "border-cyan-400 bg-cyan-400/10" : "border-white/10 bg-[#13305A] hover:border-white/30"}`}>
+    <span className={`absolute right-4 top-4 flex h-5 w-5 items-center justify-center rounded-full border ${active ? "border-cyan-400 bg-cyan-400 text-[#0A1F3D]" : "border-white/25"}`}>{active && <Check className="h-3 w-3" />}</span>
     <span className="block pr-8 font-semibold text-white">{title}</span>
     <span className="mt-1 block text-sm text-slate-300">{detail}</span>
   </button>
 );
 
 const Summary = ({ home, auto, addons }) => (
-  <div data-testid="builder-summary" className="rounded-[24px] border border-white/10 bg-[#12161E] p-7">
+  <div data-testid="builder-summary" className="rounded-[24px] border border-white/10 bg-[#13305A] p-7">
     <p className="font-mono text-xs uppercase tracking-[0.2em] text-slate-400">Your package</p>
     {home && <img src={home.image} alt={home.name} className="mt-5 aspect-[16/10] w-full rounded-xl object-cover" />}
     <dl className="mt-6 space-y-4 text-sm">
@@ -45,7 +45,7 @@ export const Builder = ({ state, setState }) => {
   const toggle = (id) => setState({ ...state, addons: addons.includes(id) ? addons.filter((x) => x !== id) : [...addons, id] });
 
   return (
-    <section id="builder" data-testid="builder-section" className="grain relative bg-[#0B0D11] py-24 text-white lg:py-36">
+    <section id="builder" data-testid="builder-section" className="grain relative bg-[#0A1F3D] py-24 text-white lg:py-36">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <Reveal>
           <Eyebrow>04 — Build your package</Eyebrow>

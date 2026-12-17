@@ -20,6 +20,11 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Original SVG cube logo + favicon.
 - /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
 
+## Iteration 2 (2026-12-17)
+- Palette changed from black to deep navy (#0A1F3D / #13305A) with cyan accents.
+- User's own CUBE logo (background removed) in nav/footer/auth; favicon from its CB mark.
+- Home detail pages /homes/:id: hero + specs, indicative SVG floor plan with level tabs, room list, smart systems for the home, configure CTA (/?home=id#builder), other homes.
+
 ## Placeholders
 - Home model names/sizes/beds/modules and all photos are sample (lib/content.js).
 

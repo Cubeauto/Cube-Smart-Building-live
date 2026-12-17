@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { CONTACT } from "../../lib/content";
-import { scrollToId } from "../../lib/api";
+import { useGoTo } from "../../lib/api";
 
 const LINKS = [
   ["homes", "Homes"], ["smart", "Smart Systems"], ["process", "Process"], ["builder", "Build Yours"], ["consult", "Consultation"],
@@ -18,10 +18,11 @@ export const Nav = () => {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const go = (id) => { setOpen(false); scrollToId(id); };
+  const goTo = useGoTo();
+  const go = (id) => { setOpen(false); goTo(id); };
 
   return (
-    <header data-testid="site-nav" className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 border-b ${scrolled ? "bg-[#0B0D11]/85 backdrop-blur-xl border-white/10" : "bg-transparent border-transparent"}`}>
+    <header data-testid="site-nav" className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 border-b ${scrolled ? "bg-[#0A1F3D]/85 backdrop-blur-xl border-white/10" : "bg-transparent border-transparent"}`}>
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <Link to="/" data-testid="nav-brand-logo" aria-label="Cube Smart Building home"><Logo /></Link>
         <nav className="hidden items-center gap-8 lg:flex">
@@ -42,7 +43,7 @@ export const Nav = () => {
         </div>
       </div>
       {open && (
-        <div data-testid="nav-mobile-menu" className="border-t border-white/10 bg-[#0B0D11]/95 px-5 pb-8 pt-4 backdrop-blur-xl lg:hidden">
+        <div data-testid="nav-mobile-menu" className="border-t border-white/10 bg-[#0A1F3D]/95 px-5 pb-8 pt-4 backdrop-blur-xl lg:hidden">
           {LINKS.map(([id, label], i) => (
             <button key={id} data-testid={`nav-mobile-link-${id}`} onClick={() => go(id)} className="flex w-full items-baseline gap-4 border-b border-white/10 py-4 text-left text-2xl font-display font-semibold text-white">
               <span className="font-mono text-xs text-cyan-400">0{i + 1}</span>{label}

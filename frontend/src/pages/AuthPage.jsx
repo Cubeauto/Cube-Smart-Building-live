@@ -4,7 +4,7 @@ import { Logo } from "../components/site/Logo";
 
 export default function AuthPage({ mode = "sign-in" }) {
   return (
-    <main data-testid={`${mode}-page`} className="grain relative min-h-screen bg-[#0B0D11] text-white">
+    <main data-testid={`${mode}-page`} className="grain relative min-h-screen bg-[#0A1F3D] text-white">
       <div className="blueprint absolute inset-0 opacity-50" />
       <div className="relative mx-auto flex min-h-screen max-w-[1440px] flex-col px-5 py-6 sm:px-8">
         <Link to="/" data-testid="auth-home-link"><Logo /></Link>

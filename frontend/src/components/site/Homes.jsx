@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { BedDouble, Bath, Ruler, Boxes, ArrowUpRight } from "lucide-react";
 import { HOMES } from "../../lib/content";
 import { Reveal, Eyebrow } from "./Reveal";
@@ -9,16 +10,19 @@ const TABS = [["all", "All homes"], ["single", "Single storey"], ["double", "Dou
 const HomeCard = ({ home, onConfigure, i }) => (
   <Reveal delay={(i % 2) * 0.1}>
     <article data-testid={`home-card-${home.id}`} className="group">
+      <Link to={`/homes/${home.id}`} data-testid={`home-details-${home.id}`} aria-label={`View ${home.name} details`} className="block">
       <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-slate-200 [clip-path:polygon(0_0,100%_0,100%_88%,90%_100%,0_100%)]">
         <img src={home.image} alt={`${home.name} modular home`} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105" />
         <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-900">
           {home.storeys === "single" ? "Single storey" : "Double storey"}
         </span>
+        <span className="absolute bottom-5 left-5 rounded-full bg-[#0A1F3D]/85 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white backdrop-blur transition-colors group-hover:bg-cyan-500 group-hover:text-[#0A1F3D]">View plan & details</span>
       </div>
+      </Link>
       <div className="mt-6 flex items-start justify-between gap-6">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-700">{home.series} series</p>
-          <h3 className="font-display mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{home.name}</h3>
+          <h3 className="font-display mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"><Link to={`/homes/${home.id}`} className="hover:text-cyan-700">{home.name}</Link></h3>
           <p className="mt-2 text-sm text-slate-600 sm:text-base">{home.tagline}</p>
         </div>
         <button data-testid={`home-configure-${home.id}`} onClick={() => onConfigure(home.id)} aria-label={`Configure ${home.name}`}

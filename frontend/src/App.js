@@ -5,12 +5,14 @@ import ClerkAuthProvider from "@/components/auth/ClerkAuthProvider";
 import HomePage from "@/pages/Home";
 import AdminPage from "@/pages/Admin";
 import AuthPage from "@/pages/AuthPage";
+import HomeDetailPage from "@/pages/HomeDetail";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/homes/:id" element={<HomeDetailPage />} />
         <Route path="/*" element={
           <ClerkAuthProvider>
             <Routes>

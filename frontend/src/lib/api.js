@@ -1,4 +1,5 @@
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 export const API = BACKEND_URL ? `${BACKEND_URL}/api` : null;
@@ -20,4 +21,10 @@ export function scrollToId(id) {
   if (!el) return;
   if (window.__lenis) window.__lenis.scrollTo(el, { offset: -72 });
   else el.scrollIntoView({ behavior: "smooth" });
+}
+
+// Scrolls to a home-page section, navigating back to the home page first when needed.
+export function useGoTo() {
+  const navigate = useNavigate();
+  return (id) => (document.getElementById(id) ? scrollToId(id) : navigate(`/#${id}`));
 }

@@ -7,10 +7,10 @@ body {
     font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background: #0b0d11;
+    background: #0a1f3d;
 }
 
-::selection { background: #06b6d4; color: #0b0d11; }
+::selection { background: #06b6d4; color: #0a1f3d; }
 
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -49,8 +49,8 @@ html.lenis, html.lenis body { height: auto; }
     .font-display { font-family: "Outfit", sans-serif; }
     .font-mono { font-family: "JetBrains Mono", monospace; }
     .text-stroke { color: transparent; -webkit-text-stroke: 1.5px #06b6d4; }
-    .glass { background: rgba(18, 22, 30, 0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); }
-    .spotlight { background: radial-gradient(120% 80% at 70% 10%, transparent 30%, rgba(11, 13, 17, 0.75) 100%); }
+    .glass { background: rgba(19, 48, 90, 0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .spotlight { background: radial-gradient(120% 80% at 70% 10%, transparent 30%, rgba(10, 31, 61, 0.75) 100%); }
     .blueprint {
         background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
         background-size: 64px 64px;
@@ -65,7 +65,7 @@ html.lenis, html.lenis body { height: auto; }
 
 @layer components {
     .btn-primary {
-        @apply inline-flex items-center gap-2 rounded-full bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#0B0D11];
+        @apply inline-flex items-center gap-2 rounded-full bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#0A1F3D];
         transition: background-color .3s, transform .3s;
     }
     .btn-primary:hover { background-color: #F59E0B; transform: translateY(-2px); }
@@ -85,7 +85,7 @@ html.lenis, html.lenis body { height: auto; }
     }
     .field-light:focus { border-color: #0e7490; box-shadow: 0 0 0 3px rgba(6,182,212,.18); }
     .field-dark {
-        @apply w-full rounded-xl border border-white/15 bg-[#0B0D11] px-4 py-3 text-base text-white outline-none;
+        @apply w-full rounded-xl border border-white/15 bg-[#0A1F3D] px-4 py-3 text-base text-white outline-none;
         transition: border-color .2s, box-shadow .2s;
     }
     .field-dark:focus { border-color: #06b6d4; box-shadow: 0 0 0 3px rgba(6,182,212,.2); }

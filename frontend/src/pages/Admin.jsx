@@ -26,7 +26,7 @@ const Detail = ({ e }) => (
 );
 
 const Row = ({ e, onStatus }) => (
-  <li data-testid={`admin-enquiry-${e.id}`} className="rounded-2xl border border-white/10 bg-[#12161E] p-5 sm:p-6">
+  <li data-testid={`admin-enquiry-${e.id}`} className="rounded-2xl border border-white/10 bg-[#13305A] p-5 sm:p-6">
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div>
         <div className="flex items-center gap-3">
@@ -95,7 +95,7 @@ const Dashboard = () => {
     <div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[["Total", state.items.length], ["New", state.items.filter((i) => i.status === "new").length], ["Packages", count("build")], ["Bookings", count("booking")]].map(([l, v]) => (
-          <div key={l} data-testid={`admin-stat-${l.toLowerCase()}`} className="rounded-2xl border border-white/10 bg-[#12161E] p-5">
+          <div key={l} data-testid={`admin-stat-${l.toLowerCase()}`} className="rounded-2xl border border-white/10 bg-[#13305A] p-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">{l}</p>
             <p className="font-display mt-2 text-3xl font-bold text-white">{v}</p>
           </div>
@@ -123,7 +123,7 @@ const Dashboard = () => {
 
 export default function AdminPage() {
   return (
-    <main data-testid="admin-page" className="min-h-screen bg-[#0B0D11] text-white">
+    <main data-testid="admin-page" className="min-h-screen bg-[#0A1F3D] text-white">
       <header className="border-b border-white/10">
         <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-5 sm:px-8">
           <Link to="/" data-testid="admin-home-link"><Logo /></Link>

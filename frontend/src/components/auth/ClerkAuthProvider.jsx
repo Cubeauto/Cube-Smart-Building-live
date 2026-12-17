@@ -5,7 +5,7 @@ import { dark } from "@clerk/ui/themes";
 
 const appearance = {
   theme: dark,
-  variables: { colorPrimary: "#06B6D4", colorBackground: "#12161E", fontFamily: "'Plus Jakarta Sans', sans-serif", borderRadius: "0.9rem" },
+  variables: { colorPrimary: "#06B6D4", colorBackground: "#13305A", fontFamily: "'Plus Jakarta Sans', sans-serif", borderRadius: "0.9rem" },
   captcha: { theme: "dark" },
 };
 

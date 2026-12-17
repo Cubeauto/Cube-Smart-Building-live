@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Nav } from "../components/site/Nav";
 import { Hero } from "../components/site/Hero";
 import { EditorialMarquee } from "../components/site/Marquee";
@@ -12,11 +13,18 @@ import { SmoothScroll } from "../components/site/SmoothScroll";
 import { scrollToId } from "../lib/api";
 
 export default function HomePage() {
-  const [build, setBuild] = useState({ homeId: "", autoId: "advanced", addons: ["security", "networking", "solar", "battery"] });
+  const location = useLocation();
+  const [build, setBuild] = useState({ homeId: new URLSearchParams(location.search).get("home") ?? "", autoId: "advanced", addons: ["security", "networking", "solar", "battery"] });
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (!id) return undefined;
+    const t = setTimeout(() => scrollToId(id), 400);
+    return () => clearTimeout(t);
+  }, [location.hash]);
   const configure = (homeId) => { setBuild((b) => ({ ...b, homeId })); scrollToId("builder"); };
 
   return (
-    <main data-testid="home-page" className="bg-[#0B0D11]">
+    <main data-testid="home-page" className="bg-[#0A1F3D]">
       <SmoothScroll />
       <Nav />
       <Hero />

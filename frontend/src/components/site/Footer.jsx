@@ -1,18 +1,20 @@
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin, Youtube, ArrowUp } from "lucide-react";
 import { CONTACT } from "../../lib/content";
-import { LogoMark } from "./Logo";
-import { scrollToId } from "../../lib/api";
+import { Logo } from "./Logo";
+import { useGoTo } from "../../lib/api";
 
 const ICONS = { facebook: Facebook, instagram: Instagram, linkedin: Linkedin, youtube: Youtube };
 const SITE = [["homes", "Homes"], ["smart", "Smart systems"], ["process", "Process"], ["builder", "Build yours"], ["consult", "Consultation"]];
 
-export const Footer = () => (
-  <footer data-testid="site-footer" className="grain relative overflow-hidden bg-[#0B0D11] pt-24 text-slate-300">
+export const Footer = () => {
+  const goTo = useGoTo();
+  return (
+  <footer data-testid="site-footer" className="grain relative overflow-hidden bg-[#081830] pt-24 text-slate-300">
     <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
-          <LogoMark className="h-12 w-12 text-white" />
+          <Logo className="h-16 w-auto" />
           <p className="font-display mt-6 max-w-sm text-2xl font-bold text-white">Smart modular homes, delivered Australia-wide.</p>
           <div className="mt-8 flex gap-3">
             {CONTACT.socials.map((s) => {
@@ -23,7 +25,7 @@ export const Footer = () => (
         </div>
         <div className="md:col-span-3">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-slate-400">Site</p>
-          <ul className="mt-5 space-y-3">{SITE.map(([id, l]) => <li key={id}><button data-testid={`footer-link-${id}`} onClick={() => scrollToId(id)} className="hover:text-white">{l}</button></li>)}</ul>
+          <ul className="mt-5 space-y-3">{SITE.map(([id, l]) => <li key={id}><button data-testid={`footer-link-${id}`} onClick={() => goTo(id)} className="hover:text-white">{l}</button></li>)}</ul>
         </div>
         <div className="md:col-span-4">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-slate-400">Contact</p>
@@ -45,4 +47,5 @@ export const Footer = () => (
       </div>
     </div>
   </footer>
-);
+  );
+};

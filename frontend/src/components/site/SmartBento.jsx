@@ -12,7 +12,7 @@ const SCENES = {
 const ROOMS = ["Kitchen", "Living", "Bed 1", "Bed 2", "Hall", "Patio"];
 
 const Card = ({ children, className = "", testid }) => (
-  <div data-testid={testid} className={`bento-card relative overflow-hidden rounded-[24px] border border-white/10 bg-[#12161E] ${className}`}>{children}</div>
+  <div data-testid={testid} className={`bento-card relative overflow-hidden rounded-[24px] border border-white/10 bg-[#13305A] ${className}`}>{children}</div>
 );
 
 const AbbCard = () => {
@@ -33,7 +33,7 @@ const AbbCard = () => {
       </div>
       <div className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-6">
         {ROOMS.map((r, i) => (
-          <div key={r} className="rounded-2xl border border-white/10 bg-[#0B0D11] p-3">
+          <div key={r} className="rounded-2xl border border-white/10 bg-[#0A1F3D] p-3">
             <motion.div animate={{ backgroundColor: s.lights[i] ? "#F59E0B" : "#1E293B", boxShadow: s.lights[i] ? "0 0 24px #F59E0B88" : "0 0 0 #0000" }} className="h-3 w-3 rounded-full" />
             <p className="mt-3 font-mono text-[11px] text-slate-300">{r}</p>
           </div>
@@ -51,7 +51,7 @@ const AbbCard = () => {
 const ImgCard = ({ testid, icon: Icon, tag, title, text, img, className }) => (
   <Card testid={testid} className={`group min-h-[260px] ${className}`}>
     {img && <img src={img} alt={title} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-40 transition-[opacity,transform] duration-700 group-hover:scale-105 group-hover:opacity-55" />}
-    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D11] via-[#0B0D11]/70 to-transparent" />
+    <div className="absolute inset-0 bg-gradient-to-t from-[#0A1F3D] via-[#0A1F3D]/70 to-transparent" />
     <div className="relative flex h-full flex-col justify-end p-7">
       <div className="flex items-center gap-2"><Icon className="h-4 w-4 text-amber-400" /><span className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-300">{tag}</span></div>
       <h3 className="font-display mt-3 text-2xl font-bold text-white">{title}</h3>
@@ -61,7 +61,7 @@ const ImgCard = ({ testid, icon: Icon, tag, title, text, img, className }) => (
 );
 
 export const SmartBento = () => (
-  <section id="smart" data-testid="smart-section" className="grain relative bg-[#0B0D11] py-24 text-white lg:py-36">
+  <section id="smart" data-testid="smart-section" className="grain relative bg-[#0A1F3D] py-24 text-white lg:py-36">
     <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
       <Reveal>
         <Eyebrow>02 — Smart systems</Eyebrow>
