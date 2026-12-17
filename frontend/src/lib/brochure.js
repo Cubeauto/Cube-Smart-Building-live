@@ -1,8 +1,8 @@
 import { jsPDF } from "jspdf";
 import { CONTACT } from "./content";
 
-const INK = [43, 38, 32], MUTED = [92, 85, 76], TIMBER = [176, 96, 42];
-const FILL = { living: [244, 230, 214], bed: [255, 255, 255], wet: [231, 227, 220], service: [241, 235, 225] };
+const INK = [10, 10, 12], MUTED = [82, 82, 91], TIMBER = [10, 10, 12], LIME = [212, 255, 0];
+const FILL = { living: [238, 247, 194], bed: [255, 255, 255], wet: [228, 228, 231], service: [244, 244, 245] };
 
 export const unitArea = (home) => {
   const [gw, gh] = home.grid;
@@ -34,10 +34,11 @@ const drawPlan = (doc, home, level, x, y, maxW, maxH) => {
 export async function downloadBrochure(home) {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const W = 210, M = 14;
-  doc.setFillColor(250, 247, 242).rect(0, 0, W, 297, "F");
+  doc.setFillColor(255, 255, 255).rect(0, 0, W, 297, "F");
+  doc.setFillColor(10, 10, 12).rect(0, 0, W, 27, "F");
   try { doc.addImage(await toDataUrl(`${process.env.PUBLIC_URL || ""}/cube-logo.png`), "PNG", M, 10, 32, 12); } catch { doc.setFontSize(16).setTextColor(...TIMBER).text("CUBE", M, 18); }
-  doc.setFontSize(8).setTextColor(...MUTED).text(`${CONTACT.phone}  ·  ${CONTACT.email}`, W - M, 17, { align: "right" });
-  doc.setDrawColor(...TIMBER).setLineWidth(0.8).line(M, 26, W - M, 26);
+  doc.setFontSize(8).setTextColor(255, 255, 255).text(`${CONTACT.phone}  ·  ${CONTACT.email}`, W - M, 17, { align: "right" });
+  doc.setDrawColor(...LIME).setLineWidth(1.2).line(0, 27, W, 27);
 
   doc.setFontSize(8).setTextColor(...TIMBER).text(`${home.series.toUpperCase()} SERIES  ·  ${home.storeys === "single" ? "SINGLE" : "DOUBLE"} STOREY`, M, 36);
   doc.setFont("helvetica", "bold").setFontSize(26).setTextColor(...INK).text(home.name, M, 47);
@@ -63,12 +64,13 @@ export async function downloadBrochure(home) {
   y += 7;
   home.smart.forEach(([, title, text], i) => {
     const cx = M + (i % 2) * 93, cy = y + Math.floor(i / 2) * 15;
-    doc.setFillColor(...TIMBER).circle(cx + 1.2, cy - 1.2, 1.1, "F");
+    doc.setFillColor(...LIME).setDrawColor(...INK).setLineWidth(0.2).rect(cx, cy - 2.4, 2.4, 2.4, "FD");
     doc.setFont("helvetica", "bold").setFontSize(9).setTextColor(...INK).text(title, cx + 4, cy);
     doc.setFont("helvetica", "normal").setFontSize(8).setTextColor(...MUTED).text(doc.splitTextToSize(text, 86), cx + 4, cy + 4.5);
   });
 
-  doc.setFillColor(241, 235, 225).rect(0, 279, W, 18, "F");
-  doc.setFontSize(8).setTextColor(...INK).text(`${CONTACT.company}  ·  ${CONTACT.phone} (${CONTACT.phoneNote})  ·  ${CONTACT.email}  ·  ${CONTACT.coverage}`, W / 2, 289, { align: "center" });
+  doc.setFillColor(10, 10, 12).rect(0, 279, W, 18, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(8).text(`${CONTACT.company}  ·  ${CONTACT.phone} (${CONTACT.phoneNote})  ·  ${CONTACT.email}  ·  ${CONTACT.coverage}`, W / 2, 289, { align: "center" });
   doc.save(`Cube-${home.id}-brochure.pdf`);
 }

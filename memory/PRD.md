@@ -20,6 +20,11 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Original SVG cube logo + favicon.
 - /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
 
+## Iteration 5 (2026-12-17)
+- Matched cubesmartbuilding.com.au: near-black #0A0A0C / #161618 with lime #D4FF00, light #F4F4F5 sections, lime marquee, sharp uppercase buttons; original lime/white logo restored.
+- Hero: full-screen background video (hero-building.mp4/webm from cubesmartbuilding.com.au, saved in /public) with scroll parallax + mouse-tilt status chips.
+- Brochure PDF + customer email recoloured to black/lime.
+
 ## Iteration 4 (2026-12-17)
 - Brochure: one-page A4 PDF per home generated in-browser (jsPDF): logo, photo, specs, floor plan(s) with approx room sizes, smart systems, contact footer. Buttons on detail page.
 - Approx room sizes (derived from sample layout scaled to home area) on floor plan + room list.

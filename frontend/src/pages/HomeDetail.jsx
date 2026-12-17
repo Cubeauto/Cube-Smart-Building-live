@@ -29,23 +29,23 @@ const BrochureButton = ({ home, testid, className = "btn-ghost" }) => {
 };
 
 const DetailHero = ({ home }) => (
-  <section className="grain relative overflow-hidden bg-[#FAF7F2] pb-20 pt-32 text-[#2B2620] lg:pt-40">
+  <section className="grain relative overflow-hidden bg-[#0A0A0C] pb-20 pt-32 text-white lg:pt-40">
     <div className="blueprint absolute inset-0 opacity-60" />
     <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-      <Link to="/#homes" data-testid="detail-back-link" className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#5C554C] hover:text-[#2B2620]"><ArrowLeft className="h-4 w-4" /> All homes</Link>
+      <Link to="/#homes" data-testid="detail-back-link" className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 hover:text-white"><ArrowLeft className="h-4 w-4" /> All homes</Link>
       <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-6">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#9A5220]">{home.series} series · {home.storeys === "single" ? "Single storey" : "Double storey"}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#D4FF00]">{home.series} series · {home.storeys === "single" ? "Single storey" : "Double storey"}</p>
           <h1 data-testid="detail-title" className="font-display mt-5 overflow-hidden text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
             <motion.span className="block" initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ duration: 1, ease }}>{home.name}</motion.span>
           </h1>
-          <p className="mt-6 max-w-xl text-base text-[#5C554C] md:text-lg">{home.summary}</p>
-          <dl className="mt-10 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#2B2620]/10 bg-[#2B2620]/10 sm:grid-cols-4">
+          <p className="mt-6 max-w-xl text-base text-zinc-400 md:text-lg">{home.summary}</p>
+          <dl className="mt-10 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4">
             {[[Ruler, home.area, "Area"], [BedDouble, home.beds, "Bedrooms"], [Bath, home.baths, "Bathrooms"], [Boxes, home.modules, "Modules"]].map(([Icon, v, l]) => (
-              <div key={l} className="bg-[#FAF7F2] p-4">
-                <Icon className="h-4 w-4 text-[#B0602A]" />
+              <div key={l} className="bg-[#0A0A0C] p-4">
+                <Icon className="h-4 w-4 text-[#D4FF00]" />
                 <dd className="font-display mt-2 text-2xl font-bold">{v}</dd>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6E665C]">{l}</dt>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">{l}</dt>
               </div>
             ))}
           </dl>
@@ -63,33 +63,33 @@ const PlanSection = ({ home }) => {
   const [lvl, setLvl] = useState(0);
   const level = home.levels[lvl] ?? home.levels[0];
   return (
-    <section data-testid="detail-floorplan-section" className="bg-[#F1EBE1] py-24 text-[#2B2620] lg:py-32">
+    <section data-testid="detail-floorplan-section" className="bg-[#161618] py-24 text-white lg:py-32">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
         <div className="min-w-0 lg:col-span-8">
-          <Eyebrow light>Floor plan</Eyebrow>
+          <Eyebrow>Floor plan</Eyebrow>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{level.name}</h2>
             {home.levels.length > 1 && (
-              <div className="inline-flex rounded-full border border-[#2B2620]/15 bg-white p-1">
+              <div className="inline-flex rounded-full border border-white/15 bg-[#0A0A0C] p-1">
                 {home.levels.map((l, i) => (
                   <button key={l.name} data-testid={`detail-level-${i}`} onClick={() => setLvl(i)}
-                    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${lvl === i ? "bg-[#B0602A] text-[#2B2620]" : "text-[#4A443C]"}`}>{l.name}</button>
+                    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${lvl === i ? "bg-[#D4FF00] text-[#0A0A0C]" : "text-zinc-300"}`}>{l.name}</button>
                 ))}
               </div>
             )}
           </div>
-          <div className="mt-8 overflow-x-auto rounded-[24px] border border-[#2B2620]/10 bg-white p-4 sm:p-8" data-testid="detail-floorplan-frame">
+          <div className="mt-8 overflow-x-auto rounded-[24px] border border-white/10 bg-white p-4 sm:p-8" data-testid="detail-floorplan-frame">
             <FloorPlan key={lvl} grid={home.grid} rooms={level.rooms} unit={unitArea(home)} testid="detail-floorplan-svg" />
           </div>
-          <p className="mt-4 font-mono text-xs text-[#6E665C]">Indicative layout and approximate room sizes only. Final plans are drawn for your site and needs.<span className="sm:hidden"> Swipe to see the full plan.</span></p>
+          <p className="mt-4 font-mono text-xs text-zinc-400">Indicative layout and approximate room sizes only. Final plans are drawn for your site and needs.<span className="sm:hidden"> Swipe to see the full plan.</span></p>
         </div>
         <div className="lg:col-span-4 lg:pt-24">
-          <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[#6E665C]">Room list</h3>
+          <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Room list</h3>
           {home.levels.map((l) => (
             <div key={l.name} className="mt-6" data-testid={`detail-rooms-${l.name.toLowerCase().replace(/\s+/g, "-")}`}>
               {home.levels.length > 1 && <p className="font-display text-lg font-bold">{l.name}</p>}
-              <ul className="mt-2 divide-y divide-[#2B2620]/10 border-y border-[#2B2620]/10">
-                {l.rooms.filter((r) => r[0] !== "Stairs").map(([name, , , w, h]) => <li key={name} className="flex justify-between py-3 text-[#4A443C]"><span>{name}</span><span className="font-mono text-sm text-[#6E665C]">~{roomSize(home, w, h)} m²</span></li>)}
+              <ul className="mt-2 divide-y divide-white/10 border-y border-white/10">
+                {l.rooms.filter((r) => r[0] !== "Stairs").map(([name, , , w, h]) => <li key={name} className="flex justify-between py-3 text-zinc-300"><span>{name}</span><span className="font-mono text-sm text-zinc-400">~{roomSize(home, w, h)} m²</span></li>)}
               </ul>
             </div>
           ))}
@@ -100,7 +100,7 @@ const PlanSection = ({ home }) => {
 };
 
 const SmartSection = ({ home }) => (
-  <section data-testid="detail-smart-section" className="grain relative bg-[#FAF7F2] py-24 text-[#2B2620] lg:py-32">
+  <section data-testid="detail-smart-section" className="grain relative bg-[#0A0A0C] py-24 text-white lg:py-32">
     <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
       <Reveal>
         <Eyebrow>Smart systems for this home</Eyebrow>
@@ -111,16 +111,16 @@ const SmartSection = ({ home }) => (
           const Icon = ICONS[id];
           return (
             <Reveal key={title} delay={i * 0.06}>
-              <div data-testid={`detail-smart-${id}`} className="bento-card h-full rounded-[24px] border border-[#2B2620]/10 bg-white p-7">
-                <Icon className="h-6 w-6 text-[#9A5220]" />
+              <div data-testid={`detail-smart-${id}`} className="bento-card h-full rounded-[24px] border border-white/10 bg-[#161618] p-7">
+                <Icon className="h-6 w-6 text-[#D4FF00]" />
                 <h3 className="font-display mt-5 text-xl font-bold">{title}</h3>
-                <p className="mt-2 text-sm text-[#5C554C]">{text}</p>
+                <p className="mt-2 text-sm text-zinc-400">{text}</p>
               </div>
             </Reveal>
           );
         })}
       </div>
-      <p className="mt-8 font-mono text-xs text-[#6E665C]">Every system can be upgraded or removed in the package builder.</p>
+      <p className="mt-8 font-mono text-xs text-zinc-400">Every system can be upgraded or removed in the package builder.</p>
     </div>
   </section>
 );
@@ -129,12 +129,12 @@ const NextSteps = ({ home }) => {
   const navigate = useNavigate();
   const others = HOMES.filter((h) => h.id !== home.id);
   return (
-    <section className="bg-white py-24 text-[#2B2620]">
+    <section className="bg-[#0A0A0C] py-24 text-white">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-6 rounded-[28px] bg-[#F1EBE1] p-8 text-[#2B2620] sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-6 rounded-[28px] border border-white/10 bg-[#161618] p-8 text-white sm:p-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="font-display text-3xl font-extrabold sm:text-4xl">Make the {home.name} yours.</h2>
-            <p className="mt-2 text-[#5C554C]">Choose your smart packages and get a written quote.</p>
+            <p className="mt-2 text-zinc-400">Choose your smart packages and get a written quote.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <button data-testid="detail-configure-button" onClick={() => navigate(`/?home=${home.id}#builder`)} className="btn-primary">Configure this home <ArrowRight className="h-4 w-4" /></button>
@@ -148,7 +148,7 @@ const NextSteps = ({ home }) => {
             <Link key={h.id} to={`/homes/${h.id}`} data-testid={`detail-other-${h.id}`} className="group">
               <div className="aspect-[4/3] overflow-hidden rounded-2xl"><img src={h.image} alt={h.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
               <p className="font-display mt-3 text-lg font-bold">{h.name}</p>
-              <p className="text-sm text-[#5C554C]">{h.storeys === "single" ? "Single" : "Double"} storey · {h.area}</p>
+              <p className="text-sm text-zinc-400">{h.storeys === "single" ? "Single" : "Double"} storey · {h.area}</p>
             </Link>
           ))}
         </div>
@@ -164,7 +164,7 @@ export default function HomeDetailPage() {
   if (!base || !DETAILS[id]) return <Navigate to="/" replace />;
   const home = { ...base, ...DETAILS[id] };
   return (
-    <main data-testid="home-detail-page" className="bg-[#FAF7F2]">
+    <main data-testid="home-detail-page" className="bg-[#0A0A0C]">
       <SmoothScroll />
       <Nav />
       <DetailHero home={home} />
