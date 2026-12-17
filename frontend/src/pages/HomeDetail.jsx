@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, BedDouble, Bath, Ruler, Boxes, Cpu, ShieldCheck, Wifi, Sun, Zap, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, BedDouble, Bath, Ruler, Boxes, Cpu, ShieldCheck, Wifi, Sun, Zap, Phone, Download, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+import { downloadBrochure, roomSize, unitArea } from "../lib/brochure";
 import { HOMES, CONTACT } from "../lib/content";
 import { DETAILS } from "../lib/homeDetails";
 import { Nav } from "../components/site/Nav";
@@ -12,6 +14,19 @@ import { Reveal, Eyebrow } from "../components/site/Reveal";
 
 const ICONS = { abb: Cpu, security: ShieldCheck, networking: Wifi, energy: Sun, ev: Zap };
 const ease = [0.22, 1, 0.36, 1];
+
+const BrochureButton = ({ home, testid, className = "btn-ghost" }) => {
+  const [busy, setBusy] = useState(false);
+  const go = async () => {
+    setBusy(true);
+    try { await downloadBrochure(home); } catch { toast.error("Could not create the brochure. Please try again."); } finally { setBusy(false); }
+  };
+  return (
+    <button data-testid={testid} onClick={go} disabled={busy} className={`${className} disabled:opacity-60`}>
+      {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} Download brochure (PDF)
+    </button>
+  );
+};
 
 const DetailHero = ({ home }) => (
   <section className="grain relative overflow-hidden bg-[#FAF7F2] pb-20 pt-32 text-[#2B2620] lg:pt-40">
@@ -34,6 +49,7 @@ const DetailHero = ({ home }) => (
               </div>
             ))}
           </dl>
+          <div className="mt-8"><BrochureButton home={home} testid="detail-brochure-button" /></div>
         </div>
         <motion.div className="lg:col-span-6" initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} transition={{ duration: 1.3, delay: 0.2, ease }}>
           <img src={home.image} alt={`${home.name} exterior`} className="aspect-[4/3] w-full rounded-[28px] object-cover" data-testid="detail-image" />
@@ -63,9 +79,9 @@ const PlanSection = ({ home }) => {
             )}
           </div>
           <div className="mt-8 overflow-x-auto rounded-[24px] border border-[#2B2620]/10 bg-white p-4 sm:p-8" data-testid="detail-floorplan-frame">
-            <FloorPlan key={lvl} grid={home.grid} rooms={level.rooms} testid="detail-floorplan-svg" />
+            <FloorPlan key={lvl} grid={home.grid} rooms={level.rooms} unit={unitArea(home)} testid="detail-floorplan-svg" />
           </div>
-          <p className="mt-4 font-mono text-xs text-[#6E665C]">Indicative layout only. Final plans are drawn for your site and needs.<span className="sm:hidden"> Swipe to see the full plan.</span></p>
+          <p className="mt-4 font-mono text-xs text-[#6E665C]">Indicative layout and approximate room sizes only. Final plans are drawn for your site and needs.<span className="sm:hidden"> Swipe to see the full plan.</span></p>
         </div>
         <div className="lg:col-span-4 lg:pt-24">
           <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[#6E665C]">Room list</h3>
@@ -73,7 +89,7 @@ const PlanSection = ({ home }) => {
             <div key={l.name} className="mt-6" data-testid={`detail-rooms-${l.name.toLowerCase().replace(/\s+/g, "-")}`}>
               {home.levels.length > 1 && <p className="font-display text-lg font-bold">{l.name}</p>}
               <ul className="mt-2 divide-y divide-[#2B2620]/10 border-y border-[#2B2620]/10">
-                {l.rooms.filter((r) => r[0] !== "Stairs").map(([name]) => <li key={name} className="py-3 text-[#4A443C]">{name}</li>)}
+                {l.rooms.filter((r) => r[0] !== "Stairs").map(([name, , , w, h]) => <li key={name} className="flex justify-between py-3 text-[#4A443C]"><span>{name}</span><span className="font-mono text-sm text-[#6E665C]">~{roomSize(home, w, h)} m²</span></li>)}
               </ul>
             </div>
           ))}
@@ -122,6 +138,7 @@ const NextSteps = ({ home }) => {
           </div>
           <div className="flex flex-wrap gap-3">
             <button data-testid="detail-configure-button" onClick={() => navigate(`/?home=${home.id}#builder`)} className="btn-primary">Configure this home <ArrowRight className="h-4 w-4" /></button>
+            <BrochureButton home={home} testid="detail-brochure-button-bottom" />
             <a href={CONTACT.phoneHref} className="btn-ghost" data-testid="detail-call-link"><Phone className="h-4 w-4" /> {CONTACT.phone}</a>
           </div>
         </div>

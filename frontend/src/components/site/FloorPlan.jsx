@@ -1,6 +1,6 @@
 const FILL = { living: "#F4E6D6", bed: "#FFFFFF", wet: "#E7E3DC", service: "#F1EBE1" };
 
-export const FloorPlan = ({ grid, rooms, testid }) => {
+export const FloorPlan = ({ grid, rooms, unit, testid }) => {
   const [gw, gh] = grid;
   const u = 40;
   return (
@@ -12,10 +12,15 @@ export const FloorPlan = ({ grid, rooms, testid }) => {
           {name === "Stairs" && Array.from({ length: w * 2 }, (_, i) => (
             <line key={i} x1={x * u + i * 20 + 10} y1={y * u + 6} x2={x * u + i * 20 + 10} y2={(y + h) * u - 6} stroke="#B9AE9F" strokeWidth="1.5" />
           ))}
-          <text x={(x + w / 2) * u} y={(y + h / 2) * u} textAnchor="middle" dominantBaseline="middle"
+          <text x={(x + w / 2) * u} y={(y + h / 2) * u - (name === "Stairs" ? 0 : 8)} textAnchor="middle" dominantBaseline="middle"
             fontFamily="JetBrains Mono, monospace" fontSize={w < 3 ? 10 : 13} fill="#2B2620" stroke={FILL[type]} strokeWidth="5" paintOrder="stroke" className="uppercase">
             {name}
           </text>
+          {name !== "Stairs" && unit && (
+            <text x={(x + w / 2) * u} y={(y + h / 2) * u + 10} textAnchor="middle" dominantBaseline="middle" fontFamily="JetBrains Mono, monospace" fontSize="11" fill="#6E665C">
+              ~{Math.round(w * h * unit)} m²
+            </text>
+          )}
         </g>
       ))}
     </svg>

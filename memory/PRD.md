@@ -20,6 +20,12 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Original SVG cube logo + favicon.
 - /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
 
+## Iteration 4 (2026-12-17)
+- Brochure: one-page A4 PDF per home generated in-browser (jsPDF): logo, photo, specs, floor plan(s) with approx room sizes, smart systems, contact footer. Buttons on detail page.
+- Approx room sizes (derived from sample layout scaled to home area) on floor plan + room list.
+- Customer confirmation email (branded, summary of choices, reply-to = ADMIN_EMAIL) sent on every enquiry alongside the owner alert.
+- Waiting on: real floor plan drawings + room sizes from user.
+
 ## Iteration 3 (2026-12-17)
 - Whole site re-themed to warm architectural white: base #FAF7F2, sand #F1EBE1, stone #E6DFD3, ink #2B2620, timber accent #B0602A (text #9A5220). Logo recoloured timber + charcoal; favicon updated. Clerk + toasts light theme.
 

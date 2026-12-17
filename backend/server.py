@@ -162,6 +162,48 @@ async def send_alert(e: Enquiry) -> None:
         logger.warning("Enquiry alert email failed for %s: %s", e.id, exc)
 
 
+CUSTOMER_INTRO = {
+    "build": "Thanks for building your Cube package. Here's a summary of the home and smart systems you chose. Our team will prepare a written quote and contact you within one business day.",
+    "quote": "Thanks for your enquiry. Here's a copy of what you sent us. Our team will contact you within one business day.",
+    "booking": "Thanks for booking a consultation. Here are the details you requested. We'll contact you to confirm the time.",
+}
+
+
+def _customer_html(e: Enquiry) -> str:
+    rows = [("Home", e.home_model), ("Storeys", {"single": "Single storey", "double": "Double storey"}.get(e.storeys, "")),
+            ("ABB free@home", e.automation), ("Smart add-ons", ", ".join(e.addons)),
+            ("Preferred date", e.preferred_date), ("Preferred time", e.preferred_time),
+            ("Meeting type", e.contact_method), ("Build location", e.location), ("Your message", e.message),
+            ("Your phone", e.phone)]
+    body = "".join(
+        f'<tr><td style="padding:10px 16px;color:#6e665c;font-size:13px;width:150px;border-bottom:1px solid #efe9df">{escape(k)}</td>'
+        f'<td style="padding:10px 16px;color:#2b2620;font-size:14px;border-bottom:1px solid #efe9df">{escape(v)}</td></tr>'
+        for k, v in rows if v)
+    return (
+        '<table role="presentation" width="100%" style="background:#faf7f2"><tr><td align="center" style="padding:32px 16px">'
+        '<table role="presentation" width="600" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #e6dfd3;font-family:Arial,sans-serif">'
+        '<tr><td style="padding:28px 32px;border-bottom:4px solid #b0602a">'
+        '<span style="font-size:24px;font-weight:800;letter-spacing:3px;color:#b0602a">CUBE</span>'
+        '<span style="display:block;font-size:11px;letter-spacing:3px;color:#2b2620">SMART BUILDING</span></td></tr>'
+        f'<tr><td style="padding:28px 32px 8px"><h1 style="margin:0 0 12px;font-size:22px;color:#2b2620">Hi {escape(e.name)},</h1>'
+        f'<p style="margin:0;font-size:15px;line-height:1.6;color:#5c554c">{escape(CUSTOMER_INTRO[e.kind])}</p></td></tr>'
+        f'<tr><td style="padding:16px 32px"><p style="margin:0 0 8px;font-size:11px;letter-spacing:2px;color:#9a5220">{escape(KIND_LABEL[e.kind].upper())}</p>'
+        f'<table role="presentation" width="100%" style="background:#faf7f2">{body}</table></td></tr>'
+        '<tr><td style="padding:16px 32px 28px"><p style="margin:0;font-size:14px;color:#5c554c">Need us sooner? Call '
+        '<a href="tel:1300991272" style="color:#9a5220;font-weight:bold">1300 991 272</a> (24HR / 7 days) or simply reply to this email.</p></td></tr>'
+        f'<tr><td style="padding:18px 32px;background:#f1ebe1;font-size:12px;color:#6e665c">Sent by {escape(EMAIL_FROM_NAME)} because this email address was entered on our website. '
+        'If that wasn\'t you, you can ignore this email. We never ask for passwords or card details by email.</td></tr>'
+        '</table></td></tr></table>')
+
+
+async def send_customer_confirmation(e: Enquiry) -> None:
+    try:
+        await send_email(to=[e.email], subject=f"Your {KIND_LABEL[e.kind].lower()} with {EMAIL_FROM_NAME}",
+                         html=_customer_html(e), idempotency_key=f"enquiry-customer-{e.id}")
+    except Exception as exc:
+        logger.warning("Customer confirmation email failed for %s: %s", e.id, exc)
+
+
 @api_router.get("/")
 async def root():
     return {"message": "Cube Smart Building API"}
@@ -172,6 +214,7 @@ async def create_enquiry(data: EnquiryIn, background: BackgroundTasks, _: None =
     enquiry = Enquiry(**data.model_dump())
     await db.enquiries.insert_one(enquiry.model_dump())
     background.add_task(send_alert, enquiry)
+    background.add_task(send_customer_confirmation, enquiry)
     return {"id": enquiry.id, "status": "received"}
 
 
