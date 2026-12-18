@@ -6,7 +6,7 @@ import { CONTACT } from "../../lib/content";
 import { useGoTo } from "../../lib/api";
 
 const LINKS = [
-  ["homes", "Homes"], ["smart", "Smart Systems"], ["process", "Process"], ["builder", "Build Yours"], ["consult", "Consultation"],
+  ["homes", "Homes"], ["smart", "Smart Systems"], ["upgrade", "Upgrades"], ["process", "Process"], ["about", "About"], ["consult", "Contact"],
 ];
 
 export const Nav = () => {

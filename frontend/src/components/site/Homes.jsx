@@ -47,7 +47,7 @@ export const Homes = ({ onConfigure }) => {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
-            <Eyebrow light>01 — The homes</Eyebrow>
+            <Eyebrow light>The homes</Eyebrow>
             <h2 className="font-display mt-6 text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl lg:text-6xl">Single or double storey.<br /><span className="font-light italic">Smart from day one.</span></h2>
           </Reveal>
           <Reveal className="lg:col-span-5" delay={0.1}>

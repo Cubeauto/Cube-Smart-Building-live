@@ -75,6 +75,7 @@ class EnquiryIn(BaseModel):
     preferred_date: str = Field(default="", max_length=20)
     preferred_time: str = Field(default="", max_length=20)
     contact_method: str = Field(default="", max_length=30)
+    project_type: str = Field(default="", max_length=60)
 
 
 class Enquiry(EnquiryIn):
@@ -139,7 +140,7 @@ def _alert_html(e: Enquiry) -> str:
             ("Location", e.location), ("Home model", e.home_model), ("Storeys", e.storeys),
             ("Automation", e.automation), ("Add-ons", ", ".join(e.addons)),
             ("Preferred date", e.preferred_date), ("Preferred time", e.preferred_time),
-            ("Contact method", e.contact_method), ("Message", e.message)]
+            ("Contact method", e.contact_method), ("Project type", e.project_type), ("Message", e.message)]
     body = "".join(
         f'<tr><td style="padding:6px 12px;color:#64748b;font-size:13px;width:140px">{escape(k)}</td>'
         f'<td style="padding:6px 12px;color:#0f172a;font-size:14px">{escape(v)}</td></tr>'
@@ -173,7 +174,7 @@ def _customer_html(e: Enquiry) -> str:
     rows = [("Home", e.home_model), ("Storeys", {"single": "Single storey", "double": "Double storey"}.get(e.storeys, "")),
             ("ABB free@home", e.automation), ("Smart add-ons", ", ".join(e.addons)),
             ("Preferred date", e.preferred_date), ("Preferred time", e.preferred_time),
-            ("Meeting type", e.contact_method), ("Build location", e.location), ("Your message", e.message),
+            ("Project", e.project_type), ("How we'll reach you", e.contact_method), ("Build location", e.location), ("Your message", e.message),
             ("Your phone", e.phone)]
     body = "".join(
         f'<tr><td style="padding:10px 16px;color:#5f6368;font-size:13px;width:150px;border-bottom:1px solid #ededed">{escape(k)}</td>'

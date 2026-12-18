@@ -20,6 +20,16 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Original SVG cube logo + favicon.
 - /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
 
+## Iteration 10 (2026-12-18) — review fixes
+- Photos: hero is now an AI-generated Australian single-storey modular home (video removed); Monolith 60/120 images replaced with AI single-storey Australian homes (illustrative, not real Cube jobs).
+- Contact: "Phone line answered 24/7" + "Office: Mon–Fri 8–5" labelled separately. Name unified to "Cube Smart Building" (no "Cube Automation" in copy).
+- Merged SmartBento + ABB sections into one SmartSystems section (12 system tiles incl. electrical, motorised blinds, multi-room music; ABB intro, ecosystem, OneTouch lightbox, works-with strip).
+- New Audiences section (new build / upgrade existing home / builders & developers) and About ("Who we are" + trust cards with bracketed placeholders: licence no., ABB partner status, warranty, projects & reviews).
+- One short Enquiry form replaces both forms (type pills, call back vs consultation with date/time, optional package attach). Builder no longer locked; "Continue to enquiry". Backend: project_type field.
+- Readability: no outline headings, mono labels min 12px with less letter-spacing, section numbers removed. Reveal animations no longer fade from blank. Footer Admin link removed; footer/nav links updated (Upgrades, About, Contact).
+- Removed unverified "90% built in factory" / "~10 days per module" hero stats.
+- Placeholders awaiting user: real project photos, licence no., ABB partner status, warranty, reviews; confirm 101@cubeautomation.com.au and 24/7 phone claim.
+
 ## Iteration 9 (2026-12-18)
 - User colour plan applied: orange #F26A1B (buttons/highlights only; logo orange recoloured to the exact same value), charcoal #1A1A1A (header, footer, hero video overlay, ABB Smart Home section, detail-page smart systems + CTA block), warm white #FAFAF8 page backgrounds, light grey #EDEDED cards/lines, text #111111 / #5F6368.
 - Light theme for admin, sign-in (Clerk), toasts; brochure PDF + emails updated. Header now solid charcoal.

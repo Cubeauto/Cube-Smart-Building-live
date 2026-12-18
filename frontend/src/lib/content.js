@@ -2,9 +2,9 @@ export const CONTACT = {
   company: "Cube Smart Building Group Pty Ltd",
   phone: "1300 991 272",
   phoneHref: "tel:1300991272",
-  phoneNote: "24HR / 7 Days",
+  phoneNote: "Phone line answered 24/7",
   email: "101@cubeautomation.com.au",
-  hours: "Mon – Fri: 8:00 am – 5:00 pm",
+  hours: "Office: Mon – Fri, 8:00 am – 5:00 pm",
   coverage: "Australia-wide",
   socials: [
     { id: "facebook", label: "Facebook", href: "https://www.facebook.com/Cubeautomation/" },
@@ -15,7 +15,8 @@ export const CONTACT = {
 };
 
 export const IMG = {
-  hero: "https://images.unsplash.com/photo-1706164971302-e30c0640cc3b?crop=entropy&cs=srgb&fm=jpg&q=85&w=1800",
+  hero: "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/8a20b5363033eed7a9ff9adb50c85262731c152a319238682f565b912aa248a2.jpeg",
+  heroOld: "https://images.unsplash.com/photo-1706164971302-e30c0640cc3b?crop=entropy&cs=srgb&fm=jpg&q=85&w=1800",
   night: "https://images.unsplash.com/photo-1657346088167-b982455bf29a?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
   panel: "https://images.pexels.com/photos/16423104/pexels-photo-16423104.jpeg?auto=compress&cs=tinysrgb&w=1200",
   cctv: "https://images.pexels.com/photos/207574/pexels-photo-207574.jpeg?auto=compress&cs=tinysrgb&w=1000",
@@ -29,13 +30,15 @@ export const HOMES = [
     id: "monolith-60", storeys: "single", series: "Monolith", name: "Monolith 60",
     tagline: "Compact single-storey retreat or secondary dwelling",
     area: "62 m²", beds: 2, baths: 1, modules: 2,
-    image: "https://images.unsplash.com/photo-1712924833046-1c54abac2840?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+    image: "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/32fa23a02bd1ecce71f4c5d278ccfa6b57faf0cf43bce4d6c77270a1e210dcb9.jpeg",
+    oldImage: "https://images.unsplash.com/photo-1712924833046-1c54abac2840?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
   },
   {
     id: "monolith-120", storeys: "single", series: "Monolith", name: "Monolith 120",
     tagline: "Contemporary single-storey family home",
     area: "128 m²", beds: 3, baths: 2, modules: 4,
-    image: "https://images.unsplash.com/photo-1726471809607-b7f016a1696e?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+    image: "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/281851de06b9d8eb1739f201d21be83ea143540c9e9f665165e781768e3e163b.jpeg",
+    oldImage: "https://images.unsplash.com/photo-1726471809607-b7f016a1696e?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
   },
   {
     id: "apex-220", storeys: "double", series: "Apex", name: "Apex 220",
@@ -63,6 +66,8 @@ export const ADDONS = [
   { id: "networking", name: "Networking & Wi-Fi", detail: "Data cabling, rack and whole-home Wi-Fi" },
   { id: "solar", name: "Solar power", detail: "Rooftop solar system sized to the home" },
   { id: "battery", name: "Home battery", detail: "Store solar for night use and backup" },
+  { id: "blinds", name: "Motorised blinds", detail: "Blinds, curtains and shutters on scenes" },
+  { id: "music", name: "Multi-room music", detail: "Speakers and streaming in chosen rooms" },
   { id: "ev", name: "EV charger", detail: "ABB home EV charging" },
 ];
 
@@ -87,7 +92,7 @@ export const PROCESS = [
 
 export const MARQUEE = [
   "ABB free@home", "Single storey", "Double storey", "Security & CCTV", "Networking",
-  "Solar + Battery", "EV charging", "Factory-built", "Australia-wide",
+  "Electrical", "Motorised blinds", "Multi-room music", "Solar + Battery", "EV charging", "Home upgrades", "Australia-wide",
 ];
 
 export const TIMES = ["8:00 am", "9:00 am", "10:00 am", "11:00 am", "1:00 pm", "2:00 pm", "3:00 pm", "4:00 pm"];

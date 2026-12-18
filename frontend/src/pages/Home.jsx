@@ -4,25 +4,36 @@ import { Nav } from "../components/site/Nav";
 import { Hero } from "../components/site/Hero";
 import { EditorialMarquee } from "../components/site/Marquee";
 import { Homes } from "../components/site/Homes";
-import { SmartBento } from "../components/site/SmartBento";
-import { AbbSmartHome } from "../components/site/AbbSmartHome";
+import { SmartSystems } from "../components/site/SmartSystems";
+import { Audiences } from "../components/site/Audiences";
 import { ProcessStages } from "../components/site/ProcessStages";
 import { Builder } from "../components/site/Builder";
-import { Consult } from "../components/site/Consult";
+import { About } from "../components/site/About";
+import { Enquiry } from "../components/site/Enquiry";
 import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { scrollToId } from "../lib/api";
+import { HOMES, AUTOMATION, ADDONS } from "../lib/content";
 
 export default function HomePage() {
   const location = useLocation();
-  const [build, setBuild] = useState({ homeId: new URLSearchParams(location.search).get("home") ?? "", autoId: "advanced", addons: ["security", "networking", "solar", "battery"] });
+  const presetHome = new URLSearchParams(location.search).get("home") ?? "";
+  const [build, setBuild] = useState({ homeId: presetHome, autoId: "advanced", addons: ["security", "networking", "solar", "battery"], touched: !!presetHome });
+  const [type, setType] = useState("new");
   useEffect(() => {
     const id = location.hash.slice(1);
     if (!id) return undefined;
     const t = setTimeout(() => scrollToId(id), 400);
     return () => clearTimeout(t);
   }, [location.hash]);
-  const configure = (homeId) => { setBuild((b) => ({ ...b, homeId })); scrollToId("builder"); };
+  const configure = (homeId) => { setBuild((b) => ({ ...b, homeId, touched: true })); scrollToId("builder"); };
+  const pick = (id, target) => { setType(id); scrollToId(target); };
+  const home = HOMES.find((h) => h.id === build.homeId);
+  const pkg = {
+    touched: build.touched, home: home?.name ?? "", storeys: home?.storeys ?? "",
+    automation: AUTOMATION.find((a) => a.id === build.autoId)?.name ?? "",
+    addons: ADDONS.filter((a) => build.addons.includes(a.id)).map((a) => a.name),
+  };
 
   return (
     <main data-testid="home-page" className="bg-[#FAFAF8]">
@@ -31,11 +42,12 @@ export default function HomePage() {
       <Hero />
       <EditorialMarquee />
       <Homes onConfigure={configure} />
-      <SmartBento />
-      <AbbSmartHome />
+      <SmartSystems />
+      <Audiences onPick={pick} />
       <ProcessStages />
-      <Builder state={build} setState={setBuild} />
-      <Consult />
+      <Builder state={build} setState={(s) => setBuild({ ...s, touched: true })} />
+      <About />
+      <Enquiry type={type} setType={setType} pkg={pkg} />
       <Footer />
     </main>
   );

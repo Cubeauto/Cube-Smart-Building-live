@@ -62,10 +62,8 @@ const HeroVideo = ({ scrollYProgress }) => {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
   return (
     <motion.div style={{ scale, y }} className="absolute inset-0">
-      <video data-testid="hero-video" className="h-full w-full object-cover" autoPlay muted loop playsInline poster={IMG.hero} preload="auto">
-        <source src={`${process.env.PUBLIC_URL || ""}/hero-building.webm`} type="video/webm" />
-        <source src={`${process.env.PUBLIC_URL || ""}/hero-building.mp4`} type="video/mp4" />
-      </video>
+      <motion.img data-testid="hero-image" src={IMG.hero} alt="Contemporary Australian single-storey modular home at golden hour" className="h-full w-full object-cover"
+        initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }} />
     </motion.div>
   );
 };
@@ -101,7 +99,7 @@ export const Hero = () => {
             </a>
           </motion.div>
           <div className="mt-12 grid max-w-xl grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 backdrop-blur-md sm:grid-cols-4">
-            {[["90%", "Built in factory"], ["~10", "Days per module"], ["1–2", "Storeys"], ["AU", "Wide delivery"]].map(([v, l]) => (
+            {[["1–2", "Storeys"], ["ABB", "free@home inside"], ["Solar", "+ battery ready"], ["AU", "Australia-wide"]].map(([v, l]) => (
               <div key={l} className="bg-[#1A1A1A]/70 p-4">
                 <div className="font-display text-2xl font-bold text-white">{v}</div>
                 <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">{l}</div>

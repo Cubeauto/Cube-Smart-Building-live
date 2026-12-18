@@ -104,7 +104,7 @@ const SmartSection = ({ home }) => (
     <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
       <Reveal>
         <Eyebrow>Smart systems for this home</Eyebrow>
-        <h2 className="font-display mt-6 max-w-3xl text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl">Pre-wired in the factory. <span className="text-stroke">Ready on move-in day.</span></h2>
+        <h2 className="font-display mt-6 max-w-3xl text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl">Pre-wired in the factory. <span className="text-[#F26A1B]">Ready on move-in day.</span></h2>
       </Reveal>
       <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {home.smart.map(([id, title, text], i) => {

@@ -49,6 +49,8 @@ html.lenis, html.lenis body { height: auto; }
 @layer utilities {
     .font-display { font-family: "Outfit", sans-serif; }
     .font-mono { font-family: "JetBrains Mono", monospace; }
+    .font-mono.uppercase { letter-spacing: 0.08em !important; }
+    .text-\[10px\], .text-\[11px\] { font-size: 12px !important; }
     .text-stroke { color: transparent; -webkit-text-stroke: 1.5px #f26a1b; }
     .glass { background: rgba(26, 26, 26, 0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); }
     .spotlight { background: linear-gradient(to top, rgba(10, 10, 12, 0.6), transparent 40%); }

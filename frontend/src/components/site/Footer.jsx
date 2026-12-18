@@ -1,11 +1,10 @@
-import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin, Youtube, ArrowUp } from "lucide-react";
 import { CONTACT } from "../../lib/content";
 import { Logo } from "./Logo";
 import { useGoTo } from "../../lib/api";
 
 const ICONS = { facebook: Facebook, instagram: Instagram, linkedin: Linkedin, youtube: Youtube };
-const SITE = [["homes", "Homes"], ["smart", "Smart systems"], ["process", "Process"], ["builder", "Build yours"], ["consult", "Consultation"]];
+const SITE = [["homes", "Homes"], ["smart", "Smart systems"], ["upgrade", "Upgrade an existing home"], ["process", "Process"], ["builder", "Build your package"], ["about", "Who we are"], ["consult", "Contact"]];
 
 export const Footer = () => {
   const goTo = useGoTo();
@@ -41,7 +40,6 @@ export const Footer = () => {
       <div className="flex flex-col gap-4 border-t border-white/10 py-8 text-xs sm:flex-row sm:items-center sm:justify-between">
         <p>© 2026 {CONTACT.company}. All rights reserved.</p>
         <div className="flex items-center gap-6">
-          <Link to="/admin" data-testid="footer-admin-link" className="hover:text-white">Admin</Link>
           <button onClick={() => (window.__lenis ? window.__lenis.scrollTo(0) : window.scrollTo(0, 0))} data-testid="footer-back-to-top" className="flex items-center gap-2 hover:text-white">Back to top <ArrowUp className="h-3.5 w-3.5" /></button>
         </div>
       </div>

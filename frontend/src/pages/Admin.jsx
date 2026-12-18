@@ -19,7 +19,7 @@ const toCsv = (rows) => {
 
 const Detail = ({ e }) => (
   <div className="grid gap-x-8 gap-y-2 text-sm text-[#5F6368] sm:grid-cols-2">
-    {[["Email", e.email], ["Phone", e.phone], ["Location", e.location], ["Home", e.home_model], ["Automation", e.automation],
+    {[["Project", e.project_type], ["Email", e.email], ["Phone", e.phone], ["Location", e.location], ["Home", e.home_model], ["Automation", e.automation],
       ["Add-ons", (e.addons ?? []).join(", ")], ["Preferred", [e.preferred_date, e.preferred_time, e.contact_method].filter(Boolean).join(" · ")], ["Message", e.message]]
       .filter(([, v]) => v).map(([k, v]) => <p key={k}><span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5F6368]">{k}: </span>{v}</p>)}
   </div>

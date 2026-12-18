@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { HOMES, AUTOMATION, ADDONS } from "../../lib/content";
 import { Reveal, Eyebrow } from "./Reveal";
-import { ContactForm } from "./ContactForm";
+import { scrollToId } from "../../lib/api";
 
 const Step = ({ n, title, children, testid }) => (
   <div data-testid={testid} className="border-t border-[#DADADA] pt-8">
@@ -34,6 +34,7 @@ const Summary = ({ home, auto, addons }) => (
         </dd></div>
     </dl>
     <p className="mt-6 border-t border-[#DADADA] pt-5 text-xs leading-relaxed text-[#5F6368]">Pricing depends on your site, finishes and system sizes. We'll send a written quote for this package.</p>
+    <button data-testid="builder-continue-button" onClick={() => scrollToId("consult")} className="btn-primary mt-6 w-full justify-center">Continue to enquiry</button>
   </div>
 );
 
@@ -48,12 +49,12 @@ export const Builder = ({ state, setState }) => {
     <section id="builder" data-testid="builder-section" className="border-t border-[#EDEDED] bg-[#FAFAF8] py-24 text-[#111111] lg:py-36">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <Reveal>
-          <Eyebrow>04 — Build your package</Eyebrow>
-          <h2 className="font-display mt-6 max-w-4xl text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl lg:text-6xl">Pick a home. Add the brains. <span className="text-stroke">Get a quote.</span></h2>
+          <Eyebrow light>Build your package</Eyebrow>
+          <h2 className="font-display mt-6 max-w-4xl text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl lg:text-6xl">Pick a home. Add the brains. <span className="text-[#5F6368]">Get a quote.</span></h2>
         </Reveal>
         <div className="mt-16 grid gap-12 lg:grid-cols-12">
           <div className="space-y-12 lg:col-span-7">
-            <Step n="1" title="Choose your home" testid="configurator-step-model-select">
+            <Step n="1" title="Choose your home (optional)" testid="configurator-step-model-select">
               <div className="grid gap-3 sm:grid-cols-2">
                 {HOMES.map((h) => <Option key={h.id} testid={`builder-home-${h.id}`} active={homeId === h.id} onClick={() => setState({ ...state, homeId: h.id })} title={h.name} detail={`${h.storeys === "single" ? "Single" : "Double"} storey · ${h.area} · ${h.beds} bed`} />)}
               </div>
@@ -63,16 +64,10 @@ export const Builder = ({ state, setState }) => {
                 {AUTOMATION.map((a) => <Option key={a.id} testid={`builder-auto-${a.id}`} active={autoId === a.id} onClick={() => setState({ ...state, autoId: a.id })} title={a.name} detail={a.detail} />)}
               </div>
             </Step>
-            <Step n="3" title="Security, network & energy" testid="configurator-step-energy-select">
+            <Step n="3" title="Add smart systems" testid="configurator-step-energy-select">
               <div className="grid gap-3 sm:grid-cols-2">
                 {ADDONS.map((a) => <Option key={a.id} testid={`builder-addon-${a.id}`} active={addons.includes(a.id)} onClick={() => toggle(a.id)} title={a.name} detail={a.detail} />)}
               </div>
-            </Step>
-            <Step n="4" title="Where should we send your quote?" testid="configurator-step-details">
-              <ContactForm dark kind="build" prefix="builder" submitLabel="Request my package quote" disabled={!home}
-                extra={{ home_model: home?.name ?? "", storeys: home?.storeys ?? "", automation: auto?.name ?? "", addons: addonNames }}>
-                {!home && <p data-testid="builder-select-home-hint" className="text-sm text-[#F26A1B]">Choose a home in step 1 to continue.</p>}
-              </ContactForm>
             </Step>
           </div>
           <div className="lg:col-span-5"><div className="lg:sticky lg:top-28"><Summary home={home} auto={auto} addons={addonNames} /></div></div>
