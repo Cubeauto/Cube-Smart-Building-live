@@ -20,6 +20,9 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Original SVG cube logo + favicon.
 - /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
 
+## Iteration 12 (2026-12-18)
+- New /portfolio page (src/pages/Portfolio.jsx, data in src/lib/portfolio.js): 18 real projects copied from cubeautomation.com.au/portfolio, images saved in /public/portfolio. Civil, hoist and electrical items excluded; duplicate chandelier merged; "Cube Automation" wording dropped. Featured project, category filters, lightbox, enquiry CTA. Linked from nav + footer.
+
 ## Iteration 11 (2026-12-18)
 - Removed the word "electrical/electricians" from all site copy (systems tile → "Wall touch panels", About → "licensed installers", Audiences, marquee, process stage items reworded).
 

@@ -26,5 +26,8 @@ export function scrollToId(id) {
 // Scrolls to a home-page section, navigating back to the home page first when needed.
 export function useGoTo() {
   const navigate = useNavigate();
-  return (id) => (document.getElementById(id) ? scrollToId(id) : navigate(`/#${id}`));
+  return (id) => {
+    if (id.startsWith("/")) return navigate(id);
+    return document.getElementById(id) ? scrollToId(id) : navigate(`/#${id}`);
+  };
 }

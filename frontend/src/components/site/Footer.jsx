@@ -4,7 +4,7 @@ import { Logo } from "./Logo";
 import { useGoTo } from "../../lib/api";
 
 const ICONS = { facebook: Facebook, instagram: Instagram, linkedin: Linkedin, youtube: Youtube };
-const SITE = [["homes", "Homes"], ["smart", "Smart systems"], ["upgrade", "Upgrade an existing home"], ["process", "Process"], ["builder", "Build your package"], ["about", "Who we are"], ["consult", "Contact"]];
+const SITE = [["homes", "Homes"], ["smart", "Smart systems"], ["upgrade", "Upgrade an existing home"], ["process", "Process"], ["builder", "Build your package"], ["/portfolio", "Portfolio"], ["about", "Who we are"], ["consult", "Contact"]];
 
 export const Footer = () => {
   const goTo = useGoTo();
@@ -24,7 +24,7 @@ export const Footer = () => {
         </div>
         <div className="md:col-span-3">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Site</p>
-          <ul className="mt-5 space-y-3">{SITE.map(([id, l]) => <li key={id}><button data-testid={`footer-link-${id}`} onClick={() => goTo(id)} className="hover:text-white">{l}</button></li>)}</ul>
+          <ul className="mt-5 space-y-3">{SITE.map(([id, l]) => <li key={id}><button data-testid={`footer-link-${id.replace("/", "")}`} onClick={() => goTo(id)} className="hover:text-white">{l}</button></li>)}</ul>
         </div>
         <div className="md:col-span-4">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Contact</p>
