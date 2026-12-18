@@ -5,6 +5,7 @@ import { Hero } from "../components/site/Hero";
 import { EditorialMarquee } from "../components/site/Marquee";
 import { Homes } from "../components/site/Homes";
 import { SmartBento } from "../components/site/SmartBento";
+import { AbbSmartHome } from "../components/site/AbbSmartHome";
 import { Process } from "../components/site/Process";
 import { Builder } from "../components/site/Builder";
 import { Consult } from "../components/site/Consult";
@@ -31,6 +32,7 @@ export default function HomePage() {
       <EditorialMarquee />
       <Homes onConfigure={configure} />
       <SmartBento />
+      <AbbSmartHome />
       <Process />
       <Builder state={build} setState={setBuild} />
       <Consult />

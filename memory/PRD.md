@@ -20,6 +20,9 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Original SVG cube logo + favicon.
 - /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
 
+## Iteration 7 (2026-12-18)
+- Added "ABB Smart Home — Everything connected in one app" section (AbbSmartHome.jsx, after SmartBento) copied from cubesmartbuilding.com.au: ABB logo, copy, 8 control ticks, ecosystem diagram, OneTouch panel with tap-to-enlarge lightbox, "Works with" partner marquee, 12 feature tiles. Images saved to /public/abb.
+
 ## Iteration 6 (2026-12-18)
 - New official logo (orange #F56801 + black, "Cube Smart Building Group"): background removed; dark-site version has black cube tiles turned white (cube-logo.png), original colours kept in cube-logo-light.png; favicon from the CB mark. Logo enlarged (nav h-12/sm:h-14, nav 84px; footer h-20).
 - Whole site accent switched lime → logo orange #F56801 (black #0A0A0C / #161618, light #F4F4F5); brochure PDF + customer email updated.
