@@ -1,9 +1,10 @@
+import { useNavigate } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
-import { useGoTo } from "../../lib/api";
 import { CONTACT } from "../../lib/content";
 
-export const PageCTA = ({ title }) => {
-  const goTo = useGoTo();
+export const PageCTA = ({ title, project = "" }) => {
+  const navigate = useNavigate();
+  const enquire = () => navigate(project ? `/?project=${encodeURIComponent(project)}#consult` : "/#consult");
   return (
     <section className="bg-[#FAFAF8] pb-24">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
@@ -13,7 +14,7 @@ export const PageCTA = ({ title }) => {
             <p className="mt-2 text-zinc-300">Tell us about your home or project and we'll call you back.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <button data-testid="page-cta-enquire" onClick={() => goTo("consult")} className="btn-primary">Start an enquiry <ArrowRight className="h-4 w-4" /></button>
+            <button data-testid="page-cta-enquire" onClick={enquire} className="btn-primary">Start an enquiry <ArrowRight className="h-4 w-4" /></button>
             <a href={CONTACT.phoneHref} data-testid="page-cta-call" className="btn-ghost"><Phone className="h-4 w-4" /> {CONTACT.phone}</a>
           </div>
         </div>

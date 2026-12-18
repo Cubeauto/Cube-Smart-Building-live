@@ -30,6 +30,15 @@ def test_public_lists(c):
     assert c.get("/api/projects/byron-bay-villas").json()["systems"]
 
 
+def test_share_page_and_enquiry_source(c):
+    r = c.get("/api/share/portfolio/lin-residence", headers={"x-forwarded-proto": "https", "x-forwarded-host": "example.com"})
+    assert r.status_code == 200
+    assert 'og:title" content="Lin Residence | Cube Smart Building"' in r.text
+    assert 'og:image" content="https://example.com/portfolio/lin-residence.jpg"' in r.text
+    assert "https://example.com/portfolio/lin-residence" in r.text
+    assert c.get("/api/share/portfolio/nope").status_code == 404
+
+
 def test_crud_upload_and_review(c):
     up = c.post("/api/admin/uploads", files={"file": ("a.png", io.BytesIO(b"\x89PNG fake"), "image/png")})
     assert up.status_code == 200, up.text
@@ -39,11 +48,12 @@ def test_crud_upload_and_review(c):
     assert bad.status_code == 400
 
     body = {"title": "TEST_Project", "category": "Smart Home", "photos": [url], "systems": ["CCTV"],
-            "review": {"quote": "Great job", "name": "TEST"}}
+            "before_photo": url, "after_photo": url, "review": {"quote": "Great job", "name": "TEST"}}
     p = c.post("/api/admin/projects", json=body)
     assert p.status_code == 201, p.text
     pid = p.json()["id"]
-    assert c.get(f"/api/projects/{pid}").json()["review"]["quote"] == "Great job"
+    got = c.get(f"/api/projects/{pid}").json()
+    assert got["review"]["quote"] == "Great job" and got["before_photo"] == url
 
     # home page is already full (3 seeded favourites)
     assert c.put(f"/api/admin/projects/{pid}", json={**body, "homepage": True}).status_code == 400

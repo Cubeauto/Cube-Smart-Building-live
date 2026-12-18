@@ -10,6 +10,8 @@ import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { ProjectCard } from "../components/site/ProjectCard";
 import { PageCTA } from "../components/site/PageCTA";
+import { BeforeAfter } from "../components/site/BeforeAfter";
+import { ShareButtons } from "../components/site/ShareButtons";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -46,6 +48,13 @@ const Body = ({ p }) => (
       <div className="mt-10 grid gap-12 lg:grid-cols-12">
         <motion.div className="min-w-0 lg:col-span-7" initial={{ opacity: 0.3, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
           <Gallery p={p} />
+          {p.before_photo && p.after_photo && (
+            <div className="mt-12">
+              <h2 className="font-display text-2xl font-bold">Before and after</h2>
+              <p className="mt-1 text-sm text-[#5F6368]">Drag the handle to compare.</p>
+              <div className="mt-4"><BeforeAfter before={p.before_photo} after={p.after_photo} title={p.title} /></div>
+            </div>
+          )}
         </motion.div>
         <div className="lg:col-span-5">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#F26A1B]">{p.category}</p>
@@ -67,6 +76,7 @@ const Body = ({ p }) => (
               {p.review.name && <figcaption className="mt-4 text-sm text-zinc-300">— {p.review.name}</figcaption>}
             </figure>
           )}
+          <ShareButtons p={p} />
         </div>
       </div>
     </div>
@@ -112,7 +122,7 @@ export default function ProjectDetailPage() {
         </div>
       )}
       {state.p && <><Body p={state.p} /><More id={id} /></>}
-      <PageCTA title="Want a project like this?" />
+      <PageCTA title="Want a project like this?" project={state.p?.title ?? ""} />
       <Footer />
     </main>
   );

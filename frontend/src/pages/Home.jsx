@@ -19,6 +19,7 @@ import { HOMES, AUTOMATION, ADDONS } from "../lib/content";
 export default function HomePage() {
   const location = useLocation();
   const presetHome = new URLSearchParams(location.search).get("home") ?? "";
+  const [project, setProject] = useState(new URLSearchParams(location.search).get("project") ?? "");
   const [build, setBuild] = useState({ homeId: presetHome, autoId: "advanced", addons: ["security", "networking", "solar", "battery"], touched: !!presetHome });
   const [type, setType] = useState("new");
   useEffect(() => {
@@ -49,7 +50,7 @@ export default function HomePage() {
       <Builder state={build} setState={(s) => setBuild({ ...s, touched: true })} />
       <ProjectsStrip />
       <About />
-      <Enquiry type={type} setType={setType} pkg={pkg} />
+      <Enquiry type={type} setType={setType} pkg={pkg} project={project} clearProject={() => setProject("")} />
       <Footer />
     </main>
   );

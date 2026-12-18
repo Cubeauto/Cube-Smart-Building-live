@@ -80,6 +80,7 @@ class EnquiryIn(BaseModel):
     preferred_time: str = Field(default="", max_length=20)
     contact_method: str = Field(default="", max_length=30)
     project_type: str = Field(default="", max_length=60)
+    source_project: str = Field(default="", max_length=100)
 
 
 class Enquiry(EnquiryIn):
@@ -140,7 +141,7 @@ KIND_LABEL = {"quote": "Quote request", "build": "Home package build", "booking"
 
 
 def _alert_html(e: Enquiry) -> str:
-    rows = [("Type", KIND_LABEL[e.kind]), ("Name", e.name), ("Email", e.email), ("Phone", e.phone),
+    rows = [("Type", KIND_LABEL[e.kind]), ("Enquired about", e.source_project), ("Name", e.name), ("Email", e.email), ("Phone", e.phone),
             ("Location", e.location), ("Home model", e.home_model), ("Storeys", e.storeys),
             ("Automation", e.automation), ("Add-ons", ", ".join(e.addons)),
             ("Preferred date", e.preferred_date), ("Preferred time", e.preferred_time),
@@ -175,7 +176,7 @@ CUSTOMER_INTRO = {
 
 
 def _customer_html(e: Enquiry) -> str:
-    rows = [("Home", e.home_model), ("Storeys", {"single": "Single storey", "double": "Double storey"}.get(e.storeys, "")),
+    rows = [("Enquired about", e.source_project), ("Home", e.home_model), ("Storeys", {"single": "Single storey", "double": "Double storey"}.get(e.storeys, "")),
             ("ABB free@home", e.automation), ("Smart add-ons", ", ".join(e.addons)),
             ("Preferred date", e.preferred_date), ("Preferred time", e.preferred_time),
             ("Project", e.project_type), ("How we'll reach you", e.contact_method), ("Build location", e.location), ("Your message", e.message),

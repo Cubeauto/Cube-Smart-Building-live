@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Loader2, Phone, Mail, Clock } from "lucide-react";
+import { Loader2, Phone, Mail, Clock, X } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, TIMES } from "../../lib/content";
 import { submitEnquiry } from "../../lib/api";
@@ -29,7 +29,7 @@ const PackageNote = ({ pkg, include, setInclude }) => (
   </label>
 );
 
-export const Enquiry = ({ type, setType, pkg }) => {
+export const Enquiry = ({ type, setType, pkg, project = "", clearProject }) => {
   const [v, setV] = useState(EMPTY);
   const [reach, setReach] = useState("call");
   const [include, setInclude] = useState(true);
@@ -49,6 +49,7 @@ export const Enquiry = ({ type, setType, pkg }) => {
         contact_method: reach === "consult" ? "Consultation" : "Call me back",
         preferred_date: reach === "consult" ? v.date : "", preferred_time: reach === "consult" ? v.time : "",
         home_model: withPkg ? pkg.home : "", storeys: withPkg ? pkg.storeys : "", automation: withPkg ? pkg.automation : "", addons: withPkg ? pkg.addons : [],
+        source_project: project.slice(0, 100),
       });
       setDone(true);
       setV(EMPTY);
@@ -82,6 +83,12 @@ export const Enquiry = ({ type, setType, pkg }) => {
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-6" data-testid="enquiry-form">
+              {project && (
+                <div data-testid="enquiry-project-note" className="flex items-center justify-between gap-3 border border-[#F26A1B]/40 bg-[#F26A1B]/5 px-4 py-3 text-sm">
+                  <span><span className="font-medium">Enquiring about:</span> {project}</span>
+                  <button type="button" data-testid="enquiry-project-clear" onClick={clearProject} aria-label="Remove project" className="text-[#5F6368] hover:text-[#111111]"><X className="h-4 w-4" /></button>
+                </div>
+              )}
               <Field label="I'm looking for"><Pills options={TYPES} value={type} onChange={setType} prefix="enquiry-type" /></Field>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Full name"><input required minLength={2} value={v.name} onChange={set("name")} className="field-light" data-testid="enquiry-name-input" /></Field>

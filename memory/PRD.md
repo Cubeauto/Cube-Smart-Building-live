@@ -20,6 +20,12 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Original SVG cube logo + favicon.
 - /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
 
+## Iteration 14 (2026-12-18)
+- Before/after drag slider on project pages (project fields before_photo/after_photo, uploaded in admin editor).
+- Enquiries from a project page carry `source_project` ("Enquiring about: X" note on the form, shown in admin list, CSV and both emails).
+- Share previews: GET /api/share/portfolio/{id} serves OG/Twitter tags (title, summary, cover photo) then redirects to /portfolio/{id}; project pages have WhatsApp / Facebook / Copy link buttons using that URL.
+- Reviews: admin can add real quotes per project; none added yet (waiting on owner's real quotes).
+
 ## Iteration 13 (2026-12-18)
 - Portfolio moved to MongoDB `projects` (seeded once from backend/portfolio_seed.py; fields: title, category, location, summary, systems[], photos[], review{quote,name}, homepage, published, order, archived soft-delete).
 - Public API: GET /api/projects[?homepage=true], GET /api/projects/{id}, GET /api/portfolio/files/{path}. Admin API: GET/POST /api/admin/projects, PUT/DELETE /api/admin/projects/{id}, POST /api/admin/uploads (Emergent Object Storage, backend/storage.py).

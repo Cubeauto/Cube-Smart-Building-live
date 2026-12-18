@@ -1,9 +1,12 @@
 """Portfolio projects: public read routes, admin CRUD and photo uploads (Emergent Object Storage)."""
 import uuid
 from datetime import datetime, timezone
+from html import escape
+from urllib.parse import quote
 from typing import Callable, List, Optional
 
-from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Request, Response, UploadFile
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 
@@ -31,6 +34,8 @@ class ProjectIn(BaseModel):
     summary: str = Field(default="", max_length=1500)
     systems: List[str] = Field(default_factory=list, max_length=20)
     photos: List[str] = Field(default_factory=list, max_length=20)
+    before_photo: str = Field(default="", max_length=300)
+    after_photo: str = Field(default="", max_length=300)
     review: Review = Field(default_factory=Review)
     homepage: bool = False
     published: bool = True
@@ -86,6 +91,30 @@ def build_router(db, require_admin: Callable) -> APIRouter:
         data, content_type = await run_in_threadpool(get_object, path)
         return Response(content=data, media_type=record.get("content_type", content_type),
                         headers={"Cache-Control": "public, max-age=31536000, immutable"})
+
+    @router.get("/share/portfolio/{project_id}", response_class=HTMLResponse)
+    async def share_page(project_id: str, request: Request):
+        """Link-preview page for WhatsApp/Facebook: crawlers read the tags, people are sent on to the real page."""
+        doc = await db.projects.find_one({**LIVE, "id": project_id, "published": True}, {"_id": 0})
+        proto = request.headers.get("x-forwarded-proto", request.url.scheme).split(",")[0].strip()
+        host = request.headers.get("x-forwarded-host") or request.headers.get("host", "")
+        base = f"{proto}://{host}"
+        if not doc:
+            return HTMLResponse(f'<meta http-equiv="refresh" content="0;url={base}/portfolio">', status_code=404)
+        page = f"{base}/portfolio/{quote(project_id)}"
+        img = (doc.get("photos") or [""])[0]
+        image = f"{base}{img}" if img.startswith("/") else img
+        title = escape(f"{doc['title']} | Cube Smart Building")
+        desc = escape((doc.get("summary") or "A Cube Smart Building project.")[:200])
+        return HTMLResponse(
+            '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<title>{title}</title><meta name="description" content="{desc}">'
+            f'<meta property="og:type" content="article"><meta property="og:site_name" content="Cube Smart Building">'
+            f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
+            f'<meta property="og:image" content="{escape(image)}"><meta property="og:url" content="{escape(page)}">'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{escape(image)}">'
+            f'<link rel="canonical" href="{escape(page)}"><meta http-equiv="refresh" content="0;url={escape(page)}">'
+            f'</head><body><a href="{escape(page)}">View {escape(doc["title"])}</a></body></html>')
 
     @router.get("/admin/projects", response_model=List[Project])
     async def admin_list(_: dict = Depends(require_admin)):

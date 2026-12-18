@@ -7,7 +7,7 @@ import { CATEGORIES, photoUrl } from "../../lib/portfolio";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../ui/alert-dialog";
 
-const EMPTY = { title: "", category: CATEGORIES[0], location: "", summary: "", systems: [], photos: [], review: { quote: "", name: "" }, homepage: false, published: true, order: 100 };
+const EMPTY = { title: "", category: CATEGORIES[0], location: "", summary: "", systems: [], photos: [], before_photo: "", after_photo: "", review: { quote: "", name: "" }, homepage: false, published: true, order: 100 };
 const errMsg = (e, fallback) => (typeof e?.response?.data?.detail === "string" ? e.response.data.detail : fallback);
 
 // Shrinks big photos in the browser so uploads stay fast.
@@ -28,19 +28,47 @@ const Field = ({ label, children }) => (
   <label className="block text-sm font-medium text-[#111111]">{label}<div className="mt-1.5">{children}</div></label>
 );
 
+const uploadOne = async (f, headers) => {
+  if (!/\.(jpe?g|png|webp)$/i.test(f.name)) throw new Error(`${f.name}: use JPG, PNG or WebP`);
+  const fd = new FormData();
+  fd.append("file", await compress(f));
+  try {
+    const r = await axios.post(`${API}/admin/uploads`, fd, { headers: await headers() });
+    return r.data.url;
+  } catch (e) { throw new Error(errMsg(e, `${f.name} could not be uploaded`)); }
+};
+
+const SinglePhoto = ({ label, value, onChange, headers, testid }) => {
+  const [busy, setBusy] = useState(false);
+  const pick = async (f) => {
+    setBusy(true);
+    try { onChange(await uploadOne(f, headers)); } catch (e) { toast.error(e.message); } finally { setBusy(false); }
+  };
+  return (
+    <div>
+      <p className="text-xs font-medium text-[#5F6368]">{label}</p>
+      {value ? (
+        <div className="relative mt-1 h-24 w-32 overflow-hidden rounded-xl border border-[#EDEDED]">
+          <img src={photoUrl(value)} alt="" className="h-full w-full object-cover" />
+          <button type="button" data-testid={`${testid}-remove`} onClick={() => onChange("")} className="absolute bottom-1 right-1 rounded bg-white/90 p-1" title="Remove"><X className="h-3.5 w-3.5" /></button>
+        </div>
+      ) : (
+        <label className={`mt-1 flex h-24 w-32 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-[#111111]/20 text-xs text-[#5F6368] hover:border-[#F26A1B] ${busy ? "pointer-events-none opacity-60" : ""}`}>
+          {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Upload className="h-5 w-5" />}{busy ? "Uploading…" : "Add photo"}
+          <input data-testid={`${testid}-input`} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => { if (e.target.files[0]) pick(e.target.files[0]); e.target.value = ""; }} />
+        </label>
+      )}
+    </div>
+  );
+};
+
 const Photos = ({ photos, setPhotos, headers }) => {
   const [busy, setBusy] = useState(false);
   const upload = async (files) => {
     setBusy(true);
     const added = [];
     for (const f of files) {
-      if (!/\.(jpe?g|png|webp)$/i.test(f.name)) { toast.error(`${f.name}: use JPG, PNG or WebP`); continue; }
-      try {
-        const fd = new FormData();
-        fd.append("file", await compress(f));
-        const r = await axios.post(`${API}/admin/uploads`, fd, { headers: await headers() });
-        added.push(r.data.url);
-      } catch (e) { toast.error(errMsg(e, `${f.name} could not be uploaded`)); }
+      try { added.push(await uploadOne(f, headers)); } catch (e) { toast.error(e.message); }
     }
     setPhotos((p) => [...p, ...added]);
     setBusy(false);
@@ -102,6 +130,14 @@ const Editor = ({ initial, onClose, onSaved, headers }) => {
           <Field label="About the project"><textarea data-testid="project-form-summary" rows={4} value={f.summary} onChange={set("summary")} className="field-dark" /></Field>
           <Field label="Systems installed (one per line)"><textarea data-testid="project-form-systems" rows={4} value={systems} onChange={(e) => setSystems(e.target.value)} className="field-dark" /></Field>
           <Field label="Photos"><Photos photos={f.photos} setPhotos={setPhotos} headers={headers} /></Field>
+          <div className="rounded-2xl border border-[#EDEDED] bg-white p-4">
+            <p className="text-sm font-medium">Before and after (optional)</p>
+            <p className="text-xs text-[#5F6368]">Add both to show a drag slider on the project page. Best taken from the same spot.</p>
+            <div className="mt-3 flex gap-4">
+              <SinglePhoto label="Before" testid="project-form-before" value={f.before_photo} headers={headers} onChange={(u) => setF((s) => ({ ...s, before_photo: u }))} />
+              <SinglePhoto label="After" testid="project-form-after" value={f.after_photo} headers={headers} onChange={(u) => setF((s) => ({ ...s, after_photo: u }))} />
+            </div>
+          </div>
           <div className="rounded-2xl border border-[#EDEDED] bg-white p-4">
             <p className="text-sm font-medium">Customer review (optional, real quotes only)</p>
             <textarea data-testid="project-form-review-quote" rows={3} placeholder="What the customer said" value={f.review.quote} onChange={(e) => setF((s) => ({ ...s, review: { ...s.review, quote: e.target.value } }))} className="field-dark mt-2" />
