@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ClerkProvider } from "@clerk/react";
-import { dark } from "@clerk/ui/themes";
 
 const appearance = {
-  theme: dark,
-  variables: { colorPrimary: "#F56801", colorPrimaryForeground: "#0A0A0C", colorBackground: "#161618", fontFamily: "'Plus Jakarta Sans', sans-serif", borderRadius: "0.9rem" },
+  variables: { colorPrimary: "#F26A1B", colorPrimaryForeground: "#111111", colorBackground: "#FFFFFF", colorForeground: "#111111", fontFamily: "'Plus Jakarta Sans', sans-serif", borderRadius: "0.9rem" },
 };
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -30,7 +28,7 @@ export default function ClerkAuthProvider({ children }) {
     return () => { cancelled = true; };
   }, []);
 
-  if (unavailable) return <p style={{ padding: 24, color: "#F4F4F5" }}>Sign-in is unavailable right now. Refresh the page to try again.</p>;
+  if (unavailable) return <p style={{ padding: 24, color: "#111111" }}>Sign-in is unavailable right now. Refresh the page to try again.</p>;
   if (!config) return null;
   return (
     <ClerkProvider

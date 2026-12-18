@@ -1,8 +1,8 @@
 import { jsPDF } from "jspdf";
 import { CONTACT } from "./content";
 
-const INK = [10, 10, 12], MUTED = [82, 82, 91], TIMBER = [10, 10, 12], LIME = [245, 104, 1];
-const FILL = { living: [253, 230, 212], bed: [255, 255, 255], wet: [228, 228, 231], service: [244, 244, 245] };
+const INK = [17, 17, 17], MUTED = [95, 99, 104], TIMBER = [17, 17, 17], LIME = [242, 106, 27];
+const FILL = { living: [253, 230, 212], bed: [255, 255, 255], wet: [237, 237, 237], service: [245, 245, 242] };
 
 export const unitArea = (home) => {
   const [gw, gh] = home.grid;
@@ -35,7 +35,7 @@ export async function downloadBrochure(home) {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const W = 210, M = 14;
   doc.setFillColor(255, 255, 255).rect(0, 0, W, 297, "F");
-  doc.setFillColor(10, 10, 12).rect(0, 0, W, 27, "F");
+  doc.setFillColor(26, 26, 26).rect(0, 0, W, 27, "F");
   try { doc.addImage(await toDataUrl(`${process.env.PUBLIC_URL || ""}/cube-logo.png`), "PNG", M, 10, 32, 12); } catch { doc.setFontSize(16).setTextColor(...TIMBER).text("CUBE", M, 18); }
   doc.setFontSize(8).setTextColor(255, 255, 255).text(`${CONTACT.phone}  ·  ${CONTACT.email}`, W - M, 17, { align: "right" });
   doc.setDrawColor(...LIME).setLineWidth(1.2).line(0, 27, W, 27);
@@ -69,7 +69,7 @@ export async function downloadBrochure(home) {
     doc.setFont("helvetica", "normal").setFontSize(8).setTextColor(...MUTED).text(doc.splitTextToSize(text, 86), cx + 4, cy + 4.5);
   });
 
-  doc.setFillColor(10, 10, 12).rect(0, 279, W, 18, "F");
+  doc.setFillColor(26, 26, 26).rect(0, 279, W, 18, "F");
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(8).text(`${CONTACT.company}  ·  ${CONTACT.phone} (${CONTACT.phoneNote})  ·  ${CONTACT.email}  ·  ${CONTACT.coverage}`, W / 2, 289, { align: "center" });
   doc.save(`Cube-${home.id}-brochure.pdf`);

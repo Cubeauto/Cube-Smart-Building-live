@@ -40,24 +40,24 @@ export const Consult = () => {
   const [q, setQ] = useState({ home: "", message: "" });
 
   return (
-    <section id="consult" data-testid="consult-section" className="bg-[#F4F4F5] py-24 text-[#0A0A0C] lg:py-36">
+    <section id="consult" data-testid="consult-section" className="bg-[#FAFAF8] py-24 text-[#111111] lg:py-36">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
         <Reveal className="lg:col-span-5">
           <Eyebrow light>05 — Talk to us</Eyebrow>
           <h2 className="font-display mt-6 text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl">Book a consult or ask for a quote.</h2>
-          <p className="mt-6 text-base text-zinc-600 md:text-lg">Cube Smart Building works Australia-wide. Tell us where you want to build and we'll take it from there.</p>
+          <p className="mt-6 text-base text-[#5F6368] md:text-lg">Cube Smart Building works Australia-wide. Tell us where you want to build and we'll take it from there.</p>
           <ul className="mt-10 space-y-5">
-            <li><a href={CONTACT.phoneHref} data-testid="consult-phone-link" className="flex items-center gap-4 font-display text-2xl font-bold hover:text-[#0A0A0C]"><Phone className="h-5 w-5 text-[#0A0A0C]" />{CONTACT.phone}<span className="font-mono text-xs font-normal text-zinc-500">{CONTACT.phoneNote}</span></a></li>
-            <li><a href={`mailto:${CONTACT.email}`} data-testid="consult-email-link" className="flex items-center gap-4 text-lg hover:text-[#0A0A0C]"><Mail className="h-5 w-5 text-[#0A0A0C]" />{CONTACT.email}</a></li>
-            <li className="flex items-center gap-4 text-lg text-zinc-700"><Clock className="h-5 w-5 text-[#0A0A0C]" />{CONTACT.hours}</li>
+            <li><a href={CONTACT.phoneHref} data-testid="consult-phone-link" className="flex items-center gap-4 font-display text-2xl font-bold hover:text-[#111111]"><Phone className="h-5 w-5 text-[#111111]" />{CONTACT.phone}<span className="font-mono text-xs font-normal text-[#5F6368]">{CONTACT.phoneNote}</span></a></li>
+            <li><a href={`mailto:${CONTACT.email}`} data-testid="consult-email-link" className="flex items-center gap-4 text-lg hover:text-[#111111]"><Mail className="h-5 w-5 text-[#111111]" />{CONTACT.email}</a></li>
+            <li className="flex items-center gap-4 text-lg text-[#5F6368]"><Clock className="h-5 w-5 text-[#111111]" />{CONTACT.hours}</li>
           </ul>
         </Reveal>
         <Reveal className="lg:col-span-7" delay={0.1}>
-          <div className="rounded-[28px] border border-[#0A0A0C]/10 bg-white p-6 shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] sm:p-10">
-            <div className="mb-8 flex gap-6 border-b border-[#0A0A0C]/10">
+          <div className="rounded-[28px] border border-[#EDEDED] bg-white p-6 shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] sm:p-10">
+            <div className="mb-8 flex gap-6 border-b border-[#EDEDED]">
               {[["booking", "Book a consultation"], ["quote", "Request a quote"]].map(([id, label]) => (
                 <button key={id} data-testid={`consult-tab-${id}`} onClick={() => setTab(id)}
-                  className={`-mb-px border-b-2 pb-4 text-sm font-semibold transition-colors sm:text-base ${tab === id ? "border-[#0A0A0C] text-[#0A0A0C]" : "border-transparent text-zinc-500 hover:text-zinc-800"}`}>{label}</button>
+                  className={`-mb-px border-b-2 pb-4 text-sm font-semibold transition-colors sm:text-base ${tab === id ? "border-[#111111] text-[#111111]" : "border-transparent text-[#5F6368] hover:text-[#111111]"}`}>{label}</button>
               ))}
             </div>
             {tab === "booking" ? (

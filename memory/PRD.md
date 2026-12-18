@@ -20,6 +20,10 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Original SVG cube logo + favicon.
 - /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
 
+## Iteration 9 (2026-12-18)
+- User colour plan applied: orange #F26A1B (buttons/highlights only; logo orange recoloured to the exact same value), charcoal #1A1A1A (header, footer, hero video overlay, ABB Smart Home section, detail-page smart systems + CTA block), warm white #FAFAF8 page backgrounds, light grey #EDEDED cards/lines, text #111111 / #5F6368.
+- Light theme for admin, sign-in (Clerk), toasts; brochure PDF + emails updated. Header now solid charcoal.
+
 ## Iteration 8 (2026-12-18)
 - Replaced the 5-step process with cubesmartbuilding.com.au's "Eight stages, one coordinated build." (ProcessStages.jsx): 8-stage accordion (Design & Approvals → Finishes & Commissioning) with full item lists, sticky intro + parallax steel-fabrication image (saved /public/process-steel.jpg). Old Process.jsx removed.
 

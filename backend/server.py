@@ -176,22 +176,22 @@ def _customer_html(e: Enquiry) -> str:
             ("Meeting type", e.contact_method), ("Build location", e.location), ("Your message", e.message),
             ("Your phone", e.phone)]
     body = "".join(
-        f'<tr><td style="padding:10px 16px;color:#6e665c;font-size:13px;width:150px;border-bottom:1px solid #efe9df">{escape(k)}</td>'
-        f'<td style="padding:10px 16px;color:#0a0a0c;font-size:14px;border-bottom:1px solid #efe9df">{escape(v)}</td></tr>'
+        f'<tr><td style="padding:10px 16px;color:#5f6368;font-size:13px;width:150px;border-bottom:1px solid #ededed">{escape(k)}</td>'
+        f'<td style="padding:10px 16px;color:#111111;font-size:14px;border-bottom:1px solid #ededed">{escape(v)}</td></tr>'
         for k, v in rows if v)
     return (
-        '<table role="presentation" width="100%" style="background:#f4f4f5"><tr><td align="center" style="padding:32px 16px">'
-        '<table role="presentation" width="600" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #e6dfd3;font-family:Arial,sans-serif">'
-        '<tr><td style="padding:28px 32px;background:#0a0a0c;border-bottom:4px solid #f56801">'
-        '<span style="font-size:24px;font-weight:800;letter-spacing:3px;color:#f56801">CUBE</span>'
+        '<table role="presentation" width="100%" style="background:#fafaf8"><tr><td align="center" style="padding:32px 16px">'
+        '<table role="presentation" width="600" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #ededed;font-family:Arial,sans-serif">'
+        '<tr><td style="padding:28px 32px;background:#1a1a1a;border-bottom:4px solid #f26a1b">'
+        '<span style="font-size:24px;font-weight:800;letter-spacing:3px;color:#f26a1b">CUBE</span>'
         '<span style="display:block;font-size:11px;letter-spacing:3px;color:#ffffff">SMART BUILDING</span></td></tr>'
-        f'<tr><td style="padding:28px 32px 8px"><h1 style="margin:0 0 12px;font-size:22px;color:#0a0a0c">Hi {escape(e.name)},</h1>'
-        f'<p style="margin:0;font-size:15px;line-height:1.6;color:#5c554c">{escape(CUSTOMER_INTRO[e.kind])}</p></td></tr>'
-        f'<tr><td style="padding:16px 32px"><p style="margin:0 0 8px;font-size:11px;letter-spacing:2px;color:#0a0a0c">{escape(KIND_LABEL[e.kind].upper())}</p>'
-        f'<table role="presentation" width="100%" style="background:#f4f4f5">{body}</table></td></tr>'
-        '<tr><td style="padding:16px 32px 28px"><p style="margin:0;font-size:14px;color:#5c554c">Need us sooner? Call '
-        '<a href="tel:1300991272" style="color:#0a0a0c;font-weight:bold">1300 991 272</a> (24HR / 7 days) or simply reply to this email.</p></td></tr>'
-        f'<tr><td style="padding:18px 32px;background:#f4f4f5;font-size:12px;color:#6e665c">Sent by {escape(EMAIL_FROM_NAME)} because this email address was entered on our website. '
+        f'<tr><td style="padding:28px 32px 8px"><h1 style="margin:0 0 12px;font-size:22px;color:#111111">Hi {escape(e.name)},</h1>'
+        f'<p style="margin:0;font-size:15px;line-height:1.6;color:#5f6368">{escape(CUSTOMER_INTRO[e.kind])}</p></td></tr>'
+        f'<tr><td style="padding:16px 32px"><p style="margin:0 0 8px;font-size:11px;letter-spacing:2px;color:#111111">{escape(KIND_LABEL[e.kind].upper())}</p>'
+        f'<table role="presentation" width="100%" style="background:#fafaf8">{body}</table></td></tr>'
+        '<tr><td style="padding:16px 32px 28px"><p style="margin:0;font-size:14px;color:#5f6368">Need us sooner? Call '
+        '<a href="tel:1300991272" style="color:#111111;font-weight:bold">1300 991 272</a> (24HR / 7 days) or simply reply to this email.</p></td></tr>'
+        f'<tr><td style="padding:18px 32px;background:#fafaf8;font-size:12px;color:#5f6368">Sent by {escape(EMAIL_FROM_NAME)} because this email address was entered on our website. '
         'If that wasn\'t you, you can ignore this email. We never ask for passwords or card details by email.</td></tr>'
         '</table></td></tr></table>')
 

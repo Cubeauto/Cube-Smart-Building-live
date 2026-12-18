@@ -38,7 +38,7 @@ export const ContactForm = ({ kind, extra = {}, dark = false, submitLabel, prefi
 
   if (done) {
     return (
-      <div data-testid={`${prefix}-success`} className={`rounded-2xl border p-8 ${dark ? "border-[#F56801]/40 bg-[#F56801]/5" : "border-[#0A0A0C]/20 bg-[#F56801]/25"}`}>
+      <div data-testid={`${prefix}-success`} className={`rounded-2xl border p-8 ${dark ? "border-[#F26A1B]/40 bg-[#F26A1B]/5" : "border-[#EDEDED] bg-[#F26A1B]/25"}`}>
         <p className="font-display text-2xl font-bold">Received. Talk soon.</p>
         <p className="mt-2 text-sm opacity-80">Our team will contact you within one business day. Need us sooner? Call 1300 991 272.</p>
         <button data-testid={`${prefix}-again`} onClick={() => setDone(false)} className="mt-5 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4">Send another</button>
@@ -55,7 +55,7 @@ export const ContactForm = ({ kind, extra = {}, dark = false, submitLabel, prefi
         <Field label="Email"><input required type="email" value={v.email} onChange={set("email")} className={input} data-testid={`${prefix}-email-input`} /></Field>
         <Field label="Build location (suburb, state)"><input value={v.location} onChange={set("location")} className={input} data-testid={`${prefix}-location-input`} /></Field>
       </div>
-      <button type="submit" disabled={busy || disabled} data-testid={`${prefix}-submit-button`} className={`${dark ? "btn-primary" : "btn-dark"} w-full justify-center disabled:opacity-50 sm:w-auto`}>
+      <button type="submit" disabled={busy || disabled} data-testid={`${prefix}-submit-button`} className="btn-primary w-full justify-center disabled:opacity-50 sm:w-auto">
         {busy && <Loader2 className="h-4 w-4 animate-spin" />}{submitLabel}
       </button>
     </form>

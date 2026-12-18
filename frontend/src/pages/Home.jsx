@@ -25,7 +25,7 @@ export default function HomePage() {
   const configure = (homeId) => { setBuild((b) => ({ ...b, homeId })); scrollToId("builder"); };
 
   return (
-    <main data-testid="home-page" className="bg-[#0A0A0C]">
+    <main data-testid="home-page" className="bg-[#FAFAF8]">
       <SmoothScroll />
       <Nav />
       <Hero />

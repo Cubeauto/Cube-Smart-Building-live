@@ -10,7 +10,7 @@ const ease = [0.22, 1, 0.36, 1];
 const MaskLine = ({ text, i, accent }) => (
   <span className="block overflow-hidden pb-[0.08em]">
     <motion.span
-      className={`block ${accent ? "text-[#F56801]" : ""}`}
+      className={`block ${accent ? "text-[#F26A1B]" : ""}`}
       initial={{ y: "105%" }}
       animate={{ y: "0%" }}
       transition={{ duration: 1.1, delay: 0.25 + i * 0.14, ease }}
@@ -26,7 +26,7 @@ const Chip = ({ icon: Icon, label, value, className, delay, style }) => (
     style={style}
     className={`glass flex items-center gap-3 px-4 py-3 ${className}`}
   >
-    <Icon className="h-4 w-4 text-[#F56801]" />
+    <Icon className="h-4 w-4 text-[#F26A1B]" />
     <span className="leading-tight">
       <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">{label}</span>
       <span className="block text-sm font-semibold text-white">{value}</span>
@@ -77,14 +77,14 @@ export const Hero = () => {
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
 
   return (
-    <section ref={ref} id="top" data-testid="hero-section" className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#0A0A0C] pb-16 pt-32 text-white lg:pb-20">
+    <section ref={ref} id="top" data-testid="hero-section" className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#1A1A1A] pb-16 pt-32 text-white lg:pb-20">
       <HeroVideo scrollYProgress={scrollYProgress} />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0C]/90 via-[#0A0A0C]/55 to-[#0A0A0C]/20" />
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0A0A0C] to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#1A1A1A]/90 via-[#1A1A1A]/55 to-[#1A1A1A]/20" />
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#1A1A1A] to-transparent" />
       <div className="relative mx-auto grid w-full max-w-[1440px] items-end gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12">
         <motion.div style={{ y, opacity: fade }} className="lg:col-span-8">
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="font-mono text-xs uppercase tracking-[0.3em] text-[#F56801]">
-            <span className="mr-3 inline-block h-2 w-2 bg-[#F56801]" />Cube Smart Building · {CONTACT.coverage}
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="font-mono text-xs uppercase tracking-[0.3em] text-[#F26A1B]">
+            <span className="mr-3 inline-block h-2 w-2 bg-[#F26A1B]" />Cube Smart Building · {CONTACT.coverage}
           </motion.p>
           <h1 data-testid="hero-heading" className="font-display mt-6 text-[2.7rem] font-extrabold uppercase leading-[0.92] tracking-[-0.03em] sm:text-6xl lg:text-[5.6rem]">
             {LINES.map((l, i) => <MaskLine key={l} text={l} i={i} accent={i === 2} />)}
@@ -102,7 +102,7 @@ export const Hero = () => {
           </motion.div>
           <div className="mt-12 grid max-w-xl grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 backdrop-blur-md sm:grid-cols-4">
             {[["90%", "Built in factory"], ["~10", "Days per module"], ["1–2", "Storeys"], ["AU", "Wide delivery"]].map(([v, l]) => (
-              <div key={l} className="bg-[#0A0A0C]/70 p-4">
+              <div key={l} className="bg-[#1A1A1A]/70 p-4">
                 <div className="font-display text-2xl font-bold text-white">{v}</div>
                 <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">{l}</div>
               </div>

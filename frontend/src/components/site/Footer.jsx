@@ -10,7 +10,7 @@ const SITE = [["homes", "Homes"], ["smart", "Smart systems"], ["process", "Proce
 export const Footer = () => {
   const goTo = useGoTo();
   return (
-  <footer data-testid="site-footer" className="grain relative overflow-hidden bg-[#0A0A0C] pt-24 text-zinc-300">
+  <footer data-testid="site-footer" className="grain relative overflow-hidden bg-[#1A1A1A] pt-24 text-zinc-300">
     <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
@@ -19,7 +19,7 @@ export const Footer = () => {
           <div className="mt-8 flex gap-3">
             {CONTACT.socials.map((s) => {
               const Icon = ICONS[s.id];
-              return <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} data-testid={`footer-social-${s.id}`} className="rounded-full border border-white/15 p-3 transition-colors hover:border-[#F56801] hover:text-[#F56801]"><Icon className="h-4 w-4" /></a>;
+              return <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} data-testid={`footer-social-${s.id}`} className="rounded-full border border-white/15 p-3 transition-colors hover:border-[#F26A1B] hover:text-[#F26A1B]"><Icon className="h-4 w-4" /></a>;
             })}
           </div>
         </div>
@@ -30,7 +30,7 @@ export const Footer = () => {
         <div className="md:col-span-4">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Contact</p>
           <ul className="mt-5 space-y-3">
-            <li><a href={CONTACT.phoneHref} className="text-lg font-semibold text-white hover:text-[#F56801]" data-testid="footer-phone">{CONTACT.phone}</a> <span className="text-sm">· {CONTACT.phoneNote}</span></li>
+            <li><a href={CONTACT.phoneHref} className="text-lg font-semibold text-white hover:text-[#F26A1B]" data-testid="footer-phone">{CONTACT.phone}</a> <span className="text-sm">· {CONTACT.phoneNote}</span></li>
             <li><a href={`mailto:${CONTACT.email}`} className="hover:text-white" data-testid="footer-email">{CONTACT.email}</a></li>
             <li>{CONTACT.hours}</li>
             <li>Servicing {CONTACT.coverage}</li>

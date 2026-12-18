@@ -4,36 +4,36 @@ import { Reveal, Eyebrow } from "./Reveal";
 import { ContactForm } from "./ContactForm";
 
 const Step = ({ n, title, children, testid }) => (
-  <div data-testid={testid} className="border-t border-white/10 pt-8">
-    <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#F56801]">Step {n}</p>
-    <h3 className="font-display mt-2 text-2xl font-bold text-white">{title}</h3>
+  <div data-testid={testid} className="border-t border-[#DADADA] pt-8">
+    <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#5F6368]">Step {n}</p>
+    <h3 className="font-display mt-2 text-2xl font-bold text-[#111111]">{title}</h3>
     <div className="mt-6">{children}</div>
   </div>
 );
 
 const Option = ({ active, onClick, title, detail, testid }) => (
   <button type="button" data-testid={testid} onClick={onClick}
-    className={`relative w-full rounded-2xl border p-5 text-left transition-[border-color,background-color] duration-300 ${active ? "border-[#F56801] bg-[#F56801]/10" : "border-white/10 bg-[#161618] hover:border-white/30"}`}>
-    <span className={`absolute right-4 top-4 flex h-5 w-5 items-center justify-center rounded-full border ${active ? "border-[#F56801] bg-[#F56801] text-[#0A0A0C]" : "border-white/25"}`}>{active && <Check className="h-3 w-3" />}</span>
-    <span className="block pr-8 font-semibold text-white">{title}</span>
-    <span className="mt-1 block text-sm text-zinc-400">{detail}</span>
+    className={`relative w-full rounded-2xl border p-5 text-left transition-[border-color,background-color] duration-300 ${active ? "border-[#F26A1B] bg-[#F26A1B]/10" : "border-[#EDEDED] bg-white hover:border-[#111111]/30"}`}>
+    <span className={`absolute right-4 top-4 flex h-5 w-5 items-center justify-center rounded-full border ${active ? "border-[#F26A1B] bg-[#F26A1B] text-[#111111]" : "border-[#111111]/25"}`}>{active && <Check className="h-3 w-3" />}</span>
+    <span className="block pr-8 font-semibold text-[#111111]">{title}</span>
+    <span className="mt-1 block text-sm text-[#5F6368]">{detail}</span>
   </button>
 );
 
 const Summary = ({ home, auto, addons }) => (
-  <div data-testid="builder-summary" className="rounded-[24px] border border-white/10 bg-[#161618] p-7">
-    <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Your package</p>
+  <div data-testid="builder-summary" className="rounded-[24px] border border-[#EDEDED] bg-[#EDEDED] p-7">
+    <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#5F6368]">Your package</p>
     {home && <img src={home.image} alt={home.name} className="mt-5 aspect-[16/10] w-full rounded-xl object-cover" />}
     <dl className="mt-6 space-y-4 text-sm">
-      <div><dt className="text-zinc-400">Home</dt><dd data-testid="summary-home" className="mt-1 font-display text-xl font-bold text-white">{home ? home.name : "Not selected"}</dd>
-        {home && <dd className="text-zinc-400">{home.storeys === "single" ? "Single" : "Double"} storey · {home.area} · {home.beds} bed</dd>}</div>
-      <div><dt className="text-zinc-400">Automation</dt><dd data-testid="summary-automation" className="mt-1 text-white">{auto?.name ?? "Not selected"}</dd></div>
-      <div><dt className="text-zinc-400">Add-ons</dt>
+      <div><dt className="text-[#5F6368]">Home</dt><dd data-testid="summary-home" className="mt-1 font-display text-xl font-bold text-[#111111]">{home ? home.name : "Not selected"}</dd>
+        {home && <dd className="text-[#5F6368]">{home.storeys === "single" ? "Single" : "Double"} storey · {home.area} · {home.beds} bed</dd>}</div>
+      <div><dt className="text-[#5F6368]">Automation</dt><dd data-testid="summary-automation" className="mt-1 text-[#111111]">{auto?.name ?? "Not selected"}</dd></div>
+      <div><dt className="text-[#5F6368]">Add-ons</dt>
         <dd data-testid="summary-addons" className="mt-2 flex flex-wrap gap-2">
-          {addons.length ? addons.map((a) => <span key={a} className="rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-200">{a}</span>) : <span className="text-zinc-400">None yet</span>}
+          {addons.length ? addons.map((a) => <span key={a} className="rounded-full border border-[#111111]/15 px-3 py-1 text-xs text-[#111111]">{a}</span>) : <span className="text-[#5F6368]">None yet</span>}
         </dd></div>
     </dl>
-    <p className="mt-6 border-t border-white/10 pt-5 text-xs leading-relaxed text-zinc-400">Pricing depends on your site, finishes and system sizes. We'll send a written quote for this package.</p>
+    <p className="mt-6 border-t border-[#DADADA] pt-5 text-xs leading-relaxed text-[#5F6368]">Pricing depends on your site, finishes and system sizes. We'll send a written quote for this package.</p>
   </div>
 );
 
@@ -45,7 +45,7 @@ export const Builder = ({ state, setState }) => {
   const toggle = (id) => setState({ ...state, addons: addons.includes(id) ? addons.filter((x) => x !== id) : [...addons, id] });
 
   return (
-    <section id="builder" data-testid="builder-section" className="grain relative bg-[#0A0A0C] py-24 text-white lg:py-36">
+    <section id="builder" data-testid="builder-section" className="border-t border-[#EDEDED] bg-[#FAFAF8] py-24 text-[#111111] lg:py-36">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <Reveal>
           <Eyebrow>04 — Build your package</Eyebrow>
@@ -71,7 +71,7 @@ export const Builder = ({ state, setState }) => {
             <Step n="4" title="Where should we send your quote?" testid="configurator-step-details">
               <ContactForm dark kind="build" prefix="builder" submitLabel="Request my package quote" disabled={!home}
                 extra={{ home_model: home?.name ?? "", storeys: home?.storeys ?? "", automation: auto?.name ?? "", addons: addonNames }}>
-                {!home && <p data-testid="builder-select-home-hint" className="text-sm text-[#F56801]">Choose a home in step 1 to continue.</p>}
+                {!home && <p data-testid="builder-select-home-hint" className="text-sm text-[#F26A1B]">Choose a home in step 1 to continue.</p>}
               </ContactForm>
             </Step>
           </div>
