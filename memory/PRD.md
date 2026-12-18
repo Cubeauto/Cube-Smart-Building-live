@@ -20,6 +20,9 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Original SVG cube logo + favicon.
 - /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
 
+## Iteration 11 (2026-12-18)
+- Removed the word "electrical/electricians" from all site copy (systems tile → "Wall touch panels", About → "licensed installers", Audiences, marquee, process stage items reworded).
+
 ## Iteration 10 (2026-12-18) — review fixes
 - Photos: hero is now an AI-generated Australian single-storey modular home (video removed); Monolith 60/120 images replaced with AI single-storey Australian homes (illustrative, not real Cube jobs).
 - Contact: "Phone line answered 24/7" + "Office: Mon–Fri 8–5" labelled separately. Name unified to "Cube Smart Building" (no "Cube Automation" in copy).

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Marquee from "react-fast-marquee";
 import {
-  Check, X, Zap, Lightbulb, Blinds, Music, Thermometer, Smartphone, DoorOpen, ShieldCheck, Wifi, Gauge, Sun, PlugZap,
+  Check, X, LayoutPanelTop, Lightbulb, Blinds, Music, Thermometer, Smartphone, DoorOpen, ShieldCheck, Wifi, Gauge, Sun, PlugZap,
 } from "lucide-react";
 import { Reveal } from "./Reveal";
 
@@ -10,7 +10,7 @@ const P = process.env.PUBLIC_URL || "";
 const CONTROLS = ["Lighting & climate", "Heating, cooling & shading", "Motorised blinds & shutters", "Intercom & door access", "Multi-room music & media", "Energy & appliances", "Alexa, Google & Apple HomeKit", "Matter, Sonos, Miele, Velux & more"];
 const PARTNERS = ["Philips Hue", "Ledvance", "Apple HomeKit", "Google Assistant", "Amazon Alexa", "Sonos", "SmartThings", "Matter", "Miele", "Velux", "Faber", "MotionBlinds", "Home Connect"];
 export const SYSTEMS = [
-  [Zap, "Electrical & switchboards", "Licensed electrical work, from new switchboards to lighting and power."],
+  [LayoutPanelTop, "Wall touch panels", "OneTouch glass panels that control the whole home."],
   [Lightbulb, "Smart lighting", "Dimming, scenes and schedules in every room."],
   [Blinds, "Motorised blinds & curtains", "Blinds, curtains and shutters that move with the sun or a tap."],
   [Music, "Multi-room music", "Music in any room, streamed and controlled from one app."],
@@ -73,7 +73,7 @@ export const SmartSystems = () => (
           <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase text-[#F26A1B]"><span className="h-2 w-2 bg-[#F26A1B]" />Smart systems · Powered by ABB-free@home®</p>
           <h2 className="font-display text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">One installer. Every system.</h2>
         </div>
-        <p className="leading-relaxed text-zinc-300 md:col-span-4">Electrical, automation, security, networking, music and energy designed together and wired in during the build — so everything works as one.</p>
+        <p className="leading-relaxed text-zinc-300 md:col-span-4">Automation, security, networking, music and energy designed together and wired in during the build — so everything works as one.</p>
       </Reveal>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {SYSTEMS.map(([Icon, t, d], i) => (

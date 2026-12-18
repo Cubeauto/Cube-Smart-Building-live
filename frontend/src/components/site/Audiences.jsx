@@ -4,7 +4,7 @@ import { Reveal, Eyebrow } from "./Reveal";
 const PATHS = [
   ["new", Home, "Build a new modular home", "Single or double storey, delivered with the smart systems already wired in.", "Design your home", "builder"],
   ["upgrade", Wrench, "Upgrade my existing home", "Add ABB-free@home, security, networking, blinds, music, solar and battery to the home you live in now.", "Plan my upgrade", "consult"],
-  ["builder", HardHat, "Builders & developers", "Electrical, smart-home packages and commissioning for your projects, from one team.", "Talk about a project", "consult"],
+  ["builder", HardHat, "Builders & developers", "Smart-home packages, automation and commissioning for your projects, from one team.", "Talk about a project", "consult"],
 ];
 
 export const Audiences = ({ onPick }) => (
