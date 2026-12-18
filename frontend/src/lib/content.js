@@ -75,11 +75,14 @@ export const SERVICES = [
 ];
 
 export const PROCESS = [
-  { n: "01", title: "Choose & design", text: "Pick a single or double storey home, then choose the smart packages, finishes and layout that suit how you live." },
-  { n: "02", title: "Built in the factory", text: "Up to 90% of the build happens indoors: frame, finishes, plumbing, electrical and fittings. Around 10 days per module." },
-  { n: "03", title: "Smart pre-wired", text: "ABB free@home, security, data cabling and solar-ready wiring go in while the modules are still in the factory." },
-  { n: "04", title: "Delivered & craned in", text: "Modules travel to your site anywhere in Australia, are lifted onto the foundation and locked together." },
-  { n: "05", title: "Handover & app setup", text: "Our team commissions every system and sets up scenes, alerts and energy settings on your phone." },
+  { n: "01", t: "Design & Approvals", items: ["Site assessment and project briefing", "Architectural design and floor-plan development", "Structural and steel-frame engineering", "Energy-efficiency considerations", "Building approval documentation and certification", "Coordination of electrical, plumbing, mechanical & smart-home services", "Material and finish selections", "Construction documentation"] },
+  { n: "02", t: "Site Works & Slab", items: ["Site establishment and preparation", "Excavation and earthworks where required", "Stormwater and drainage coordination", "Plumbing under-slab works and electrical provisions", "Termite management where required", "Reinforcement, formwork and concrete slab construction", "Slab inspection and preparation for steel frame"] },
+  { n: "03", t: "Steel Frame Erection", items: ["Factory manufacture of engineered steel-frame components", "Delivery and identification of components", "Wall-frame installation", "Structural connections, floor framing and bracing", "Roof trusses and structural steel", "Installation and inspection per engineering requirements"] },
+  { n: "04", t: "Roof & External Cladding", items: ["Roof structure and roofing materials", "Sarking and weather protection", "External wall cladding", "Insulation systems", "Flashings, windows and external doors", "External waterproofing, fascia and gutters"] },
+  { n: "05", t: "Services Rough-In", items: ["Main electrical distribution, lighting and power", "Data and communications infrastructure", "Smart-home cabling and security/CCTV infrastructure", "Solar, battery and EV charging provisions where selected", "Water, hot-water, waste and drainage services", "Kitchen, bathroom and laundry service connections"] },
+  { n: "06", t: "Internal Linings & Flooring", items: ["Internal wall and ceiling linings", "Plasterboard and wet-area waterproofing", "Internal doors, skirting and architraves", "Flooring installation", "Painting preparation and finishing"] },
+  { n: "07", t: "Kitchen & Cabinetry", items: ["Kitchen cabinetry and pantry", "Benchtops and splashbacks", "Hardware and appliance coordination", "Bathroom vanities and laundry cabinetry", "Built-in wardrobes and storage solutions"] },
+  { n: "08", t: "Finishes & Commissioning", items: ["Final painting and finishing", "Light fittings, switches, outlets and plumbing fixtures", "Kitchen appliances and final fit-out", "Smart-home programming", "Security, CCTV and intercom commissioning", "Network testing", "Solar, battery and EV charger commissioning", "Final inspections, defect rectification & customer demonstration"] },
 ];
 
 export const MARQUEE = [

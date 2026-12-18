@@ -20,6 +20,9 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Original SVG cube logo + favicon.
 - /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
 
+## Iteration 8 (2026-12-18)
+- Replaced the 5-step process with cubesmartbuilding.com.au's "Eight stages, one coordinated build." (ProcessStages.jsx): 8-stage accordion (Design & Approvals → Finishes & Commissioning) with full item lists, sticky intro + parallax steel-fabrication image (saved /public/process-steel.jpg). Old Process.jsx removed.
+
 ## Iteration 7 (2026-12-18)
 - Added "ABB Smart Home — Everything connected in one app" section (AbbSmartHome.jsx, after SmartBento) copied from cubesmartbuilding.com.au: ABB logo, copy, 8 control ticks, ecosystem diagram, OneTouch panel with tap-to-enlarge lightbox, "Works with" partner marquee, 12 feature tiles. Images saved to /public/abb.
 
