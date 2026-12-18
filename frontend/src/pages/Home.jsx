@@ -10,6 +10,7 @@ import { ProcessStages } from "../components/site/ProcessStages";
 import { Builder } from "../components/site/Builder";
 import { About } from "../components/site/About";
 import { Enquiry } from "../components/site/Enquiry";
+import { ProjectsStrip } from "../components/site/ProjectsStrip";
 import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { scrollToId } from "../lib/api";
@@ -46,6 +47,7 @@ export default function HomePage() {
       <Audiences onPick={pick} />
       <ProcessStages />
       <Builder state={build} setState={(s) => setBuild({ ...s, touched: true })} />
+      <ProjectsStrip />
       <About />
       <Enquiry type={type} setType={setType} pkg={pkg} />
       <Footer />

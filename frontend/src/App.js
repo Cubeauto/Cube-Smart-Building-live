@@ -7,6 +7,7 @@ import AdminPage from "@/pages/Admin";
 import AuthPage from "@/pages/AuthPage";
 import HomeDetailPage from "@/pages/HomeDetail";
 import PortfolioPage from "@/pages/Portfolio";
+import ProjectDetailPage from "@/pages/ProjectDetail";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/homes/:id" element={<HomeDetailPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/portfolio/:id" element={<ProjectDetailPage />} />
         <Route path="/*" element={
           <ClerkAuthProvider>
             <Routes>

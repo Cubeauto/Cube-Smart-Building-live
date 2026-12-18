@@ -6,7 +6,7 @@ const TRUST = [
   [ShieldCheck, "Licensed installers", "Licence no. [to be added]"],
   [BadgeCheck, "ABB-free@home installer", "ABB partner status [to be confirmed]"],
   [FileCheck, "Workmanship warranty", "[Warranty terms to be added]"],
-  [Images, "Projects & reviews", "[Real Cube projects and customer reviews coming soon]"],
+  [Images, "Projects & reviews", "Real projects in our portfolio, from Byron Bay homes to Ipswich Hospital"],
 ];
 
 export const About = () => (

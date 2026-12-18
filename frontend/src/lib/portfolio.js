@@ -1,43 +1,24 @@
-const img = (f) => `${process.env.PUBLIC_URL || ""}/portfolio/${f}`;
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { API } from "./api";
 
-// Real Cube projects, taken from cubeautomation.com.au/portfolio (civil, hoist and electrical work left out).
-export const PROJECTS = [
-  { id: "byron-bay-villas", title: "Byron Bay Villas", category: "Smart Home", location: "Byron Bay, NSW", image: img("byron-bay.jpg"), featured: true,
-    text: "Byron Bay Villas were equipped with ABB-free@home® for smart automation, integrating CCTV, alarms, intercoms, data networking, music systems, appliance control and voice activation." },
-  { id: "lin-residence", title: "Lin Residence", category: "Smart Home", location: "", image: img("lin-residence.jpg"),
-    text: "A fully integrated smart home with ABB-free@home® and Samsung SmartThings, combining CCTV, alarms, data, music, motorised blinds and voice activation." },
-  { id: "smart-home", title: "Smart Home", category: "Smart Home", location: "", image: img("smart-home.jpg"),
-    text: "Smart home automation including lighting, Sonos, CCTV, alarms, digital locks and robust data and Wi-Fi, all working together seamlessly." },
-  { id: "smart-home-wireless", title: "Smart Home Wireless", category: "Smart Home", location: "", image: img("smart-home-wireless.jpg"),
-    text: "ABB-free@home® wireless technology integrating lighting, CCTV, alarms and data Wi-Fi for seamless automation, security and convenience." },
-  { id: "chandelier", title: "Chandelier Lighting", category: "Smart Lighting", location: "Gold Coast & Brisbane", image: img("chandelier.jpg"),
-    text: "Residential lighting design and installation that lifts ambiance, safety and energy efficiency, indoors and out." },
-  { id: "deck-rgb", title: "Deck RGB Lighting", category: "Smart Lighting", location: "", image: img("deck-rgb.jpg"),
-    text: "Custom RGB deck lighting that transforms outdoor spaces with vibrant, energy-efficient light." },
-  { id: "cctv-alarm", title: "CCTV and Alarm", category: "Security", location: "Brisbane, QLD", image: img("cctv-alarm.jpg"),
-    text: "A professional CCTV and alarm installation, enhancing property security with smart surveillance and intrusion detection." },
-  { id: "cctv-flood", title: "CCTV and Flood Lighting", category: "Security", location: "", image: img("cctv-flood.jpg"),
-    text: "Commercial CCTV with integrated flood lighting for clear footage, better visibility and a strong deterrent." },
-  { id: "cctv-wireless", title: "CCTV Wireless Transmission", category: "Security", location: "", image: img("cctv-wireless.jpg"),
-    text: "Shed cameras send video to the recorder over Wi-Fi, with no cables, for flexible placement and remote monitoring." },
-  { id: "intercom", title: "Intercom", category: "Access Control", location: "", image: img("intercom.jpg"),
-    text: "A modern intercom system providing secure access and easy communication for residents and visitors." },
-  { id: "motel-access", title: "Commercial Motel Door Access", category: "Access Control", location: "", image: img("motel-access.jpg"),
-    text: "Commercial access control managing who can enter the building, rooms and assets, integrated with card readers and video." },
-  { id: "keybox", title: "Keybox LED Lighting", category: "Access Control", location: "", image: img("keybox.jpg"),
-    text: "Keybox lighting designed for night staff access, giving visibility, safety and convenience in low light." },
-  { id: "abb-terra", title: "ABB Terra 7.2 kW EV Charger", category: "EV Charger", location: "", image: img("abb-terra.jpg"),
-    text: "Residential EV charging that is safe, efficient and convenient, with easy installation and seamless integration." },
-  { id: "dc-60kw", title: "DC 60 kW Dual Charger", category: "EV Charger", location: "", image: img("dc-60kw.jpg"),
-    text: "Commercial DC 60 kW dual chargers for fast charging at high-traffic locations." },
-  { id: "msi-ev", title: "MSI EV Charger", category: "EV Charger", location: "", image: img("msi-ev.jpg"),
-    text: "Sleek, reliable MSI EV chargers built for fast, efficient charging at homes, businesses and developments." },
-  { id: "solar-battery", title: "Solar Battery", category: "Energy", location: "", image: img("solar-battery.jpg"),
-    text: "Solar battery installations tailored for efficiency and reliability, for more energy independence and savings." },
-  { id: "ipswich-hvac", title: "Ipswich Hospital HVAC Controls", category: "Building Management", location: "Ipswich Hospital, QLD", image: img("ipswich-hvac.jpg"),
-    text: "An ABB Cylon system installed at Ipswich Hospital, providing advanced HVAC controls for energy efficiency, comfort and smart building management." },
-  { id: "abb-wall-controller", title: "ABB Wall Controller", category: "Building Management", location: "Ipswich Hospital, QLD", image: img("abb-wall-controller.jpg"),
-    text: "ABB Cylon HVAC wall displays and controls for easy monitoring and management of heating, ventilation and air conditioning." },
-];
+export const CATEGORIES = ["Smart Home", "Smart Lighting", "Security", "Access Control", "EV Charger", "Energy", "Building Management"];
 
-export const CATEGORIES = ["All", ...Array.from(new Set(PROJECTS.map((p) => p.category)))];
+// Seeded photos live in /public/portfolio; uploaded photos are served by the backend (/api/portfolio/files/...).
+export const photoUrl = (src = "") =>
+  src.startsWith("/api/") ? `${process.env.REACT_APP_BACKEND_URL ?? ""}${src}` : `${process.env.PUBLIC_URL || ""}${src}`;
+
+export const hasReview = (p) => Boolean(p?.review?.quote?.trim());
+
+export function useProjects(query = "") {
+  const [state, setState] = useState({ loading: true, items: [] });
+  useEffect(() => {
+    let live = true;
+    if (!API) { setState({ loading: false, items: [] }); return undefined; }
+    axios.get(`${API}/projects${query}`)
+      .then((r) => live && setState({ loading: false, items: Array.isArray(r.data) ? r.data : [] }))
+      .catch(() => live && setState({ loading: false, items: [] }));
+    return () => { live = false; };
+  }, [query]);
+  return state;
+}

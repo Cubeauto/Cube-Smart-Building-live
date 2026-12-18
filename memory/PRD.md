@@ -20,6 +20,13 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Original SVG cube logo + favicon.
 - /admin: stats, filters, status updates, CSV export. /sign-in, /sign-up.
 
+## Iteration 13 (2026-12-18)
+- Portfolio moved to MongoDB `projects` (seeded once from backend/portfolio_seed.py; fields: title, category, location, summary, systems[], photos[], review{quote,name}, homepage, published, order, archived soft-delete).
+- Public API: GET /api/projects[?homepage=true], GET /api/projects/{id}, GET /api/portfolio/files/{path}. Admin API: GET/POST /api/admin/projects, PUT/DELETE /api/admin/projects/{id}, POST /api/admin/uploads (Emergent Object Storage, backend/storage.py).
+- Home page "Recent projects" strip (max 3, chosen in admin), project detail pages /portfolio/:id with gallery, systems installed, optional real customer review.
+- Admin: new "Portfolio projects" tab to add/edit/hide/remove projects, upload photos, set cover, add reviews, choose home-page favourites.
+- Tests: backend/tests/test_portfolio.py.
+
 ## Iteration 12 (2026-12-18)
 - New /portfolio page (src/pages/Portfolio.jsx, data in src/lib/portfolio.js): 18 real projects copied from cubeautomation.com.au/portfolio, images saved in /public/portfolio. Civil, hoist and electrical items excluded; duplicate chandelier merged; "Cube Automation" wording dropped. Featured project, category filters, lightbox, enquiry CTA. Linked from nav + footer.
 

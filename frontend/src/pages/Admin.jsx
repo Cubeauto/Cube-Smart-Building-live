@@ -6,6 +6,7 @@ import { Download, RefreshCw, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { API } from "../lib/api";
 import { Logo } from "../components/site/Logo";
+import { ProjectsAdmin } from "../components/admin/ProjectsAdmin";
 
 const STATUSES = ["new", "contacted", "quoted", "won", "closed"];
 const KINDS = [["", "All"], ["build", "Package builds"], ["quote", "Quotes"], ["booking", "Bookings"]];
@@ -48,6 +49,7 @@ const Dashboard = () => {
   const [state, setState] = useState({ loading: true, admin: false, items: [] });
   const [kind, setKind] = useState("");
   const [status, setStatus] = useState("");
+  const [tab, setTab] = useState("enquiries");
 
   const headers = useCallback(async () => ({ Authorization: `Bearer ${await getToken()}` }), [getToken]);
 
@@ -91,8 +93,18 @@ const Dashboard = () => {
   );
 
   const count = (k) => state.items.filter((i) => i.kind === k).length;
+  const tabs = (
+    <div className="mb-8 inline-flex rounded-full border border-[#EDEDED] bg-white p-1">
+      {[["enquiries", "Enquiries"], ["projects", "Portfolio projects"]].map(([id, l]) => (
+        <button key={id} data-testid={`admin-tab-${id}`} onClick={() => setTab(id)}
+          className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${tab === id ? "bg-[#F26A1B] text-[#111111]" : "text-[#5F6368] hover:text-[#111111]"}`}>{l}</button>
+      ))}
+    </div>
+  );
+  if (tab === "projects") return <div>{tabs}<ProjectsAdmin headers={headers} /></div>;
   return (
     <div>
+      {tabs}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[["Total", state.items.length], ["New", state.items.filter((i) => i.status === "new").length], ["Packages", count("build")], ["Bookings", count("booking")]].map(([l, v]) => (
           <div key={l} data-testid={`admin-stat-${l.toLowerCase()}`} className="rounded-2xl border border-[#EDEDED] bg-white p-5">
@@ -132,7 +144,7 @@ export default function AdminPage() {
       </header>
       <section className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
         <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#F26A1B]">Admin</p>
-        <h1 className="font-display mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">Enquiries</h1>
+        <h1 className="font-display mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">Dashboard</h1>
         <div className="mt-10">
           <Show when="signed-in"><Dashboard /></Show>
           <Show when="signed-out"><Navigate to="/sign-in" replace /></Show>

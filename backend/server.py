@@ -25,9 +25,11 @@ load_dotenv(ROOT_DIR / '.env')
 try:
     from backend.clerk_auth import clerk_router, require_user
     from backend.emailer import EMAIL_FROM_NAME, send_email
+    from backend.portfolio import build_router as build_portfolio_router, seed_projects
 except ModuleNotFoundError:
     from clerk_auth import clerk_router, require_user
     from emailer import EMAIL_FROM_NAME, send_email
+    from portfolio import build_router as build_portfolio_router, seed_projects
 
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
@@ -40,6 +42,8 @@ INDEXES: dict[str, list[IndexModel]] = {
         IndexModel([("kind", ASCENDING), ("status", ASCENDING)], name="kind_status"),
     ],
     "admins": [IndexModel([("user_id", ASCENDING)], name="user_id", unique=True)],
+    "projects": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
+    "files": [IndexModel([("storage_path", ASCENDING)], name="storage_path")],
 }
 
 
@@ -244,6 +248,7 @@ async def update_status(enquiry_id: str, body: StatusIn, _: dict = Depends(requi
 
 
 app.include_router(api_router)
+app.include_router(build_portfolio_router(db, require_admin))
 app.include_router(clerk_router)
 
 app.add_middleware(
@@ -258,6 +263,10 @@ app.add_middleware(
 @app.on_event("startup")
 async def start_index_build():
     app.state.index_task = asyncio.create_task(ensure_indexes())
+    try:
+        await seed_projects(db)
+    except Exception as exc:
+        logger.error("seed_projects: %s", exc)
 
 
 @app.on_event("shutdown")
