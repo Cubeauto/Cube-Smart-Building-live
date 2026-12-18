@@ -20,13 +20,13 @@ const AbbCard = () => {
   const s = SCENES[scene];
   return (
     <Card testid="bento-abb" className="p-7 sm:p-9 md:col-span-4 md:row-span-2">
-      <div className="flex items-center gap-3"><Cpu className="h-5 w-5 text-[#D4FF00]" /><span className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Automation</span></div>
+      <div className="flex items-center gap-3"><Cpu className="h-5 w-5 text-[#F56801]" /><span className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Automation</span></div>
       <h3 className="font-display mt-5 text-3xl font-bold text-white sm:text-4xl">ABB free@home</h3>
       <p className="mt-3 max-w-md text-sm text-zinc-400 sm:text-base">Lights, blinds, climate and scenes controlled from wall panels, voice or your phone. Try a scene:</p>
       <div className="mt-7 flex flex-wrap gap-2">
         {Object.entries(SCENES).map(([id, v]) => (
           <button key={id} data-testid={`abb-scene-${id}`} onClick={() => setScene(id)}
-            className={`flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${scene === id ? "border-[#D4FF00] bg-[#D4FF00]/10 text-white" : "border-white/15 text-zinc-400 hover:border-white/40"}`}>
+            className={`flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${scene === id ? "border-[#F56801] bg-[#F56801]/10 text-white" : "border-white/15 text-zinc-400 hover:border-white/40"}`}>
             <v.icon className="h-4 w-4" />{v.label}
           </button>
         ))}
@@ -34,14 +34,14 @@ const AbbCard = () => {
       <div className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-6">
         {ROOMS.map((r, i) => (
           <div key={r} className="rounded-2xl border border-white/10 bg-[#0A0A0C] p-3">
-            <motion.div animate={{ backgroundColor: s.lights[i] ? "#D4FF00" : "#27272A", boxShadow: s.lights[i] ? "0 0 24px #D4FF0099" : "0 0 0 #0000" }} className="h-3 w-3 rounded-full" />
+            <motion.div animate={{ backgroundColor: s.lights[i] ? "#F56801" : "#27272A", boxShadow: s.lights[i] ? "0 0 24px #F5680199" : "0 0 0 #0000" }} className="h-3 w-3 rounded-full" />
             <p className="mt-3 font-mono text-[11px] text-zinc-400">{r}</p>
           </div>
         ))}
       </div>
       <div className="mt-6">
         <div className="flex justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400"><span>Blinds</span><span data-testid="abb-blinds-value">{s.blinds}% open</span></div>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10"><motion.div animate={{ width: `${s.blinds}%` }} transition={{ duration: 0.8 }} className="h-full bg-[#D4FF00]" /></div>
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10"><motion.div animate={{ width: `${s.blinds}%` }} transition={{ duration: 0.8 }} className="h-full bg-[#F56801]" /></div>
       </div>
       <img src={IMG.panel} alt="Smart home wall panel" className="mt-8 h-44 w-full rounded-2xl object-cover md:h-52" loading="lazy" />
     </Card>
@@ -53,7 +53,7 @@ const ImgCard = ({ testid, icon: Icon, tag, title, text, img, className }) => (
     {img && <img src={img} alt={title} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-50 transition-[opacity,transform] duration-700 group-hover:scale-105 group-hover:opacity-70" />}
     <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C] via-[#0A0A0C]/80 to-transparent" />
     <div className="relative flex h-full flex-col justify-end p-7">
-      <div className="flex items-center gap-2"><Icon className="h-4 w-4 text-[#D4FF00]" /><span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">{tag}</span></div>
+      <div className="flex items-center gap-2"><Icon className="h-4 w-4 text-[#F56801]" /><span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">{tag}</span></div>
       <h3 className="font-display mt-3 text-2xl font-bold text-white">{title}</h3>
       <p className="mt-2 text-sm text-zinc-400">{text}</p>
     </div>

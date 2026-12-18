@@ -1,4 +1,4 @@
-const FILL = { living: "#EEF7C2", bed: "#FFFFFF", wet: "#E4E4E7", service: "#F4F4F5" };
+const FILL = { living: "#FDE6D4", bed: "#FFFFFF", wet: "#E4E4E7", service: "#F4F4F5" };
 
 export const FloorPlan = ({ grid, rooms, unit, testid }) => {
   const [gw, gh] = grid;

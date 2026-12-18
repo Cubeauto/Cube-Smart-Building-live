@@ -9,7 +9,7 @@ export default function AuthPage({ mode = "sign-in" }) {
       <div className="relative mx-auto flex min-h-screen max-w-[1440px] flex-col px-5 py-6 sm:px-8">
         <Link to="/" data-testid="auth-home-link"><Logo /></Link>
         <div className="flex flex-1 flex-col items-center justify-center py-10">
-          <p className="mb-6 font-mono text-xs uppercase tracking-[0.24em] text-[#D4FF00]">Admin access</p>
+          <p className="mb-6 font-mono text-xs uppercase tracking-[0.24em] text-[#F56801]">Admin access</p>
           {mode === "sign-in"
             ? <SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" withSignUp />
             : <SignUp routing="path" path="/sign-up" signInUrl="/sign-in" />}

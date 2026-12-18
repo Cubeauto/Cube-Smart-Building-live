@@ -1,8 +1,8 @@
 import { jsPDF } from "jspdf";
 import { CONTACT } from "./content";
 
-const INK = [10, 10, 12], MUTED = [82, 82, 91], TIMBER = [10, 10, 12], LIME = [212, 255, 0];
-const FILL = { living: [238, 247, 194], bed: [255, 255, 255], wet: [228, 228, 231], service: [244, 244, 245] };
+const INK = [10, 10, 12], MUTED = [82, 82, 91], TIMBER = [10, 10, 12], LIME = [245, 104, 1];
+const FILL = { living: [253, 230, 212], bed: [255, 255, 255], wet: [228, 228, 231], service: [244, 244, 245] };
 
 export const unitArea = (home) => {
   const [gw, gh] = home.grid;

@@ -16,7 +16,7 @@ const HomeCard = ({ home, onConfigure, i }) => (
         <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#0A0A0C]">
           {home.storeys === "single" ? "Single storey" : "Double storey"}
         </span>
-        <span className="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#0A0A0C] backdrop-blur transition-colors group-hover:bg-[#D4FF00] group-hover:text-[#0A0A0C]">View plan & details</span>
+        <span className="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#0A0A0C] backdrop-blur transition-colors group-hover:bg-[#F56801] group-hover:text-[#0A0A0C]">View plan & details</span>
       </div>
       </Link>
       <div className="mt-6 flex items-start justify-between gap-6">

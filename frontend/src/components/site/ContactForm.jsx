@@ -38,7 +38,7 @@ export const ContactForm = ({ kind, extra = {}, dark = false, submitLabel, prefi
 
   if (done) {
     return (
-      <div data-testid={`${prefix}-success`} className={`rounded-2xl border p-8 ${dark ? "border-[#D4FF00]/40 bg-[#D4FF00]/5" : "border-[#0A0A0C]/20 bg-[#D4FF00]/25"}`}>
+      <div data-testid={`${prefix}-success`} className={`rounded-2xl border p-8 ${dark ? "border-[#F56801]/40 bg-[#F56801]/5" : "border-[#0A0A0C]/20 bg-[#F56801]/25"}`}>
         <p className="font-display text-2xl font-bold">Received. Talk soon.</p>
         <p className="mt-2 text-sm opacity-80">Our team will contact you within one business day. Need us sooner? Call 1300 991 272.</p>
         <button data-testid={`${prefix}-again`} onClick={() => setDone(false)} className="mt-5 font-mono text-xs uppercase tracking-[0.18em] underline underline-offset-4">Send another</button>

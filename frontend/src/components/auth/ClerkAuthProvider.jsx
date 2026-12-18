@@ -5,7 +5,7 @@ import { dark } from "@clerk/ui/themes";
 
 const appearance = {
   theme: dark,
-  variables: { colorPrimary: "#D4FF00", colorPrimaryForeground: "#0A0A0C", colorBackground: "#161618", fontFamily: "'Plus Jakarta Sans', sans-serif", borderRadius: "0.9rem" },
+  variables: { colorPrimary: "#F56801", colorPrimaryForeground: "#0A0A0C", colorBackground: "#161618", fontFamily: "'Plus Jakarta Sans', sans-serif", borderRadius: "0.9rem" },
 };
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;

@@ -30,7 +30,7 @@ const Row = ({ e, onStatus }) => (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div>
         <div className="flex items-center gap-3">
-          <span className="rounded-full bg-[#D4FF00]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4FF00]">{KIND_LABEL[e.kind]}</span>
+          <span className="rounded-full bg-[#F56801]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F56801]">{KIND_LABEL[e.kind]}</span>
           <span className="font-mono text-xs text-zinc-400">{new Date(e.created_at).toLocaleString("en-AU")}</span>
         </div>
         <p className="font-display mt-3 text-xl font-bold text-white">{e.name}</p>
@@ -81,7 +81,7 @@ const Dashboard = () => {
     URL.revokeObjectURL(url);
   };
 
-  if (state.loading) return <div className="flex justify-center py-32"><Loader2 className="h-6 w-6 animate-spin text-[#D4FF00]" /></div>;
+  if (state.loading) return <div className="flex justify-center py-32"><Loader2 className="h-6 w-6 animate-spin text-[#F56801]" /></div>;
   if (!state.admin) return (
     <div data-testid="admin-no-access" className="mx-auto max-w-lg py-24 text-center">
       <p className="font-display text-3xl font-bold text-white">No admin access</p>
@@ -104,7 +104,7 @@ const Dashboard = () => {
       <div className="mt-8 flex flex-wrap items-center gap-3">
         {KINDS.map(([id, l]) => (
           <button key={id || "all"} data-testid={`admin-kind-${id || "all"}`} onClick={() => setKind(id)}
-            className={`rounded-full border px-4 py-2 text-sm ${kind === id ? "border-[#D4FF00] bg-[#D4FF00]/10 text-white" : "border-white/15 text-zinc-400"}`}>{l}</button>
+            className={`rounded-full border px-4 py-2 text-sm ${kind === id ? "border-[#F56801] bg-[#F56801]/10 text-white" : "border-white/15 text-zinc-400"}`}>{l}</button>
         ))}
         <select data-testid="admin-status-filter" value={status} onChange={(e) => setStatus(e.target.value)} className="field-dark w-auto capitalize">
           <option value="">Any status</option>{STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
@@ -125,13 +125,13 @@ export default function AdminPage() {
   return (
     <main data-testid="admin-page" className="min-h-screen bg-[#0A0A0C] text-white">
       <header className="border-b border-white/10">
-        <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-[84px] max-w-[1200px] items-center justify-between px-5 sm:px-8">
           <Link to="/" data-testid="admin-home-link"><Logo /></Link>
           <Show when="signed-in"><UserButton /></Show>
         </div>
       </header>
       <section className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#D4FF00]">Admin</p>
+        <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#F56801]">Admin</p>
         <h1 className="font-display mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">Enquiries</h1>
         <div className="mt-10">
           <Show when="signed-in"><Dashboard /></Show>

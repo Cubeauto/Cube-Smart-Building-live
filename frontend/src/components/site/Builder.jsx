@@ -5,7 +5,7 @@ import { ContactForm } from "./ContactForm";
 
 const Step = ({ n, title, children, testid }) => (
   <div data-testid={testid} className="border-t border-white/10 pt-8">
-    <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D4FF00]">Step {n}</p>
+    <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#F56801]">Step {n}</p>
     <h3 className="font-display mt-2 text-2xl font-bold text-white">{title}</h3>
     <div className="mt-6">{children}</div>
   </div>
@@ -13,8 +13,8 @@ const Step = ({ n, title, children, testid }) => (
 
 const Option = ({ active, onClick, title, detail, testid }) => (
   <button type="button" data-testid={testid} onClick={onClick}
-    className={`relative w-full rounded-2xl border p-5 text-left transition-[border-color,background-color] duration-300 ${active ? "border-[#D4FF00] bg-[#D4FF00]/10" : "border-white/10 bg-[#161618] hover:border-white/30"}`}>
-    <span className={`absolute right-4 top-4 flex h-5 w-5 items-center justify-center rounded-full border ${active ? "border-[#D4FF00] bg-[#D4FF00] text-[#0A0A0C]" : "border-white/25"}`}>{active && <Check className="h-3 w-3" />}</span>
+    className={`relative w-full rounded-2xl border p-5 text-left transition-[border-color,background-color] duration-300 ${active ? "border-[#F56801] bg-[#F56801]/10" : "border-white/10 bg-[#161618] hover:border-white/30"}`}>
+    <span className={`absolute right-4 top-4 flex h-5 w-5 items-center justify-center rounded-full border ${active ? "border-[#F56801] bg-[#F56801] text-[#0A0A0C]" : "border-white/25"}`}>{active && <Check className="h-3 w-3" />}</span>
     <span className="block pr-8 font-semibold text-white">{title}</span>
     <span className="mt-1 block text-sm text-zinc-400">{detail}</span>
   </button>
@@ -71,7 +71,7 @@ export const Builder = ({ state, setState }) => {
             <Step n="4" title="Where should we send your quote?" testid="configurator-step-details">
               <ContactForm dark kind="build" prefix="builder" submitLabel="Request my package quote" disabled={!home}
                 extra={{ home_model: home?.name ?? "", storeys: home?.storeys ?? "", automation: auto?.name ?? "", addons: addonNames }}>
-                {!home && <p data-testid="builder-select-home-hint" className="text-sm text-[#D4FF00]">Choose a home in step 1 to continue.</p>}
+                {!home && <p data-testid="builder-select-home-hint" className="text-sm text-[#F56801]">Choose a home in step 1 to continue.</p>}
               </ContactForm>
             </Step>
           </div>

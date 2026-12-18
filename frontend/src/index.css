@@ -11,7 +11,7 @@ body {
     color: #f4f4f5;
 }
 
-::selection { background: #d4ff00; color: #0a0a0c; }
+::selection { background: #f56801; color: #0a0a0c; }
 
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -49,7 +49,7 @@ html.lenis, html.lenis body { height: auto; }
 @layer utilities {
     .font-display { font-family: "Outfit", sans-serif; }
     .font-mono { font-family: "JetBrains Mono", monospace; }
-    .text-stroke { color: transparent; -webkit-text-stroke: 1.5px #d4ff00; }
+    .text-stroke { color: transparent; -webkit-text-stroke: 1.5px #f56801; }
     .glass { background: rgba(22, 22, 24, 0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); }
     .spotlight { background: linear-gradient(to top, rgba(10, 10, 12, 0.6), transparent 40%); }
     .blueprint {
@@ -66,7 +66,7 @@ html.lenis, html.lenis body { height: auto; }
 
 @layer components {
     .btn-primary {
-        @apply inline-flex items-center gap-2 bg-[#D4FF00] px-6 py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-[#0A0A0C];
+        @apply inline-flex items-center gap-2 bg-[#F56801] px-6 py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-[#0A0A0C];
         transition: background-color .3s, transform .3s;
     }
     .btn-primary:hover { background-color: #ffffff; transform: translateY(-2px); }
@@ -74,25 +74,25 @@ html.lenis, html.lenis body { height: auto; }
         @apply inline-flex items-center gap-2 bg-[#0A0A0C] px-6 py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-white;
         transition: background-color .3s, transform .3s;
     }
-    .btn-dark:hover { background-color: #D4FF00; color: #0A0A0C; transform: translateY(-2px); }
+    .btn-dark:hover { background-color: #F56801; color: #0A0A0C; transform: translateY(-2px); }
     .btn-ghost {
         @apply inline-flex items-center gap-2 border border-white/30 px-6 py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-white;
         transition: border-color .3s, background-color .3s;
     }
-    .btn-ghost:hover { border-color: #d4ff00; color: #d4ff00; }
+    .btn-ghost:hover { border-color: #f56801; color: #f56801; }
     .field-light {
         @apply w-full border border-[#0A0A0C]/20 bg-white px-4 py-3 text-base text-[#0A0A0C] outline-none;
         transition: border-color .2s, box-shadow .2s;
     }
-    .field-light:focus { border-color: #0a0a0c; box-shadow: 0 0 0 3px rgba(212,255,0,.6); }
+    .field-light:focus { border-color: #0a0a0c; box-shadow: 0 0 0 3px rgba(245,104,1,.6); }
     .field-dark {
         @apply w-full border border-white/15 bg-[#0A0A0C] px-4 py-3 text-base text-white outline-none;
         transition: border-color .2s, box-shadow .2s;
     }
-    .field-dark:focus { border-color: #d4ff00; box-shadow: 0 0 0 3px rgba(212,255,0,.2); }
+    .field-dark:focus { border-color: #f56801; box-shadow: 0 0 0 3px rgba(245,104,1,.2); }
     .nav-link { position: relative; transition: color .3s; }
-    .nav-link::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 1px; width: 100%; background: #d4ff00; transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+    .nav-link::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 1px; width: 100%; background: #f56801; transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.22,1,.36,1); }
     .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
     .bento-card { transition: border-color .4s, box-shadow .4s; }
-    .bento-card:hover { border-color: rgba(212,255,0,.45); }
+    .bento-card:hover { border-color: rgba(245,104,1,.45); }
 }

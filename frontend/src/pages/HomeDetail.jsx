@@ -35,7 +35,7 @@ const DetailHero = ({ home }) => (
       <Link to="/#homes" data-testid="detail-back-link" className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 hover:text-white"><ArrowLeft className="h-4 w-4" /> All homes</Link>
       <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-6">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#D4FF00]">{home.series} series · {home.storeys === "single" ? "Single storey" : "Double storey"}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#F56801]">{home.series} series · {home.storeys === "single" ? "Single storey" : "Double storey"}</p>
           <h1 data-testid="detail-title" className="font-display mt-5 overflow-hidden text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
             <motion.span className="block" initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ duration: 1, ease }}>{home.name}</motion.span>
           </h1>
@@ -43,7 +43,7 @@ const DetailHero = ({ home }) => (
           <dl className="mt-10 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4">
             {[[Ruler, home.area, "Area"], [BedDouble, home.beds, "Bedrooms"], [Bath, home.baths, "Bathrooms"], [Boxes, home.modules, "Modules"]].map(([Icon, v, l]) => (
               <div key={l} className="bg-[#0A0A0C] p-4">
-                <Icon className="h-4 w-4 text-[#D4FF00]" />
+                <Icon className="h-4 w-4 text-[#F56801]" />
                 <dd className="font-display mt-2 text-2xl font-bold">{v}</dd>
                 <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">{l}</dt>
               </div>
@@ -73,7 +73,7 @@ const PlanSection = ({ home }) => {
               <div className="inline-flex rounded-full border border-white/15 bg-[#0A0A0C] p-1">
                 {home.levels.map((l, i) => (
                   <button key={l.name} data-testid={`detail-level-${i}`} onClick={() => setLvl(i)}
-                    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${lvl === i ? "bg-[#D4FF00] text-[#0A0A0C]" : "text-zinc-300"}`}>{l.name}</button>
+                    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${lvl === i ? "bg-[#F56801] text-[#0A0A0C]" : "text-zinc-300"}`}>{l.name}</button>
                 ))}
               </div>
             )}
@@ -112,7 +112,7 @@ const SmartSection = ({ home }) => (
           return (
             <Reveal key={title} delay={i * 0.06}>
               <div data-testid={`detail-smart-${id}`} className="bento-card h-full rounded-[24px] border border-white/10 bg-[#161618] p-7">
-                <Icon className="h-6 w-6 text-[#D4FF00]" />
+                <Icon className="h-6 w-6 text-[#F56801]" />
                 <h3 className="font-display mt-5 text-xl font-bold">{title}</h3>
                 <p className="mt-2 text-sm text-zinc-400">{text}</p>
               </div>
