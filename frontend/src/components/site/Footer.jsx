@@ -14,7 +14,8 @@ export const Footer = () => {
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo className="h-20 w-auto" />
-          <p className="font-display mt-6 max-w-sm text-2xl font-bold text-white">Smart modular homes, delivered Australia-wide.</p>
+          <p className="font-display mt-6 max-w-sm text-2xl font-bold text-white" data-testid="footer-tagline">Engineered to think. <span className="text-[#F26A1B]">Built to last.</span></p>
+          <p className="mt-3 max-w-sm text-sm text-zinc-400">Smart modular homes, delivered Australia-wide.</p>
           <div className="mt-8 flex gap-3">
             {CONTACT.socials.map((s) => {
               const Icon = ICONS[s.id];

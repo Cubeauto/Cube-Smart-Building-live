@@ -4,7 +4,7 @@ import { ArrowDownRight, Phone, Sun, BatteryCharging, Lock, Lightbulb } from "lu
 import { IMG, CONTACT } from "../../lib/content";
 import { scrollToId } from "../../lib/api";
 
-const LINES = ["Modular homes,", "built in a factory.", "Wired to think."];
+const LINES = ["Engineered", "to think.", "Built to last."];
 const ease = [0.22, 1, 0.36, 1];
 
 const MaskLine = ({ text, i, accent }) => (

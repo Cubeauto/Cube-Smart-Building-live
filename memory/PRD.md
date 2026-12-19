@@ -89,3 +89,6 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - P1: Real Cube photos & floor plans; per-model detail pages with floor plans.
 - P1: Customer confirmation email after enquiry.
 - P2: Indicative price ranges in builder (needs real pricing); blog/case studies; SEO.
+
+## Dec 2026 - Tagline
+- Brand tagline "Engineered to think. Built to last." applied to hero headline, footer, page title and meta description.
