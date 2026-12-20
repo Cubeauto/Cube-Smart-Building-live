@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, BedDouble, Bath, Ruler, Boxes, Cpu, ShieldCheck, Wifi, Sun, Zap, Phone, Download, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { downloadBrochure, roomSize, unitArea } from "../lib/brochure";
+import { downloadBrochure, roomDims, cellCm } from "../lib/brochure";
 import { HOMES, CONTACT } from "../lib/content";
 import { DETAILS } from "../lib/homeDetails";
 import { Nav } from "../components/site/Nav";
@@ -79,9 +79,9 @@ const PlanSection = ({ home }) => {
             )}
           </div>
           <div className="mt-8 overflow-x-auto rounded-[24px] border border-[#EDEDED] bg-white p-4 sm:p-8" data-testid="detail-floorplan-frame">
-            <FloorPlan key={lvl} grid={home.grid} rooms={level.rooms} unit={unitArea(home)} testid="detail-floorplan-svg" />
+            <FloorPlan key={lvl} grid={home.grid} rooms={level.rooms} cell={cellCm(home)} testid="detail-floorplan-svg" />
           </div>
-          <p className="mt-4 font-mono text-xs text-[#5F6368]">Indicative layout and approximate room sizes only. Final plans are drawn for your site and needs.<span className="sm:hidden"> Swipe to see the full plan.</span></p>
+          <p className="mt-4 font-mono text-xs text-[#5F6368]">Indicative layout only. Sizes are approximate, shown as length × breadth in cm. Final plans are drawn for your site and needs.<span className="sm:hidden"> Swipe to see the full plan.</span></p>
         </div>
         <div className="lg:col-span-4 lg:pt-24">
           <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[#5F6368]">Room list</h3>
@@ -89,7 +89,7 @@ const PlanSection = ({ home }) => {
             <div key={l.name} className="mt-6" data-testid={`detail-rooms-${l.name.toLowerCase().replace(/\s+/g, "-")}`}>
               {home.levels.length > 1 && <p className="font-display text-lg font-bold">{l.name}</p>}
               <ul className="mt-2 divide-y divide-[#EDEDED] border-y border-[#EDEDED]">
-                {l.rooms.filter((r) => r[0] !== "Stairs").map(([name, , , w, h]) => <li key={name} className="flex justify-between py-3 text-[#111111]"><span>{name}</span><span className="font-mono text-sm text-[#5F6368]">~{roomSize(home, w, h)} m²</span></li>)}
+                {l.rooms.filter((r) => r[0] !== "Stairs").map(([name, , , w, h]) => <li key={name} className="flex justify-between py-3 text-[#111111]"><span>{name}</span><span className="font-mono text-sm text-[#5F6368]">{roomDims(home, w, h)}</span></li>)}
               </ul>
             </div>
           ))}

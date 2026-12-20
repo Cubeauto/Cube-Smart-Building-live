@@ -9,7 +9,10 @@ export const unitArea = (home) => {
   return parseFloat(home.area) / (gw * gh * home.levels.length);
 };
 
-export const roomSize = (home, w, h) => Math.round(w * h * unitArea(home));
+// Grid cells are treated as squares; the side is rounded to 5 cm so room sizes add up to the overall size.
+export const cellCm = (home) => Math.round((Math.sqrt(unitArea(home)) * 100) / 5) * 5;
+export const toCm = (cells, cell) => cells * cell;
+export const roomDims = (home, w, h) => `${toCm(w, cellCm(home))} × ${toCm(h, cellCm(home))} cm`;
 
 const toDataUrl = async (src) => {
   const blob = await (await fetch(src, { mode: "cors" })).blob();
@@ -19,13 +22,13 @@ const toDataUrl = async (src) => {
 const drawPlan = (doc, home, level, x, y, maxW, maxH) => {
   const [gw, gh] = home.grid;
   const u = Math.min(maxW / gw, maxH / gh);
-  doc.setFontSize(9).setTextColor(...INK).setFont("helvetica", "bold").text(level.name.toUpperCase(), x, y - 2);
+  doc.setFontSize(9).setTextColor(...INK).setFont("helvetica", "bold").text(`${level.name.toUpperCase()}  ·  ${roomDims(home, gw, gh)} OVERALL`, x, y - 2);
   level.rooms.forEach(([name, rx, ry, w, h, type]) => {
     doc.setFillColor(...FILL[type]).setDrawColor(...INK).setLineWidth(0.3).rect(x + rx * u, y + ry * u, w * u, h * u, "FD");
     doc.setFont("helvetica", "normal").setFontSize(w * u < 14 ? 5 : 6.5).setTextColor(...INK);
     const cx = x + (rx + w / 2) * u, cy = y + (ry + h / 2) * u;
     doc.text(doc.splitTextToSize(name, w * u - 2), cx, cy - 1, { align: "center" });
-    if (name !== "Stairs") doc.setTextColor(...MUTED).text(`~${roomSize(home, w, h)} m²`, cx, cy + 3.5, { align: "center" });
+    if (name !== "Stairs") doc.setTextColor(...MUTED).setFontSize(w * u < 22 ? 4.5 : 6).text(roomDims(home, w, h), cx, cy + 3.5, { align: "center" });
   });
   doc.setLineWidth(1).rect(x, y, gw * u, gh * u);
   return gh * u;
@@ -59,7 +62,7 @@ export async function downloadBrochure(home) {
   const n = home.levels.length, gap = 8, pw = (W - 2 * M - gap * (n - 1)) / n;
   const hs = home.levels.map((l, i) => drawPlan(doc, home, l, M + i * (pw + gap), y, pw, 78));
   y += Math.max(...hs) + 6;
-  doc.setFont("helvetica", "normal").setFontSize(7).setTextColor(...MUTED).text("Indicative layout and approximate room sizes. Final plans are drawn for your site and needs.", M, y);
+  doc.setFont("helvetica", "normal").setFontSize(7).setTextColor(...MUTED).text("Indicative layout. Sizes are approximate, length × breadth in cm. Final plans are drawn for your site and needs.", M, y);
 
   y += 11;
   doc.setFont("helvetica", "bold").setFontSize(12).setTextColor(...INK).text("Smart systems for this home", M, y);

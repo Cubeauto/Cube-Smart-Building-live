@@ -1,10 +1,28 @@
-const FILL = { living: "#FDE6D4", bed: "#FFFFFF", wet: "#EDEDED", service: "#F5F5F2" };
+import { toCm } from "../../lib/brochure";
 
-export const FloorPlan = ({ grid, rooms, unit, testid }) => {
+const FILL = { living: "#FDE6D4", bed: "#FFFFFF", wet: "#EDEDED", service: "#F5F5F2" };
+const MONO = "JetBrains Mono, monospace";
+
+const RoomSize = ({ cx, cy, w, h, cell }) => {
+  const [l, b] = [toCm(w, cell), toCm(h, cell)];
+  const props = { textAnchor: "middle", dominantBaseline: "middle", fontFamily: MONO, fontSize: 11, fill: "#5F6368" };
+  return w < 4
+    ? <><text x={cx} y={cy + 10} {...props}>{l} ×</text><text x={cx} y={cy + 24} {...props}>{b} cm</text></>
+    : <text x={cx} y={cy + 10} {...props}>{l} × {b} cm</text>;
+};
+
+export const FloorPlan = ({ grid, rooms, cell, testid }) => {
   const [gw, gh] = grid;
-  const u = 40;
+  const u = 40, pad = cell ? 34 : 6;
+  const dim = { textAnchor: "middle", dominantBaseline: "middle", fontFamily: MONO, fontSize: 13, fontWeight: 700, fill: "#111111" };
   return (
-    <svg data-testid={testid} viewBox={`-6 -6 ${gw * u + 12} ${gh * u + 12}`} className="h-auto w-full min-w-[560px]" role="img" aria-label="Indicative floor plan">
+    <svg data-testid={testid} viewBox={`${-pad} ${-pad} ${gw * u + pad + 6} ${gh * u + pad + 6}`} className="h-auto w-full min-w-[560px]" role="img" aria-label="Indicative floor plan">
+      {cell && (
+        <g data-testid="floorplan-overall">
+          <text x={(gw * u) / 2} y={-20} {...dim}>Length {toCm(gw, cell)} cm</text>
+          <text x={-20} y={(gh * u) / 2} transform={`rotate(-90 -20 ${(gh * u) / 2})`} {...dim}>Breadth {toCm(gh, cell)} cm</text>
+        </g>
+      )}
       <rect x="-4" y="-4" width={gw * u + 8} height={gh * u + 8} fill="none" stroke="#111111" strokeWidth="6" />
       {rooms.map(([name, x, y, w, h, type]) => (
         <g key={`${name}-${x}-${y}`}>
@@ -13,14 +31,10 @@ export const FloorPlan = ({ grid, rooms, unit, testid }) => {
             <line key={i} x1={x * u + i * 20 + 10} y1={y * u + 6} x2={x * u + i * 20 + 10} y2={(y + h) * u - 6} stroke="#A1A1AA" strokeWidth="1.5" />
           ))}
           <text x={(x + w / 2) * u} y={(y + h / 2) * u - (name === "Stairs" ? 0 : 8)} textAnchor="middle" dominantBaseline="middle"
-            fontFamily="JetBrains Mono, monospace" fontSize={w < 3 ? 10 : 13} fill="#111111" stroke={FILL[type]} strokeWidth="5" paintOrder="stroke" className="uppercase">
+            fontFamily={MONO} fontSize={w < 3 ? 10 : 13} fill="#111111" stroke={FILL[type]} strokeWidth="5" paintOrder="stroke" className="uppercase">
             {name}
           </text>
-          {name !== "Stairs" && unit && (
-            <text x={(x + w / 2) * u} y={(y + h / 2) * u + 10} textAnchor="middle" dominantBaseline="middle" fontFamily="JetBrains Mono, monospace" fontSize="11" fill="#5F6368">
-              ~{Math.round(w * h * unit)} m²
-            </text>
-          )}
+          {name !== "Stairs" && cell && <RoomSize cx={(x + w / 2) * u} cy={(y + h / 2) * u} w={w} h={h} cell={cell} />}
         </g>
       ))}
     </svg>
