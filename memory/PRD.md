@@ -101,3 +101,6 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 
 ## Dec 2026 - Floor plan sizes in cm
 - Home pages and brochure PDFs show room length x breadth and overall plan length/breadth in mm (derived from placeholder plans; replace with real drawings when supplied).
+
+## Dec 2026 - Typical Australian room sizes
+- All four sample plans redrawn on a 600 mm grid with typical Australian room sizes (mm, length x width). Home areas updated to match: 65, 130, 227, 288 m2. Still sample plans, not Cube drawings.

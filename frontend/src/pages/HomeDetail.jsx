@@ -81,7 +81,7 @@ const PlanSection = ({ home }) => {
           <div className="mt-8 overflow-x-auto rounded-[24px] border border-[#EDEDED] bg-white p-4 sm:p-8" data-testid="detail-floorplan-frame">
             <FloorPlan key={lvl} grid={home.grid} rooms={level.rooms} cell={cellMm(home)} testid="detail-floorplan-svg" />
           </div>
-          <p className="mt-4 font-mono text-xs text-[#5F6368]">Indicative layout only. Sizes are approximate, shown as length × breadth in mm. Final plans are drawn for your site and needs.<span className="sm:hidden"> Swipe to see the full plan.</span></p>
+          <p className="mt-4 font-mono text-xs text-[#5F6368]">Indicative layout only. Room sizes follow typical Australian homes, shown as length × width in mm. Final plans are drawn for your site and needs.<span className="sm:hidden"> Swipe to see the full plan.</span></p>
         </div>
         <div className="lg:col-span-4 lg:pt-24">
           <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[#5F6368]">Room list</h3>

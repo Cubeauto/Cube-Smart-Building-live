@@ -29,27 +29,27 @@ export const HOMES = [
   {
     id: "monolith-60", storeys: "single", series: "Monolith", name: "Monolith 60",
     tagline: "Compact single-storey retreat or secondary dwelling",
-    area: "62 m²", beds: 2, baths: 1, modules: 2,
+    area: "65 m²", beds: 2, baths: 1, modules: 2,
     image: "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/32fa23a02bd1ecce71f4c5d278ccfa6b57faf0cf43bce4d6c77270a1e210dcb9.jpeg",
     oldImage: "https://images.unsplash.com/photo-1712924833046-1c54abac2840?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
   },
   {
     id: "monolith-120", storeys: "single", series: "Monolith", name: "Monolith 120",
     tagline: "Contemporary single-storey family home",
-    area: "128 m²", beds: 3, baths: 2, modules: 4,
+    area: "130 m²", beds: 3, baths: 2, modules: 4,
     image: "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/281851de06b9d8eb1739f201d21be83ea143540c9e9f665165e781768e3e163b.jpeg",
     oldImage: "https://images.unsplash.com/photo-1726471809607-b7f016a1696e?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
   },
   {
     id: "apex-220", storeys: "double", series: "Apex", name: "Apex 220",
     tagline: "Double-storey home with stacked modules and terrace",
-    area: "224 m²", beds: 4, baths: 3, modules: 8,
+    area: "227 m²", beds: 4, baths: 3, modules: 8,
     image: "https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
   },
   {
     id: "apex-280", storeys: "double", series: "Apex", name: "Apex 280 Dual Living",
     tagline: "Double-storey home with dual-living layout",
-    area: "285 m²", beds: 5, baths: 4, modules: 10,
+    area: "288 m²", beds: 5, baths: 4, modules: 10,
     image: "https://images.unsplash.com/photo-1723110994499-df46435aa4b3?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
   },
 ];

@@ -4,13 +4,8 @@ import { CONTACT } from "./content";
 const INK = [17, 17, 17], MUTED = [95, 99, 104], TIMBER = [17, 17, 17], LIME = [242, 106, 27];
 const FILL = { living: [253, 230, 212], bed: [255, 255, 255], wet: [237, 237, 237], service: [245, 245, 242] };
 
-export const unitArea = (home) => {
-  const [gw, gh] = home.grid;
-  return parseFloat(home.area) / (gw * gh * home.levels.length);
-};
-
-// Grid cells are treated as squares; the side is rounded to 50 mm so room sizes add up to the overall size.
-export const cellMm = (home) => Math.round((Math.sqrt(unitArea(home)) * 100) / 5) * 50;
+// Plans are drawn on a 600 mm building grid, with rooms set to typical Australian sizes.
+export const cellMm = () => 600;
 export const toMm = (cells, cell) => cells * cell;
 export const roomDims = (home, w, h) => `${toMm(w, cellMm(home))} × ${toMm(h, cellMm(home))} mm`;
 
@@ -62,7 +57,7 @@ export async function downloadBrochure(home) {
   const n = home.levels.length, gap = 8, pw = (W - 2 * M - gap * (n - 1)) / n;
   const hs = home.levels.map((l, i) => drawPlan(doc, home, l, M + i * (pw + gap), y, pw, 78));
   y += Math.max(...hs) + 6;
-  doc.setFont("helvetica", "normal").setFontSize(7).setTextColor(...MUTED).text("Indicative layout. Sizes are approximate, length × breadth in mm. Final plans are drawn for your site and needs.", M, y);
+  doc.setFont("helvetica", "normal").setFontSize(7).setTextColor(...MUTED).text("Indicative layout. Sizes are approximate, length × width in mm. Final plans are drawn for your site and needs.", M, y);
 
   y += 11;
   doc.setFont("helvetica", "bold").setFontSize(12).setTextColor(...INK).text("Smart systems for this home", M, y);
