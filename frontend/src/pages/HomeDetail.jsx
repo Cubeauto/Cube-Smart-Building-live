@@ -10,6 +10,7 @@ import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { FloorPlan } from "../components/site/FloorPlan";
+import { FacadeImage, Interiors } from "../components/site/HomeGallery";
 import { Reveal, Eyebrow } from "../components/site/Reveal";
 
 const ICONS = { abb: Cpu, security: ShieldCheck, networking: Wifi, energy: Sun, ev: Zap };
@@ -52,7 +53,7 @@ const DetailHero = ({ home }) => (
           <div className="mt-8"><BrochureButton home={home} testid="detail-brochure-button" /></div>
         </div>
         <motion.div className="lg:col-span-6" initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} transition={{ duration: 1.3, delay: 0.2, ease }}>
-          <img src={home.image} alt={`${home.name} exterior`} className="aspect-[4/3] w-full rounded-[28px] object-cover" data-testid="detail-image" />
+          <FacadeImage key={home.id} home={home} />
         </motion.div>
       </div>
     </div>
@@ -168,6 +169,7 @@ export default function HomeDetailPage() {
       <SmoothScroll />
       <Nav />
       <DetailHero home={home} />
+      <Interiors home={home} />
       <PlanSection key={`plan-${id}`} home={home} />
       <SmartSection home={home} />
       <NextSteps home={home} />

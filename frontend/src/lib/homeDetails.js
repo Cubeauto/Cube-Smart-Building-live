@@ -1,8 +1,11 @@
 // Indicative sample layouts (grid units) — replace with Cube's real floor plans.
 // Room: [name, x, y, w, h, type] where type is living | bed | wet | service
+const IMG = "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/";
+
 export const DETAILS = {
   "monolith-60": {
     summary: "A compact two-module home for a backyard secondary dwelling, holiday retreat or downsizer. Open living at one end, two bedrooms at the other, with the smart systems pre-wired in the factory.",
+    interiors: [["Kitchen & living", IMG + "989b80db699b611e7bdf041fe1378dbeae2d23c6c1bb6bfb0eea97824ba6ad9c.jpeg"], ["Bedroom 1", IMG + "5fe083f26fd5ccb79539046152a83f81399d5a0fb9dcefd712068aa2cfda043c.jpeg"]],
     grid: [18, 10],
     levels: [{
       name: "Ground floor",
@@ -18,6 +21,7 @@ export const DETAILS = {
   },
   "monolith-120": {
     summary: "A single-storey family home across four modules. Living, kitchen and dining flow to the outdoors, with the main suite separated from the kids' bedrooms.",
+    interiors: [["Living area", IMG + "a424eb9698cccaca48e6626e901559c0388cf989b6293c5dffd36c6a501c6d82.jpeg"], ["Main bedroom", IMG + "cef1f8ff718a4107a9afff7acd3075d25200327abf887a6de7c59c34d0897ea8.jpeg"]],
     grid: [24, 15],
     levels: [{
       name: "Ground floor",
@@ -35,6 +39,8 @@ export const DETAILS = {
   },
   "apex-220": {
     summary: "A double-storey home built from stacked modules. Open living and a guest bedroom downstairs, with the main suite and two bedrooms upstairs.",
+    interiors: [["Living area", IMG + "8a68d8c5feb987d441520a8a435304308985a68591840107194edd60732b74ac.jpeg"], ["Main bedroom", IMG + "691c00b7d76785ac80b38a0fdb1b8f286e070ab646a0944aa8e65cda248699c4.jpeg"]],
+    facades: [["Timber & Charcoal", IMG + "cb3c0b72d73bcbf1d34870d646aad3988bac9aa212aac6ec591775ad0ec27597.jpeg"], ["Coastal White", IMG + "1e84411c9d2d1c8601b137b0ce46e08f651e7fda110ce48ef87a3c51e3606e56.jpeg"], ["Brick & Bronze", IMG + "776589932d9dd1572efcb9d8d255991cc33b57b34195c887e36539cd970c7076.jpeg"]],
     grid: [21, 15],
     levels: [
       { name: "Ground floor", rooms: [["Living", 0, 0, 10, 9, "living"], ["Kitchen & Dining", 10, 0, 11, 9, "living"], ["Bedroom 4", 0, 9, 6, 6, "bed"],
@@ -53,6 +59,8 @@ export const DETAILS = {
   },
   "apex-280": {
     summary: "A double-storey home with a self-contained dual-living wing downstairs — ideal for multi-generational families or a teenager's retreat.",
+    interiors: [["Living area", IMG + "ef6267074556c31ca8c45bb4a03de586fb287d6e51e4c349fb4644e9bb43d6e5.jpeg"], ["Main bedroom", IMG + "de05a8d46e5517e6e62fdf15dfdcf52bedbae8f95a3bada7f4b53a3dd7f6ec81.jpeg"]],
+    facades: [["Timber & Charcoal", IMG + "4e3d047faaa1cdcd2d300f909fca36e343b19299ea7c90a3fffbaf64d8227d8b.jpeg"], ["Coastal White", IMG + "054cdb1f6d83d2a136f425d16da05bf57a1522ea004c11b1c26d7d5b43091352.jpeg"], ["Brick & Bronze", IMG + "9410996e111cba1cc7d174c6d8c11dbf08b28cabd4995a28c791db8564ada281.jpeg"]],
     grid: [25, 16],
     levels: [
       { name: "Ground floor", rooms: [["Living", 0, 0, 9, 9, "living"], ["Kitchen & Dining", 9, 0, 9, 9, "living"], ["Dual-living kitchenette", 18, 0, 7, 6, "living"],

@@ -107,3 +107,7 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 
 ## Dec 2026 - Apex facades
 - Apex 220 and Apex 280 photos replaced with AI-generated Australian double-storey facades (illustrative, not real Cube builds).
+
+## Dec 2026 - Facade options and interiors
+- Apex 220/280 pages: 3 switchable facade styles (Timber & Charcoal, Coastal White, Brick & Bronze).
+- All home pages: living area + main bedroom interior images. All AI-generated illustrations.
