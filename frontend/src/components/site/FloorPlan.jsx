@@ -1,14 +1,14 @@
-import { toCm } from "../../lib/brochure";
+import { toMm } from "../../lib/brochure";
 
 const FILL = { living: "#FDE6D4", bed: "#FFFFFF", wet: "#EDEDED", service: "#F5F5F2" };
 const MONO = "JetBrains Mono, monospace";
 
 const RoomSize = ({ cx, cy, w, h, cell }) => {
-  const [l, b] = [toCm(w, cell), toCm(h, cell)];
+  const [l, b] = [toMm(w, cell), toMm(h, cell)];
   const props = { textAnchor: "middle", dominantBaseline: "middle", fontFamily: MONO, fontSize: 11, fill: "#5F6368" };
   return w < 4
-    ? <><text x={cx} y={cy + 10} {...props}>{l} ×</text><text x={cx} y={cy + 24} {...props}>{b} cm</text></>
-    : <text x={cx} y={cy + 10} {...props}>{l} × {b} cm</text>;
+    ? <><text x={cx} y={cy + 10} {...props}>{l} ×</text><text x={cx} y={cy + 24} {...props}>{b} mm</text></>
+    : <text x={cx} y={cy + 10} {...props}>{l} × {b} mm</text>;
 };
 
 export const FloorPlan = ({ grid, rooms, cell, testid }) => {
@@ -19,8 +19,8 @@ export const FloorPlan = ({ grid, rooms, cell, testid }) => {
     <svg data-testid={testid} viewBox={`${-pad} ${-pad} ${gw * u + pad + 6} ${gh * u + pad + 6}`} className="h-auto w-full min-w-[560px]" role="img" aria-label="Indicative floor plan">
       {cell && (
         <g data-testid="floorplan-overall">
-          <text x={(gw * u) / 2} y={-20} {...dim}>Length {toCm(gw, cell)} cm</text>
-          <text x={-20} y={(gh * u) / 2} transform={`rotate(-90 -20 ${(gh * u) / 2})`} {...dim}>Breadth {toCm(gh, cell)} cm</text>
+          <text x={(gw * u) / 2} y={-20} {...dim}>Length {toMm(gw, cell)} mm</text>
+          <text x={-20} y={(gh * u) / 2} transform={`rotate(-90 -20 ${(gh * u) / 2})`} {...dim}>Breadth {toMm(gh, cell)} mm</text>
         </g>
       )}
       <rect x="-4" y="-4" width={gw * u + 8} height={gh * u + 8} fill="none" stroke="#111111" strokeWidth="6" />

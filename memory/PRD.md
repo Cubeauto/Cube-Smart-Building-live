@@ -100,4 +100,4 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Admin Projects: per-row "Add/Edit review" quick dialog (quote + name). Not yet tested under a signed-in admin session.
 
 ## Dec 2026 - Floor plan sizes in cm
-- Home pages and brochure PDFs show room length x breadth and overall plan length/breadth in cm (derived from placeholder plans; replace with real drawings when supplied).
+- Home pages and brochure PDFs show room length x breadth and overall plan length/breadth in mm (derived from placeholder plans; replace with real drawings when supplied).

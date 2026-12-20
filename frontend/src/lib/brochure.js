@@ -9,10 +9,10 @@ export const unitArea = (home) => {
   return parseFloat(home.area) / (gw * gh * home.levels.length);
 };
 
-// Grid cells are treated as squares; the side is rounded to 5 cm so room sizes add up to the overall size.
-export const cellCm = (home) => Math.round((Math.sqrt(unitArea(home)) * 100) / 5) * 5;
-export const toCm = (cells, cell) => cells * cell;
-export const roomDims = (home, w, h) => `${toCm(w, cellCm(home))} × ${toCm(h, cellCm(home))} cm`;
+// Grid cells are treated as squares; the side is rounded to 50 mm so room sizes add up to the overall size.
+export const cellMm = (home) => Math.round((Math.sqrt(unitArea(home)) * 100) / 5) * 50;
+export const toMm = (cells, cell) => cells * cell;
+export const roomDims = (home, w, h) => `${toMm(w, cellMm(home))} × ${toMm(h, cellMm(home))} mm`;
 
 const toDataUrl = async (src) => {
   const blob = await (await fetch(src, { mode: "cors" })).blob();
@@ -62,7 +62,7 @@ export async function downloadBrochure(home) {
   const n = home.levels.length, gap = 8, pw = (W - 2 * M - gap * (n - 1)) / n;
   const hs = home.levels.map((l, i) => drawPlan(doc, home, l, M + i * (pw + gap), y, pw, 78));
   y += Math.max(...hs) + 6;
-  doc.setFont("helvetica", "normal").setFontSize(7).setTextColor(...MUTED).text("Indicative layout. Sizes are approximate, length × breadth in cm. Final plans are drawn for your site and needs.", M, y);
+  doc.setFont("helvetica", "normal").setFontSize(7).setTextColor(...MUTED).text("Indicative layout. Sizes are approximate, length × breadth in mm. Final plans are drawn for your site and needs.", M, y);
 
   y += 11;
   doc.setFont("helvetica", "bold").setFontSize(12).setTextColor(...INK).text("Smart systems for this home", M, y);
