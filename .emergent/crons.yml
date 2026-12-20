@@ -1,0 +1,9 @@
+crons:
+  - name: weekly-blog-draft
+    description: "Writes one new AI blog draft every Monday 9am Sydney time for the admin to approve"
+    cron: "0 9 * * 1"
+    timezone: "Australia/Sydney"
+    endpoint: "{{BASE_URL}}/api/cron/blog-draft"
+    method: POST
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    enabled: true

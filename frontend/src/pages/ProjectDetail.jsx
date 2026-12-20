@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSeo } from "../lib/seo";
 import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 import { motion } from "framer-motion";
@@ -110,6 +111,7 @@ export default function ProjectDetailPage() {
       .catch(() => live && setState({ loading: false, p: null }));
     return () => { live = false; };
   }, [id]);
+  useSeo({ title: state.p ? `${state.p.title} | Cube Smart Building` : "", description: state.p ? (state.p.summary || "").slice(0, 160) : "" });
   return (
     <main data-testid="project-detail-page" className="bg-[#FAFAF8]">
       <SmoothScroll />

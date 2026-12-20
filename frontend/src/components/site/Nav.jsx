@@ -49,7 +49,7 @@ export const Nav = () => {
               <span className="font-mono text-xs text-[#F26A1B]">0{i + 1}</span>{label}
             </button>
           ))}
-          <a href={CONTACT.phoneHref} className="mt-6 flex items-center gap-2 font-mono text-sm text-[#F26A1B]"><Phone className="h-4 w-4" /> {CONTACT.phone} · {CONTACT.phoneNote}</a>
+          <a href={CONTACT.phoneHref} className="mt-6 flex items-center gap-2 font-mono text-sm text-[#F26A1B]"><Phone className="h-4 w-4" /> {CONTACT.phone}</a>
         </div>
       )}
     </header>

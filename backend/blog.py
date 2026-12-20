@@ -1,0 +1,280 @@
+"""Blog: AI-drafted articles that an admin approves before they go live."""
+import hmac
+import json
+import logging
+import os
+import re
+import uuid
+from datetime import datetime, timezone
+from html import escape
+from typing import Callable, List, Literal, Optional
+from xml.sax.saxutils import escape as xml_escape
+
+from emergentintegrations.llm.chat import LlmChat, StreamDone, TextDelta, UserMessage
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Request, Response
+from pydantic import BaseModel, ConfigDict, Field
+
+logger = logging.getLogger(__name__)
+
+IMG = "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/"
+# Illustrative covers already used on the site; an admin can swap any of them in the editor.
+COVERS = [IMG + n + ".jpeg" for n in (
+    "8a20b5363033eed7a9ff9adb50c85262731c152a319238682f565b912aa248a2",
+    "cb3c0b72d73bcbf1d34870d646aad3988bac9aa212aac6ec591775ad0ec27597",
+    "a424eb9698cccaca48e6626e901559c0388cf989b6293c5dffd36c6a501c6d82",
+    "4e3d047faaa1cdcd2d300f909fca36e343b19299ea7c90a3fffbaf64d8227d8b",
+    "8a68d8c5feb987d441520a8a435304308985a68591840107194edd60732b74ac",
+    "b2564e33adbfc0e8fe5ae25a977d2c79a1acc09628a31e4f37c07e3d5e2d59ac",
+)]
+
+SYSTEM_PROMPT = """You write blog articles for Cube Smart Building Group, an Australian company that supplies single and double storey modular homes with smart systems built in: ABB-free@home automation, security and CCTV, networking and Wi-Fi, solar and battery, and EV charging. It also upgrades existing homes. It services customers Australia-wide.
+
+Write for Australian homeowners, builders and developers, in Australian English, in plain and friendly language.
+
+Search and AI-answer rules:
+- Open with a two or three sentence direct answer to the question the title asks.
+- Use clear H2 headings (## ) phrased the way people search, short paragraphs and bullet lists.
+- Make it relevant across Australia. Where it genuinely helps, mention how things differ between states, climates or city and regional areas. Never stuff place names.
+- End the body with a short "Next step" paragraph inviting the reader to talk to Cube Smart Building.
+
+Honesty rules (strict):
+- General education only. Do NOT state prices, costs, savings figures, rebate amounts, timeframes, warranties, licence numbers, certifications, statistics or legal requirements as facts. Say that these vary and the reader should check current rules for their state or get a quote.
+- Do NOT invent Cube projects, customers, reviews, awards, staff, partnerships or guarantees. Do not claim Cube is an official ABB partner.
+- Do not mention civil works, hoists or electrical contracting services.
+
+Return ONLY a JSON object, no code fences, with these keys:
+"title" (max 70 characters), "excerpt" (one or two sentences, max 200 characters), "meta_title" (max 60 characters), "meta_description" (140 to 160 characters), "keywords" (5 to 8 short search phrases), "body" (markdown, 700 to 1000 words, no H1, no images), "faq" (3 or 4 objects with "q" and "a"; each answer two or three sentences following the honesty rules)."""
+
+TOPIC_IDEAS = [
+    "what a modular home is and how it differs from a traditional build",
+    "single storey versus double storey modular homes",
+    "what ABB-free@home is and what it can control in a home",
+    "planning smart lighting, blinds and climate control in a new home",
+    "home security, CCTV and video intercom basics for a new build",
+    "why home networking and Wi-Fi should be planned before the walls close",
+    "solar and battery basics for Australian homes",
+    "getting a home ready for EV charging",
+    "adding smart home systems to an existing house",
+    "dual-living and multi-generational modular home layouts",
+    "questions to ask before choosing a modular home builder",
+    "smart home scenes for everyday family life",
+    "energy monitoring and reducing wasted power at home",
+    "modular homes for regional and remote blocks in Australia",
+    "granny flats and secondary dwellings as modular builds",
+    "voice assistants and app control in a smart home",
+]
+
+
+class Faq(BaseModel):
+    q: str = Field(max_length=200)
+    a: str = Field(max_length=800)
+
+
+class PostIn(BaseModel):
+    title: str = Field(min_length=4, max_length=120)
+    excerpt: str = Field(default="", max_length=300)
+    body: str = Field(default="", max_length=30000)
+    meta_title: str = Field(default="", max_length=80)
+    meta_description: str = Field(default="", max_length=200)
+    keywords: List[str] = Field(default_factory=list, max_length=12)
+    faq: List[Faq] = Field(default_factory=list, max_length=8)
+    cover: str = Field(default="", max_length=400)
+
+
+class Post(PostIn):
+    model_config = ConfigDict(extra="ignore")
+    id: str
+    status: Literal["draft", "published"] = "draft"
+    source: Literal["ai", "manual"] = "manual"
+    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    published_at: str = ""
+
+
+class PostCard(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str
+    title: str
+    excerpt: str = ""
+    cover: str = ""
+    published_at: str = ""
+
+
+class GenerateIn(BaseModel):
+    topic: str = Field(default="", max_length=200)
+
+
+class SettingsIn(BaseModel):
+    auto_enabled: bool
+
+
+LIVE = {"archived": {"$ne": True}}
+PUBLIC = {**LIVE, "status": "published"}
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _slug(title: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:70] or str(uuid.uuid4())
+
+
+def _parse(text: str) -> dict:
+    match = re.search(r"\{.*\}", text, re.S)
+    if not match:
+        raise ValueError("The AI reply was not in the expected format")
+    return json.loads(match.group(0))
+
+
+async def _ask_model(prompt: str) -> str:
+    chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=f"blog-{uuid.uuid4()}",
+                   system_message=SYSTEM_PROMPT).with_model("anthropic", "claude-sonnet-5-5")
+    parts = []
+    async for ev in chat.stream_message(UserMessage(text=prompt)):
+        if isinstance(ev, TextDelta):
+            parts.append(ev.content)
+        elif isinstance(ev, StreamDone):
+            break
+    return "".join(parts)
+
+
+def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
+    router = APIRouter(prefix="/api")
+
+    async def settings() -> dict:
+        doc = await db.blog_settings.find_one({"id": "blog"}, {"_id": 0}) or {}
+        return {"auto_enabled": doc.get("auto_enabled", True), "generating": doc.get("generating", False),
+                "last_error": doc.get("last_error", ""), "last_run_at": doc.get("last_run_at", "")}
+
+    async def set_settings(**fields) -> None:
+        await db.blog_settings.update_one({"id": "blog"}, {"$set": fields}, upsert=True)
+
+    async def unique_id(title: str) -> str:
+        base, slug, n = _slug(title), _slug(title), 2
+        while await db.posts.find_one({"id": slug}, {"_id": 0, "id": 1}):
+            slug, n = f"{base}-{n}", n + 1
+        return slug
+
+    async def write_draft(topic: str) -> None:
+        """Runs in the background: asks the model for one article and saves it as a draft."""
+        try:
+            titles = [p["title"] async for p in db.posts.find(LIVE, {"_id": 0, "title": 1}).sort("created_at", -1).limit(60)]
+            brief = (f"Write an article about: {topic}." if topic else
+                     "Pick ONE topic from this list that is not already covered, or a closely related one:\n- " + "\n- ".join(TOPIC_IDEAS))
+            done = ("\n\nArticles already written (do not repeat these):\n- " + "\n- ".join(titles)) if titles else ""
+            data = _parse(await _ask_model(brief + done))
+            count = await db.posts.count_documents({})
+            post = Post(id=await unique_id(data["title"]), source="ai", cover=COVERS[count % len(COVERS)],
+                        title=data["title"][:120], excerpt=data.get("excerpt", "")[:300], body=data.get("body", ""),
+                        meta_title=data.get("meta_title", "")[:80], meta_description=data.get("meta_description", "")[:200],
+                        keywords=[str(k)[:60] for k in data.get("keywords", [])][:12],
+                        faq=[Faq(q=str(f["q"])[:200], a=str(f["a"])[:800]) for f in data.get("faq", [])][:8])
+            await db.posts.insert_one(post.model_dump())
+            await set_settings(generating=False, last_error="", last_run_at=_now())
+            await notify("New blog draft ready to review", f"<p>A new blog draft is waiting for your approval:</p><p><strong>{escape(post.title)}</strong></p>"
+                         "<p>Open the Blog tab on your website's admin page to read, edit and publish it. It is not visible to visitors until you publish.</p>")
+        except Exception as exc:
+            logger.error("Blog draft failed: %s", exc)
+            message = "Your AI balance has run out. Top up the Universal Key in your Emergent profile." if "budget" in str(exc).lower() else "The article could not be written. Please try again."
+            await set_settings(generating=False, last_error=message, last_run_at=_now())
+
+    async def start_draft(background: BackgroundTasks, topic: str = "") -> bool:
+        # One article at a time: claim the flag atomically so two requests cannot both start.
+        claimed = await db.blog_settings.find_one_and_update(
+            {"id": "blog", "generating": {"$ne": True}}, {"$set": {"generating": True, "last_error": "", "started_at": _now()}}, upsert=False)
+        if not claimed:
+            if await db.blog_settings.find_one({"id": "blog"}, {"_id": 0, "id": 1}):
+                return False
+            await set_settings(generating=True, last_error="", started_at=_now())
+        background.add_task(write_draft, topic)
+        return True
+
+    @router.get("/blog", response_model=List[PostCard])
+    async def list_posts():
+        return await db.posts.find(PUBLIC, {"_id": 0}).sort("published_at", -1).to_list(200)
+
+    @router.get("/blog/{post_id}", response_model=Post)
+    async def get_post(post_id: str):
+        doc = await db.posts.find_one({**PUBLIC, "id": post_id}, {"_id": 0})
+        if not doc:
+            raise HTTPException(404, "Article not found")
+        return doc
+
+    @router.get("/sitemap.xml")
+    async def sitemap(request: Request):
+        proto = request.headers.get("x-forwarded-proto", request.url.scheme).split(",")[0].strip()
+        base = f"{proto}://{request.headers.get('x-forwarded-host') or request.headers.get('host', '')}"
+        urls = [("/", ""), ("/portfolio", ""), ("/blog", "")]
+        urls += [(f"/homes/{h}", "") for h in ("monolith-60", "monolith-120", "apex-220", "apex-280")]
+        urls += [(f"/portfolio/{p['id']}", "") async for p in db.projects.find({**LIVE, "published": True}, {"_id": 0, "id": 1})]
+        urls += [(f"/blog/{p['id']}", p.get("published_at", "")[:10]) async for p in db.posts.find(PUBLIC, {"_id": 0, "id": 1, "published_at": 1})]
+        body = "".join(f"<url><loc>{xml_escape(base + path)}</loc>{f'<lastmod>{mod}</lastmod>' if mod else ''}</url>" for path, mod in urls)
+        return Response(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>',
+                        media_type="application/xml")
+
+    @router.get("/admin/blog")
+    async def admin_list(_: dict = Depends(require_admin)):
+        posts = await db.posts.find(LIVE, {"_id": 0}).sort("created_at", -1).to_list(500)
+        return {"posts": [Post(**p).model_dump() for p in posts], "settings": await settings()}
+
+    @router.post("/admin/blog", response_model=Post, status_code=201)
+    async def admin_create(data: PostIn, _: dict = Depends(require_admin)):
+        post = Post(id=await unique_id(data.title), **data.model_dump())
+        await db.posts.insert_one(post.model_dump())
+        return post
+
+    @router.put("/admin/blog/settings")
+    async def admin_settings(data: SettingsIn, _: dict = Depends(require_admin)):
+        await set_settings(auto_enabled=data.auto_enabled)
+        return await settings()
+
+    @router.post("/admin/blog/generate", status_code=202)
+    async def admin_generate(data: GenerateIn, background: BackgroundTasks, _: dict = Depends(require_admin)):
+        if not await start_draft(background, data.topic.strip()):
+            raise HTTPException(409, "An article is already being written. Please wait a minute.")
+        return {"status": "writing"}
+
+    @router.put("/admin/blog/{post_id}", response_model=Post)
+    async def admin_update(post_id: str, data: PostIn, _: dict = Depends(require_admin)):
+        doc = await db.posts.find_one_and_update({**LIVE, "id": post_id}, {"$set": data.model_dump()}, projection={"_id": 0}, return_document=True)
+        if not doc:
+            raise HTTPException(404, "Article not found")
+        return doc
+
+    @router.post("/admin/blog/{post_id}/{action}", response_model=Post)
+    async def admin_publish(post_id: str, action: Literal["publish", "unpublish"], _: dict = Depends(require_admin)):
+        current = await db.posts.find_one({**LIVE, "id": post_id}, {"_id": 0})
+        if not current:
+            raise HTTPException(404, "Article not found")
+        fields = {"status": "draft"} if action == "unpublish" else {"status": "published", "published_at": current.get("published_at") or _now()}
+        return await db.posts.find_one_and_update({"id": post_id}, {"$set": fields}, projection={"_id": 0}, return_document=True)
+
+    @router.delete("/admin/blog/{post_id}", status_code=204)
+    async def admin_remove(post_id: str, _: dict = Depends(require_admin)):
+        res = await db.posts.update_one({**LIVE, "id": post_id}, {"$set": {"archived": True, "status": "draft"}})
+        if not res.matched_count:
+            raise HTTPException(404, "Article not found")
+
+    @router.post("/cron/blog-draft", status_code=202)
+    async def cron_blog_draft(request: Request, background: BackgroundTasks, authorization: Optional[str] = Header(default=None),
+                              x_webhook_id: Optional[str] = Header(default=None)):
+        # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+        secret = os.environ.get("WEBHOOK_CRON_SECRET", "")
+        scheme, _, token = (authorization or "").partition(" ")
+        if not secret or scheme.lower() != "bearer" or not hmac.compare_digest(token.encode(), secret.encode()):
+            raise HTTPException(401, "Unauthorized")
+        try:
+            envelope = await request.json()
+        except Exception:
+            raise HTTPException(400, "Invalid body")
+        if not isinstance(envelope, dict):
+            raise HTTPException(400, "Invalid body")
+        run_id = x_webhook_id or envelope.get("run_id") or str(uuid.uuid4())
+        first = await db.cron_runs.update_one({"run_id": run_id}, {"$setOnInsert": {"run_id": run_id, "at": _now()}}, upsert=True)
+        if first.upserted_id is None:
+            return {"status": "duplicate"}
+        if not (await settings())["auto_enabled"]:
+            return {"status": "paused"}
+        return {"status": "writing" if await start_draft(background) else "busy"}
+
+    return router

@@ -69,7 +69,7 @@ export const Enquiry = ({ type, setType, pkg, project = "", clearProject }) => {
           <h2 className="font-display mt-6 text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl">Tell us about your project.</h2>
           <p className="mt-6 text-lg text-[#5F6368]">One short form for quotes, consultations and upgrades. We reply within one business day.</p>
           <ul className="mt-10 space-y-5">
-            <li><a href={CONTACT.phoneHref} data-testid="consult-phone-link" className="font-display flex items-center gap-4 text-2xl font-bold hover:text-[#F26A1B]"><Phone className="h-5 w-5 text-[#F26A1B]" />{CONTACT.phone}</a><p className="ml-9 mt-1 text-sm text-[#5F6368]">{CONTACT.phoneNote}</p></li>
+            <li><a href={CONTACT.phoneHref} data-testid="consult-phone-link" className="font-display flex items-center gap-4 text-2xl font-bold hover:text-[#F26A1B]"><Phone className="h-5 w-5 text-[#F26A1B]" />{CONTACT.phone}</a></li>
             <li><a href={`mailto:${CONTACT.email}`} data-testid="consult-email-link" className="flex items-center gap-4 text-lg hover:text-[#F26A1B]"><Mail className="h-5 w-5 text-[#F26A1B]" />{CONTACT.email}</a></li>
             <li className="flex items-center gap-4 text-lg"><Clock className="h-5 w-5 text-[#F26A1B]" />{CONTACT.hours}</li>
           </ul>

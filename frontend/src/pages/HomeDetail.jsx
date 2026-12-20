@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { downloadBrochure, roomDims, cellMm } from "../lib/brochure";
 import { HOMES, CONTACT } from "../lib/content";
 import { DETAILS } from "../lib/homeDetails";
+import { useSeo } from "../lib/seo";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
@@ -162,6 +163,10 @@ export default function HomeDetailPage() {
   const { id } = useParams();
   const base = HOMES.find((h) => h.id === id);
   useEffect(() => { window.scrollTo(0, 0); window.__lenis?.scrollTo(0, { immediate: true }); }, [id]);
+  useSeo({
+    title: base ? `${base.name}: ${base.storeys === "single" ? "Single" : "Double"} Storey Modular Home | Cube Smart Building` : "",
+    description: base ? `${base.name} is a ${base.beds} bedroom, ${base.baths} bathroom ${base.storeys} storey modular home design with smart systems built in. See the indicative floor plan, facades and interiors.` : "",
+  });
   if (!base || !DETAILS[id]) return <Navigate to="/" replace />;
   const home = { ...base, ...DETAILS[id] };
   return (

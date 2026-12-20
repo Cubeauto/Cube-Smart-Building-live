@@ -1,4 +1,4 @@
-"""Portfolio API tests. Admin auth is overridden; test records are titled TEST_ and removed afterwards."""
+"""Portfolio API tests. Admin auth is overridden; test records are titled TEST_ and archived afterwards."""
 import io
 import os
 import sys
@@ -18,8 +18,9 @@ def c():
     with TestClient(server.app) as client:
         yield client
     db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
-    db.projects.delete_many({"title": {"$regex": "^TEST_"}})
-    db.files.delete_many({"owner_id": "TEST_admin"})
+    # Soft delete only: archived projects and deleted-flagged files are hidden everywhere.
+    db.projects.update_many({"title": {"$regex": "^TEST_"}}, {"$set": {"archived": True, "published": False, "homepage": False}})
+    db.files.update_many({"owner_id": "TEST_admin"}, {"$set": {"is_deleted": True}})
 
 
 def test_public_lists(c):

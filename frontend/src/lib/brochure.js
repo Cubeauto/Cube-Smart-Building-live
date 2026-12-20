@@ -71,6 +71,6 @@ export async function downloadBrochure(home) {
 
   doc.setFillColor(26, 26, 26).rect(0, 279, W, 18, "F");
   doc.setTextColor(255, 255, 255);
-  doc.setFontSize(8).text(`${CONTACT.company}  ·  ${CONTACT.phone} (${CONTACT.phoneNote})  ·  ${CONTACT.email}  ·  ${CONTACT.coverage}`, W / 2, 289, { align: "center" });
+  doc.setFontSize(8).text(`${CONTACT.company}  ·  ${CONTACT.phone}  ·  ${CONTACT.email}  ·  ${CONTACT.coverage}`, W / 2, 289, { align: "center" });
   doc.save(`Cube-${home.id}-brochure.pdf`);
 }

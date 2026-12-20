@@ -26,10 +26,12 @@ try:
     from backend.clerk_auth import clerk_router, require_user
     from backend.emailer import EMAIL_FROM_NAME, send_email
     from backend.portfolio import build_router as build_portfolio_router, seed_projects
+    from backend.blog import build_router as build_blog_router
 except ModuleNotFoundError:
     from clerk_auth import clerk_router, require_user
     from emailer import EMAIL_FROM_NAME, send_email
     from portfolio import build_router as build_portfolio_router, seed_projects
+    from blog import build_router as build_blog_router
 
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
@@ -43,6 +45,8 @@ INDEXES: dict[str, list[IndexModel]] = {
     ],
     "admins": [IndexModel([("user_id", ASCENDING)], name="user_id", unique=True)],
     "projects": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
+    "posts": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
+    "cron_runs": [IndexModel([("run_id", ASCENDING)], name="run_id", unique=True)],
     "files": [IndexModel([("storage_path", ASCENDING)], name="storage_path")],
 }
 
@@ -197,7 +201,7 @@ def _customer_html(e: Enquiry) -> str:
         f'<tr><td style="padding:16px 32px"><p style="margin:0 0 8px;font-size:11px;letter-spacing:2px;color:#111111">{escape(KIND_LABEL[e.kind].upper())}</p>'
         f'<table role="presentation" width="100%" style="background:#fafaf8">{body}</table></td></tr>'
         '<tr><td style="padding:16px 32px 28px"><p style="margin:0;font-size:14px;color:#5f6368">Need us sooner? Call '
-        '<a href="tel:1300991272" style="color:#111111;font-weight:bold">1300 991 272</a> (24HR / 7 days) or simply reply to this email.</p></td></tr>'
+        '<a href="tel:1300991272" style="color:#111111;font-weight:bold">1300 991 272</a> or simply reply to this email.</p></td></tr>'
         f'<tr><td style="padding:18px 32px;background:#fafaf8;font-size:12px;color:#5f6368">Sent by {escape(EMAIL_FROM_NAME)} because this email address was entered on our website. '
         'If that wasn\'t you, you can ignore this email. We never ask for passwords or card details by email.</td></tr>'
         '</table></td></tr></table>')
@@ -251,6 +255,19 @@ async def update_status(enquiry_id: str, body: StatusIn, _: dict = Depends(requi
 
 app.include_router(api_router)
 app.include_router(build_portfolio_router(db, require_admin))
+
+
+async def notify_admins(subject: str, html: str) -> None:
+    to = sorted(_admin_emails())
+    if not to:
+        return
+    try:
+        await send_email(to=to, subject=subject, html=f'<div style="font-family:Arial,sans-serif;font-size:14px;color:#111111">{html}</div>')
+    except Exception as exc:
+        logger.warning("Admin notification failed: %s", exc)
+
+
+app.include_router(build_blog_router(db, require_admin, notify_admins))
 app.include_router(clerk_router)
 
 app.add_middleware(

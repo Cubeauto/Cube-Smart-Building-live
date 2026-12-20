@@ -40,9 +40,9 @@ export const Interiors = ({ home }) => (
       </Reveal>
       <div className="mt-12 grid gap-6 md:grid-cols-12">
         {home.interiors.map(([label, src], i) => (
-          <Reveal key={label} delay={i * 0.08} className={i === 0 ? "md:col-span-7" : "md:col-span-5"}>
+          <Reveal key={label} delay={i * 0.08} className={["md:col-span-7", "md:col-span-5"][i] ?? "md:col-span-4"}>
             <figure data-testid={`detail-interior-${i}`} className="group">
-              <div className="aspect-[4/3] overflow-hidden rounded-[24px] bg-[#EDEDED] md:aspect-auto md:h-[440px]">
+              <div className={`aspect-[4/3] overflow-hidden rounded-[24px] bg-[#EDEDED] md:aspect-auto ${i < 2 ? "md:h-[440px]" : "md:h-[300px]"}`}>
                 <img src={src} alt={`${home.name} ${label.toLowerCase()}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
               </div>
               <figcaption className="font-display mt-3 text-lg font-bold">{label}</figcaption>
