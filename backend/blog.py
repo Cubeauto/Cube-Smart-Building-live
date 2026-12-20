@@ -5,7 +5,7 @@ import logging
 import os
 import re
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html import escape
 from typing import Callable, List, Literal, Optional
 from xml.sax.saxutils import escape as xml_escape
@@ -13,6 +13,7 @@ from xml.sax.saxutils import escape as xml_escape
 from emergentintegrations.llm.chat import LlmChat, StreamDone, TextDelta, UserMessage
 from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
+from pymongo.errors import DuplicateKeyError
 
 logger = logging.getLogger(__name__)
 
@@ -107,6 +108,7 @@ class SettingsIn(BaseModel):
     auto_enabled: bool
 
 
+STALE_MINUTES = 5
 LIVE = {"archived": {"$ne": True}}
 PUBLIC = {**LIVE, "status": "published"}
 
@@ -143,7 +145,8 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
 
     async def settings() -> dict:
         doc = await db.blog_settings.find_one({"id": "blog"}, {"_id": 0}) or {}
-        return {"auto_enabled": doc.get("auto_enabled", True), "generating": doc.get("generating", False),
+        stale = (datetime.now(timezone.utc) - timedelta(minutes=STALE_MINUTES)).isoformat()
+        return {"auto_enabled": doc.get("auto_enabled", True), "generating": bool(doc.get("generating")) and doc.get("started_at", "") >= stale,
                 "last_error": doc.get("last_error", ""), "last_run_at": doc.get("last_run_at", "")}
 
     async def set_settings(**fields) -> None:
@@ -179,13 +182,14 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
             await set_settings(generating=False, last_error=message, last_run_at=_now())
 
     async def start_draft(background: BackgroundTasks, topic: str = "") -> bool:
-        # One article at a time: claim the flag atomically so two requests cannot both start.
-        claimed = await db.blog_settings.find_one_and_update(
-            {"id": "blog", "generating": {"$ne": True}}, {"$set": {"generating": True, "last_error": "", "started_at": _now()}}, upsert=False)
-        if not claimed:
-            if await db.blog_settings.find_one({"id": "blog"}, {"_id": 0, "id": 1}):
-                return False
-            await set_settings(generating=True, last_error="", started_at=_now())
+        # One article at a time. The claim is a single atomic upsert, so two requests cannot both start.
+        # A claim older than STALE_MINUTES is treated as abandoned (restart or stalled call) and can be retaken.
+        stale = (datetime.now(timezone.utc) - timedelta(minutes=STALE_MINUTES)).isoformat()
+        free = {"$or": [{"generating": {"$ne": True}}, {"started_at": {"$lt": stale}}, {"started_at": {"$exists": False}}]}
+        try:
+            await db.blog_settings.update_one({"id": "blog", **free}, {"$set": {"generating": True, "last_error": "", "started_at": _now()}}, upsert=True)
+        except DuplicateKeyError:
+            return False
         background.add_task(write_draft, topic)
         return True
 

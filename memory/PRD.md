@@ -111,3 +111,14 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 ## Dec 2026 - Facade options and interiors
 - Apex 220/280 pages: 3 switchable facade styles (Timber & Charcoal, Coastal White, Brick & Bronze).
 - All home pages: living area + main bedroom interior images. All AI-generated illustrations.
+
+## Dec 2026 - Blog, SEO/GEO, footer, more rooms
+- Footer: compact (about 295px desktop), CUBE wordmark as background, site links in 2 rows, Blog link. "24/7" removed site-wide, brochure and email.
+- Blog: /blog and /blog/:id public pages (published only). backend/blog.py. AI drafts (claude-sonnet-5-5 via Emergent LLM key) saved as DRAFT; admin approves in Admin > Blog (edit, publish, hide, remove, write own, pause weekly drafts, write-now with optional topic). Admin emailed when a draft is ready.
+- Weekly cron: .emergent/crons.yml -> POST /api/cron/blog-draft (Mon 9am Australia/Sydney, WEBHOOK_CRON_SECRET bearer, idempotent by run id).
+- SEO/GEO: static head (title, description, OG, Twitter, geo AU, en-AU), JSON-LD HomeAndConstructionBusiness (areaServed Australia; no phone/email/sameAs until confirmed), noscript fallback, robots.txt with AI crawler group, llms.txt, dynamic /api/sitemap.xml, per-page titles via src/lib/seo.js, BlogPosting + FAQPage JSON-LD on articles.
+- Pending production domain: canonical, og:url, Sitemap line in robots.txt.
+- Home pages: 5 interior images each (living, bedroom, kitchen, bathroom, alfresco); all four homes have 3 facade styles. All AI-generated illustrations.
+- Tests: backend/tests/test_blog.py, test_portfolio.py (soft-delete cleanup only).
+
+- Post-review fixes: admin allow-list re-checked every 10 min; blog "writing" lock self-clears after 5 min and is claimed atomically; builder "Continue to enquiry" now sends the shown package.

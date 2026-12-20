@@ -20,7 +20,7 @@ const Option = ({ active, onClick, title, detail, testid }) => (
   </button>
 );
 
-const Summary = ({ home, auto, addons }) => (
+const Summary = ({ home, auto, addons, onContinue }) => (
   <div data-testid="builder-summary" className="rounded-[24px] border border-[#EDEDED] bg-[#EDEDED] p-7">
     <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#5F6368]">Your package</p>
     {home && <img src={home.image} alt={home.name} className="mt-5 aspect-[16/10] w-full rounded-xl object-cover" />}
@@ -34,7 +34,7 @@ const Summary = ({ home, auto, addons }) => (
         </dd></div>
     </dl>
     <p className="mt-6 border-t border-[#DADADA] pt-5 text-xs leading-relaxed text-[#5F6368]">Pricing depends on your site, finishes and system sizes. We'll send a written quote for this package.</p>
-    <button data-testid="builder-continue-button" onClick={() => scrollToId("consult")} className="btn-primary mt-6 w-full justify-center">Continue to enquiry</button>
+    <button data-testid="builder-continue-button" onClick={onContinue} className="btn-primary mt-6 w-full justify-center">Continue to enquiry</button>
   </div>
 );
 
@@ -70,7 +70,7 @@ export const Builder = ({ state, setState }) => {
               </div>
             </Step>
           </div>
-          <div className="lg:col-span-5"><div className="lg:sticky lg:top-28"><Summary home={home} auto={auto} addons={addonNames} /></div></div>
+          <div className="lg:col-span-5"><div className="lg:sticky lg:top-28"><Summary home={home} auto={auto} addons={addonNames} onContinue={() => { setState((b) => ({ ...b, touched: true })); scrollToId("consult"); }} /></div></div>
         </div>
       </div>
     </section>

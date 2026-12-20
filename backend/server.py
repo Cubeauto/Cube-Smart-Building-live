@@ -47,6 +47,7 @@ INDEXES: dict[str, list[IndexModel]] = {
     "projects": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
     "posts": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
     "cron_runs": [IndexModel([("run_id", ASCENDING)], name="run_id", unique=True)],
+    "blog_settings": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
     "files": [IndexModel([("storage_path", ASCENDING)], name="storage_path")],
 }
 
@@ -125,13 +126,20 @@ def _is_admin_email(user_id: str) -> bool:
                for e in r.json().get("email_addresses", []))
 
 
+ADMIN_RECHECK_SECONDS = 600
+
+
 async def is_admin(user: dict) -> bool:
+    # The allow-list result is remembered for a few minutes only, so removing someone from the list takes effect.
     uid = user["user_id"]
-    if await db.admins.find_one({"user_id": uid}, {"_id": 0}):
+    cached = await db.admins.find_one({"user_id": uid}, {"_id": 0})
+    if cached and time.time() - cached.get("checked_at", 0) < ADMIN_RECHECK_SECONDS:
         return True
     if await run_in_threadpool(_is_admin_email, uid):
-        await db.admins.update_one({"user_id": uid}, {"$set": {"user_id": uid}}, upsert=True)
+        await db.admins.update_one({"user_id": uid}, {"$set": {"user_id": uid, "checked_at": time.time()}}, upsert=True)
         return True
+    if cached:
+        await db.admins.update_one({"user_id": uid}, {"$set": {"checked_at": 0, "revoked": True}})
     return False
 
 
