@@ -44,13 +44,13 @@ export const HOMES = [
     id: "apex-220", storeys: "double", series: "Apex", name: "Apex 220",
     tagline: "Double-storey home with stacked modules and terrace",
     area: "227 m²", beds: 4, baths: 3, modules: 8,
-    image: "https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+    image: "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/cb3c0b72d73bcbf1d34870d646aad3988bac9aa212aac6ec591775ad0ec27597.jpeg",
   },
   {
     id: "apex-280", storeys: "double", series: "Apex", name: "Apex 280 Dual Living",
     tagline: "Double-storey home with dual-living layout",
     area: "288 m²", beds: 5, baths: 4, modules: 10,
-    image: "https://images.unsplash.com/photo-1723110994499-df46435aa4b3?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+    image: "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/4e3d047faaa1cdcd2d300f909fca36e343b19299ea7c90a3fffbaf64d8227d8b.jpeg",
   },
 ];
 
