@@ -11,7 +11,7 @@ import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { ShareButtons } from "../components/site/ShareButtons";
 import { PageCTA } from "../components/site/PageCTA";
-import { formatDate } from "./Blog";
+import { formatDate, PostCard } from "./Blog";
 
 const MD = {
   h2: (p) => <h2 className="font-display mt-12 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl" {...p} />,
@@ -21,6 +21,24 @@ const MD = {
   ol: (p) => <ol className="mt-5 list-decimal space-y-2 pl-6 text-base text-[#3C4043] md:text-lg" {...p} />,
   a: (p) => <a className="font-semibold text-[#111111] underline decoration-[#F26A1B] underline-offset-4" {...p} />,
   strong: (p) => <strong className="font-semibold text-[#111111]" {...p} />,
+};
+
+const Related = ({ id }) => {
+  const [items, setItems] = useState([]);
+  useEffect(() => {
+    let live = true;
+    axios.get(`${API}/blog`).then((r) => live && setItems((Array.isArray(r.data) ? r.data : []).filter((x) => x.id !== id).slice(0, 2))).catch(() => {});
+    return () => { live = false; };
+  }, [id]);
+  if (!items.length) return null;
+  return (
+    <section data-testid="blog-related" className="border-t border-[#EDEDED] pb-20 pt-16 text-[#111111]">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <h2 className="font-display text-2xl font-bold sm:text-3xl">Keep reading</h2>
+        <div className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2">{items.map((x) => <PostCard key={x.id} p={x} />)}</div>
+      </div>
+    </section>
+  );
 };
 
 const articleLd = (p) => ({
@@ -37,7 +55,7 @@ const articleLd = (p) => ({
 });
 
 const Article = ({ p }) => (
-  <article data-testid="blog-article" className="pb-20 pt-36 text-[#111111] lg:pt-44">
+  <article data-testid="blog-article" className="pb-16 pt-36 text-[#111111] lg:pt-44">
     <div className="mx-auto max-w-3xl px-5 sm:px-8">
       <Link to="/blog" data-testid="blog-back-link" className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#5F6368] hover:text-[#111111]"><ArrowLeft className="h-4 w-4" /> All articles</Link>
       <p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-[#5F6368]" data-testid="blog-article-date">{formatDate(p.published_at)} · Cube Smart Building</p>
@@ -101,6 +119,7 @@ export default function BlogPostPage() {
         </div>
       )}
       {p && <Article p={p} />}
+      {p && <Related id={p.id} />}
       <PageCTA title="Talk to us about your home" />
       <Footer />
     </main>

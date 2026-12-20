@@ -13,6 +13,7 @@ import { Enquiry } from "../components/site/Enquiry";
 import { ProjectsStrip } from "../components/site/ProjectsStrip";
 import { Footer } from "../components/site/Footer";
 import { BlogStrip } from "../components/site/BlogStrip";
+import { DETAILS } from "../lib/homeDetails";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { scrollToId } from "../lib/api";
 import { HOMES, AUTOMATION, ADDONS } from "../lib/content";
@@ -21,7 +22,7 @@ export default function HomePage() {
   const location = useLocation();
   const presetHome = new URLSearchParams(location.search).get("home") ?? "";
   const [project, setProject] = useState(new URLSearchParams(location.search).get("project") ?? "");
-  const [build, setBuild] = useState({ homeId: presetHome, autoId: "advanced", addons: ["security", "networking", "solar", "battery"], touched: !!presetHome });
+  const [build, setBuild] = useState({ homeId: presetHome, facade: new URLSearchParams(location.search).get("facade") ?? "", autoId: "advanced", addons: ["security", "networking", "solar", "battery"], touched: !!presetHome });
   const [type, setType] = useState("new");
   useEffect(() => {
     const id = location.hash.slice(1);
@@ -29,10 +30,12 @@ export default function HomePage() {
     const t = setTimeout(() => scrollToId(id), 400);
     return () => clearTimeout(t);
   }, [location.hash]);
-  const configure = (homeId) => { setBuild((b) => ({ ...b, homeId, touched: true })); scrollToId("builder"); };
+  const configure = (homeId) => { setBuild((b) => ({ ...b, homeId, facade: "", touched: true })); scrollToId("builder"); };
   const pick = (id, target) => { setType(id); scrollToId(target); };
   const home = HOMES.find((h) => h.id === build.homeId);
+  const facades = DETAILS[build.homeId]?.facades ?? [];
   const pkg = {
+    facade: (facades.find(([n]) => n === build.facade) ?? facades[0])?.[0] ?? "",
     touched: build.touched, home: home?.name ?? "", storeys: home?.storeys ?? "",
     automation: AUTOMATION.find((a) => a.id === build.autoId)?.name ?? "",
     addons: ADDONS.filter((a) => build.addons.includes(a.id)).map((a) => a.name),

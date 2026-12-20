@@ -126,3 +126,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Home page: BlogStrip (3 latest published articles, hidden when none) after About. Footer site links: smaller single-line text, even spacing.
 
 - Nav: Blog added, Portfolio removed (still in footer). Footer: Who we are and "Servicing Australia-wide" removed, "Blog admin" link (/admin?tab=blog). Display email now 101@cubesmartbuilding.com.au (ADMIN_EMAIL env unchanged). Article share buttons + /api/share/blog/{id} preview page.
+
+- Facade choice carries from home page -> builder (facade pills, summary image) -> enquiry (facade field; admin detail, CSV, alert + customer emails). Related articles ("Keep reading", 2) on posts. Alerts/blog notices go to NOTIFY_EMAIL (backend/.env); ADMIN_EMAIL still controls admin sign-in only. Fixed crash on builder "Continue to enquiry".

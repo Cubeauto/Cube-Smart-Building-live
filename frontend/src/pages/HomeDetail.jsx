@@ -139,7 +139,7 @@ const NextSteps = ({ home }) => {
             <p className="mt-2 text-zinc-400">Choose your smart packages and get a written quote.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <button data-testid="detail-configure-button" onClick={() => navigate(`/?home=${home.id}#builder`)} className="btn-primary">Configure this home <ArrowRight className="h-4 w-4" /></button>
+            <button data-testid="detail-configure-button" onClick={() => navigate(`/?home=${home.id}&facade=${encodeURIComponent(sessionStorage.getItem(`facade:${home.id}`) ?? "")}#builder`)} className="btn-primary">Configure this home <ArrowRight className="h-4 w-4" /></button>
             <BrochureButton home={home} testid="detail-brochure-button-bottom" />
             <a href={CONTACT.phoneHref} className="btn-ghost" data-testid="detail-call-link"><Phone className="h-4 w-4" /> {CONTACT.phone}</a>
           </div>

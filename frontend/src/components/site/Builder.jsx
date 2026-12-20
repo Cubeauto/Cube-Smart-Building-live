@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { HOMES, AUTOMATION, ADDONS } from "../../lib/content";
+import { DETAILS } from "../../lib/homeDetails";
 import { Reveal, Eyebrow } from "./Reveal";
 import { scrollToId } from "../../lib/api";
 
@@ -20,13 +21,14 @@ const Option = ({ active, onClick, title, detail, testid }) => (
   </button>
 );
 
-const Summary = ({ home, auto, addons, onContinue }) => (
+const Summary = ({ home, facade, auto, addons, onContinue }) => (
   <div data-testid="builder-summary" className="rounded-[24px] border border-[#EDEDED] bg-[#EDEDED] p-7">
     <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#5F6368]">Your package</p>
-    {home && <img src={home.image} alt={home.name} className="mt-5 aspect-[16/10] w-full rounded-xl object-cover" />}
+    {home && <img src={facade?.[1] ?? home.image} alt={`${home.name}${facade ? `, ${facade[0]} facade` : ""}`} data-testid="summary-image" className="mt-5 aspect-[16/10] w-full rounded-xl object-cover" />}
     <dl className="mt-6 space-y-4 text-sm">
       <div><dt className="text-[#5F6368]">Home</dt><dd data-testid="summary-home" className="mt-1 font-display text-xl font-bold text-[#111111]">{home ? home.name : "Not selected"}</dd>
-        {home && <dd className="text-[#5F6368]">{home.storeys === "single" ? "Single" : "Double"} storey · {home.area} · {home.beds} bed</dd>}</div>
+        {home && <dd className="text-[#5F6368]">{home.storeys === "single" ? "Single" : "Double"} storey · {home.area} · {home.beds} bed</dd>}
+        {facade && <dd data-testid="summary-facade" className="text-[#5F6368]">Facade: {facade[0]}</dd>}</div>
       <div><dt className="text-[#5F6368]">Automation</dt><dd data-testid="summary-automation" className="mt-1 text-[#111111]">{auto?.name ?? "Not selected"}</dd></div>
       <div><dt className="text-[#5F6368]">Add-ons</dt>
         <dd data-testid="summary-addons" className="mt-2 flex flex-wrap gap-2">
@@ -40,6 +42,8 @@ const Summary = ({ home, auto, addons, onContinue }) => (
 
 export const Builder = ({ state, setState }) => {
   const { homeId, autoId, addons } = state;
+  const facades = DETAILS[homeId]?.facades ?? [];
+  const facade = facades.find(([n]) => n === state.facade) ?? facades[0];
   const home = HOMES.find((h) => h.id === homeId);
   const auto = AUTOMATION.find((a) => a.id === autoId);
   const addonNames = ADDONS.filter((a) => addons.includes(a.id)).map((a) => a.name);
@@ -56,8 +60,19 @@ export const Builder = ({ state, setState }) => {
           <div className="space-y-12 lg:col-span-7">
             <Step n="1" title="Choose your home (optional)" testid="configurator-step-model-select">
               <div className="grid gap-3 sm:grid-cols-2">
-                {HOMES.map((h) => <Option key={h.id} testid={`builder-home-${h.id}`} active={homeId === h.id} onClick={() => setState({ ...state, homeId: h.id })} title={h.name} detail={`${h.storeys === "single" ? "Single" : "Double"} storey · ${h.area} · ${h.beds} bed`} />)}
+                {HOMES.map((h) => <Option key={h.id} testid={`builder-home-${h.id}`} active={homeId === h.id} onClick={() => setState({ ...state, homeId: h.id, facade: "" })} title={h.name} detail={`${h.storeys === "single" ? "Single" : "Double"} storey · ${h.area} · ${h.beds} bed`} />)}
               </div>
+              {facades.length > 1 && (
+                <div className="mt-5 flex flex-wrap items-center gap-3" data-testid="builder-facade-options">
+                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#5F6368]">Facade</span>
+                  <div className="inline-flex flex-wrap rounded-full border border-[#EDEDED] bg-white p-1">
+                    {facades.map(([n], idx) => (
+                      <button key={n} type="button" data-testid={`builder-facade-${idx}`} aria-pressed={facade[0] === n} onClick={() => setState({ ...state, facade: n })}
+                        className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${facade[0] === n ? "bg-[#F26A1B] text-[#111111]" : "text-[#5F6368] hover:text-[#111111]"}`}>{n}</button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </Step>
             <Step n="2" title="ABB free@home level" testid="configurator-step-smart-select">
               <div className="grid gap-3">
@@ -70,7 +85,7 @@ export const Builder = ({ state, setState }) => {
               </div>
             </Step>
           </div>
-          <div className="lg:col-span-5"><div className="lg:sticky lg:top-28"><Summary home={home} auto={auto} addons={addonNames} onContinue={() => { setState((b) => ({ ...b, touched: true })); scrollToId("consult"); }} /></div></div>
+          <div className="lg:col-span-5"><div className="lg:sticky lg:top-28"><Summary home={home} facade={facade} auto={auto} addons={addonNames} onContinue={() => { setState(state); scrollToId("consult"); }} /></div></div>
         </div>
       </div>
     </section>

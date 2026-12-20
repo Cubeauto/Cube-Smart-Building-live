@@ -12,7 +12,7 @@ import { BlogAdmin } from "../components/admin/BlogAdmin";
 const STATUSES = ["new", "contacted", "quoted", "won", "closed"];
 const KINDS = [["", "All"], ["build", "Package builds"], ["quote", "Quotes"], ["booking", "Bookings"]];
 const KIND_LABEL = { build: "Package", quote: "Quote", booking: "Booking" };
-const COLS = ["created_at", "kind", "status", "source_project", "name", "email", "phone", "location", "home_model", "automation", "addons", "preferred_date", "preferred_time", "contact_method", "message"];
+const COLS = ["created_at", "kind", "status", "source_project", "name", "email", "phone", "location", "home_model", "facade", "automation", "addons", "preferred_date", "preferred_time", "contact_method", "message"];
 
 const toCsv = (rows) => {
   const esc = (v) => `"${String(Array.isArray(v) ? v.join("; ") : v ?? "").replace(/"/g, '""')}"`;
@@ -21,7 +21,7 @@ const toCsv = (rows) => {
 
 const Detail = ({ e }) => (
   <div className="grid gap-x-8 gap-y-2 text-sm text-[#5F6368] sm:grid-cols-2">
-    {[["Enquired about", e.source_project], ["Project", e.project_type], ["Email", e.email], ["Phone", e.phone], ["Location", e.location], ["Home", e.home_model], ["Automation", e.automation],
+    {[["Enquired about", e.source_project], ["Project", e.project_type], ["Email", e.email], ["Phone", e.phone], ["Location", e.location], ["Home", e.home_model], ["Facade", e.facade], ["Automation", e.automation],
       ["Add-ons", (e.addons ?? []).join(", ")], ["Preferred", [e.preferred_date, e.preferred_time, e.contact_method].filter(Boolean).join(" · ")], ["Message", e.message]]
       .filter(([, v]) => v).map(([k, v]) => <p key={k}><span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5F6368]">{k}: </span>{v}</p>)}
   </div>

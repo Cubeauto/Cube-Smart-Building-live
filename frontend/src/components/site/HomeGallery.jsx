@@ -7,6 +7,8 @@ const NOTE = "Illustrative images. Final finishes are chosen with you.";
 export const FacadeImage = ({ home }) => {
   const facades = home.facades ?? [["Standard", home.image]];
   const [i, setI] = useState(0);
+  // Remembered so "Configure this home" can carry the chosen facade into the package builder.
+  const pick = (idx) => { setI(idx); sessionStorage.setItem(`facade:${home.id}`, facades[idx][0]); };
   const [name, src] = facades[i];
   return (
     <div>
@@ -21,7 +23,7 @@ export const FacadeImage = ({ home }) => {
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#5F6368]">Facade</span>
           <div className="inline-flex flex-wrap rounded-full border border-[#EDEDED] bg-white p-1">
             {facades.map(([n], idx) => (
-              <button key={n} type="button" data-testid={`detail-facade-${idx}`} aria-pressed={i === idx} onClick={() => setI(idx)}
+              <button key={n} type="button" data-testid={`detail-facade-${idx}`} aria-pressed={i === idx} onClick={() => pick(idx)}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${i === idx ? "bg-[#F26A1B] text-[#111111]" : "text-[#5F6368] hover:text-[#111111]"}`}>{n}</button>
             ))}
           </div>

@@ -79,6 +79,7 @@ class EnquiryIn(BaseModel):
     message: str = Field(default="", max_length=3000)
     home_model: str = Field(default="", max_length=80)
     storeys: str = Field(default="", max_length=20)
+    facade: str = Field(default="", max_length=40)
     automation: str = Field(default="", max_length=80)
     addons: List[str] = Field(default_factory=list, max_length=12)
     preferred_date: str = Field(default="", max_length=20)
@@ -115,6 +116,11 @@ def rate_limit(request: Request) -> None:
 
 def _admin_emails() -> set[str]:
     return {e.strip().lower() for e in os.environ.get("ADMIN_EMAIL", "").split(",") if e.strip()}
+
+
+def _notify_emails() -> list[str]:
+    """Where enquiry alerts and blog draft notices are sent. Separate from ADMIN_EMAIL, which controls who may sign in."""
+    return sorted({e.strip().lower() for e in os.environ["NOTIFY_EMAIL"].split(",") if e.strip()})
 
 
 def _is_admin_email(user_id: str) -> bool:
@@ -154,7 +160,7 @@ KIND_LABEL = {"quote": "Quote request", "build": "Home package build", "booking"
 
 def _alert_html(e: Enquiry) -> str:
     rows = [("Type", KIND_LABEL[e.kind]), ("Enquired about", e.source_project), ("Name", e.name), ("Email", e.email), ("Phone", e.phone),
-            ("Location", e.location), ("Home model", e.home_model), ("Storeys", e.storeys),
+            ("Location", e.location), ("Home model", e.home_model), ("Facade", e.facade), ("Storeys", e.storeys),
             ("Automation", e.automation), ("Add-ons", ", ".join(e.addons)),
             ("Preferred date", e.preferred_date), ("Preferred time", e.preferred_time),
             ("Contact method", e.contact_method), ("Project type", e.project_type), ("Message", e.message)]
@@ -170,7 +176,7 @@ def _alert_html(e: Enquiry) -> str:
 
 
 async def send_alert(e: Enquiry) -> None:
-    to = sorted(_admin_emails())
+    to = _notify_emails()
     if not to:
         return
     try:
@@ -188,7 +194,7 @@ CUSTOMER_INTRO = {
 
 
 def _customer_html(e: Enquiry) -> str:
-    rows = [("Enquired about", e.source_project), ("Home", e.home_model), ("Storeys", {"single": "Single storey", "double": "Double storey"}.get(e.storeys, "")),
+    rows = [("Enquired about", e.source_project), ("Home", e.home_model), ("Facade", e.facade), ("Storeys", {"single": "Single storey", "double": "Double storey"}.get(e.storeys, "")),
             ("ABB free@home", e.automation), ("Smart add-ons", ", ".join(e.addons)),
             ("Preferred date", e.preferred_date), ("Preferred time", e.preferred_time),
             ("Project", e.project_type), ("How we'll reach you", e.contact_method), ("Build location", e.location), ("Your message", e.message),
@@ -266,7 +272,7 @@ app.include_router(build_portfolio_router(db, require_admin))
 
 
 async def notify_admins(subject: str, html: str) -> None:
-    to = sorted(_admin_emails())
+    to = _notify_emails()
     if not to:
         return
     try:

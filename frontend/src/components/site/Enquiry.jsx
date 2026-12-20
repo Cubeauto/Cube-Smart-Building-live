@@ -25,7 +25,7 @@ const Pills = ({ options, value, onChange, prefix }) => (
 const PackageNote = ({ pkg, include, setInclude }) => (
   <label className="flex items-start gap-3 border border-[#EDEDED] bg-[#FAFAF8] p-4 text-sm">
     <input type="checkbox" checked={include} onChange={(e) => setInclude(e.target.checked)} data-testid="enquiry-include-package" className="mt-0.5 h-4 w-4 accent-[#F26A1B]" />
-    <span><span className="font-medium">Include my package:</span> <span className="text-[#5F6368]">{[pkg.home, pkg.automation, ...pkg.addons].filter(Boolean).join(" · ")}</span></span>
+    <span><span className="font-medium">Include my package:</span> <span className="text-[#5F6368]">{[pkg.home, pkg.facade && `${pkg.facade} facade`, pkg.automation, ...pkg.addons].filter(Boolean).join(" · ")}</span></span>
   </label>
 );
 
@@ -48,7 +48,7 @@ export const Enquiry = ({ type, setType, pkg, project = "", clearProject }) => {
         name: v.name, phone: v.phone, email: v.email, location: v.location, message: v.message,
         contact_method: reach === "consult" ? "Consultation" : "Call me back",
         preferred_date: reach === "consult" ? v.date : "", preferred_time: reach === "consult" ? v.time : "",
-        home_model: withPkg ? pkg.home : "", storeys: withPkg ? pkg.storeys : "", automation: withPkg ? pkg.automation : "", addons: withPkg ? pkg.addons : [],
+        home_model: withPkg ? pkg.home : "", facade: withPkg ? pkg.facade : "", storeys: withPkg ? pkg.storeys : "", automation: withPkg ? pkg.automation : "", addons: withPkg ? pkg.addons : [],
         source_project: project.slice(0, 100),
       });
       setDone(true);
