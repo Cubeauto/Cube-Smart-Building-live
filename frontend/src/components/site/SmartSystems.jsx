@@ -23,6 +23,10 @@ export const SYSTEMS = [
   [Sun, "Solar & battery", "Rooftop solar with battery storage and backup."],
   [PlugZap, "EV charging", "ABB home EV charging that can run on your solar."],
 ];
+const SWITCHES = [
+  ["https://customer-assets-v7afamib.emergentagent.net/job_cubesmart-modular--8y1kmw41/artifacts/ef3c0f7c388feeb9_image.png", "Room controller with temperature display, scenes and room buttons", "Room controller"],
+  ["https://customer-assets-v7afamib.emergentagent.net/job_cubesmart-modular--8y1kmw41/artifacts/506455837a48d4de_image.png", "Black wall switch with illuminated light guides", "Wall switch"],
+];
 const PANEL_ALT = "ABB-free@home OneTouch smart control panels in black and white glass";
 
 const Panel = () => {
@@ -57,6 +61,16 @@ const Intro = () => (
       <ul className="mt-7 grid gap-x-6 gap-y-3 sm:grid-cols-2">
         {CONTROLS.map((c) => <li key={c} className="flex items-start gap-2.5 text-sm text-zinc-200"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F26A1B]" />{c}</li>)}
       </ul>
+      <div className="mt-8 grid grid-cols-2 gap-4" data-testid="abb-switches">
+        {SWITCHES.map(([src, alt, label], i) => (
+          <figure key={label} data-testid={`abb-switch-${i}`} className="group">
+            <div className="flex aspect-square items-center justify-center overflow-hidden bg-[#EFEFEC] p-4">
+              <img src={src} alt={alt} loading="lazy" className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]" />
+            </div>
+            <figcaption className="mt-2 text-sm text-zinc-300">{label}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
     <div className="md:col-span-6">
       <div className="bg-white p-5"><img src={`${P}/abb/ecosystem.png`} alt="ABB-free@home ecosystem and compatible brands" data-testid="abb-ecosystem" className="w-full object-contain" loading="lazy" /></div>

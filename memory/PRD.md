@@ -92,3 +92,9 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 
 ## Dec 2026 - Tagline
 - Brand tagline "Engineered to think. Built to last." applied to hero headline, footer, page title and meta description.
+
+## Dec 2026 - Tagline rollout, switches, quick review
+- Tagline added to customer confirmation email header and brochure PDF header.
+- Hero tagline reveals in two beats ("Engineered to think." then "Built to last.").
+- Two user-supplied ABB switch photos shown in Smart Systems intro, left column beside the OneTouch image.
+- Admin Projects: per-row "Add/Edit review" quick dialog (quote + name). Not yet tested under a signed-in admin session.

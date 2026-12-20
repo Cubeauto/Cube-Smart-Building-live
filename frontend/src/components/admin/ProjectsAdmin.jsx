@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, Loader2, Upload, X, Star, Home as HomeIcon, EyeOff } from "lucide-react";
+import { Plus, Pencil, Trash2, Loader2, Upload, X, Star, Home as HomeIcon, EyeOff, Quote } from "lucide-react";
 import { API } from "../../lib/api";
 import { CATEGORIES, photoUrl } from "../../lib/portfolio";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
@@ -158,7 +158,38 @@ const Editor = ({ initial, onClose, onSaved, headers }) => {
   );
 };
 
-const Row = ({ p, onEdit, onRemove }) => (
+const ReviewEditor = ({ p, onClose, onSaved, headers }) => {
+  const [r, setR] = useState({ quote: p.review?.quote ?? "", name: p.review?.name ?? "" });
+  const [saving, setSaving] = useState(false);
+  const save = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      await axios.put(`${API}/admin/projects/${p.id}`, { ...EMPTY, ...p, review: { quote: r.quote.trim(), name: r.name.trim() } }, { headers: await headers() });
+      toast.success(r.quote.trim() ? "Review saved" : "Review removed");
+      onSaved();
+    } catch (err) { toast.error(errMsg(err, "Could not save the review")); } finally { setSaving(false); }
+  };
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="max-w-lg bg-[#FAFAF8]" data-testid="review-editor">
+        <DialogHeader><DialogTitle className="font-display text-2xl">Review for {p.title}</DialogTitle></DialogHeader>
+        <form onSubmit={save} className="space-y-4">
+          <p className="text-sm text-[#5F6368]">Paste the customer's own words. It shows on the project card and project page. Only use quotes the customer has agreed to share.</p>
+          <textarea data-testid="review-editor-quote" rows={5} maxLength={600} autoFocus placeholder="What the customer said" value={r.quote} onChange={(e) => setR((s) => ({ ...s, quote: e.target.value }))} className="field-dark" />
+          <p className="text-right text-xs text-[#5F6368]" data-testid="review-editor-count">{r.quote.length} / 600</p>
+          <input data-testid="review-editor-name" maxLength={80} placeholder="Customer name, e.g. Sarah, Brisbane" value={r.name} onChange={(e) => setR((s) => ({ ...s, name: e.target.value }))} className="field-dark" />
+          <div className="flex justify-end gap-3 pt-2">
+            <button type="button" onClick={onClose} className="btn-ghost" data-testid="review-editor-cancel">Cancel</button>
+            <button type="submit" disabled={saving} className="btn-primary disabled:opacity-60" data-testid="review-editor-save">{saving && <Loader2 className="h-4 w-4 animate-spin" />} Save review</button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+const Row = ({ p, onEdit, onRemove, onReview }) => (
   <li data-testid={`admin-project-${p.id}`} className="flex items-center gap-4 rounded-2xl border border-[#EDEDED] bg-white p-3 sm:p-4">
     <img src={photoUrl(p.photos?.[0])} alt="" className="h-16 w-20 shrink-0 rounded-lg bg-[#EDEDED] object-cover" />
     <div className="min-w-0 flex-1">
@@ -171,6 +202,7 @@ const Row = ({ p, onEdit, onRemove }) => (
         <span>{p.photos?.length ?? 0} photo(s)</span>
       </div>
     </div>
+    <button data-testid={`admin-project-review-${p.id}`} onClick={() => onReview(p)} className="btn-ghost !px-3" aria-label="Customer review" title={p.review?.quote ? "Edit review" : "Add review"}><Quote className="h-4 w-4" /><span className="hidden sm:inline">{p.review?.quote ? "Edit review" : "Add review"}</span></button>
     <button data-testid={`admin-project-edit-${p.id}`} onClick={() => onEdit(p)} className="btn-ghost !px-3" aria-label="Edit"><Pencil className="h-4 w-4" /></button>
     <button data-testid={`admin-project-remove-${p.id}`} onClick={() => onRemove(p)} className="btn-ghost !px-3" aria-label="Remove"><Trash2 className="h-4 w-4" /></button>
   </li>
@@ -180,6 +212,7 @@ export const ProjectsAdmin = ({ headers }) => {
   const [items, setItems] = useState(null);
   const [editing, setEditing] = useState(null);
   const [removing, setRemoving] = useState(null);
+  const [reviewing, setReviewing] = useState(null);
   const load = useCallback(async () => {
     try {
       const r = await axios.get(`${API}/admin/projects`, { headers: await headers() });
@@ -201,7 +234,8 @@ export const ProjectsAdmin = ({ headers }) => {
         <p className="text-sm text-[#5F6368]">{items.length} projects · {items.filter((p) => p.homepage).length} of 3 on the home page</p>
         <button data-testid="admin-project-add" onClick={() => setEditing({ id: null, data: EMPTY })} className="btn-primary"><Plus className="h-4 w-4" /> Add project</button>
       </div>
-      <ul className="mt-6 space-y-3">{items.map((p) => <Row key={p.id} p={p} onEdit={(x) => setEditing({ id: x.id, data: { ...EMPTY, ...x, review: { ...EMPTY.review, ...x.review } } })} onRemove={setRemoving} />)}</ul>
+      <ul className="mt-6 space-y-3">{items.map((p) => <Row key={p.id} p={p} onEdit={(x) => setEditing({ id: x.id, data: { ...EMPTY, ...x, review: { ...EMPTY.review, ...x.review } } })} onRemove={setRemoving} onReview={setReviewing} />)}</ul>
+      {reviewing && <ReviewEditor p={reviewing} headers={headers} onClose={() => setReviewing(null)} onSaved={() => { setReviewing(null); load(); }} />}
       {editing && <Editor initial={editing} headers={headers} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); load(); }} />}
       <AlertDialog open={Boolean(removing)} onOpenChange={(o) => !o && setRemoving(null)}>
         <AlertDialogContent>

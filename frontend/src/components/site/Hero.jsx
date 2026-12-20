@@ -13,7 +13,7 @@ const MaskLine = ({ text, i, accent }) => (
       className={`block ${accent ? "text-[#F26A1B]" : ""}`}
       initial={{ y: "105%" }}
       animate={{ y: "0%" }}
-      transition={{ duration: 1.1, delay: 0.25 + i * 0.14, ease }}
+      transition={{ duration: 1.1, delay: i < 2 ? 0.25 + i * 0.12 : 1.25, ease }}
     >
       {text}
     </motion.span>
@@ -49,7 +49,7 @@ const HeroChips = () => {
     <div className="[perspective:1200px]" data-testid="hero-chips">
       <motion.div style={{ rotateX: rx, rotateY: ry }} className="flex flex-wrap gap-3 [transform-style:preserve-3d] lg:flex-col lg:items-end lg:gap-4">
         {CHIPS.map(([icon, label, value], i) => (
-          <Chip key={label} icon={icon} label={label} value={value} delay={1.3 + i * 0.15}
+          <Chip key={label} icon={icon} label={label} value={value} delay={2 + i * 0.15}
             className={`relative lg:[transform:translateZ(var(--z))] ${i % 2 ? "lg:mr-10" : ""}`} style={{ "--z": `${40 + i * 15}px` }} />
         ))}
       </motion.div>
@@ -87,10 +87,10 @@ export const Hero = () => {
           <h1 data-testid="hero-heading" className="font-display mt-6 text-[2.7rem] font-extrabold uppercase leading-[0.92] tracking-[-0.03em] sm:text-6xl lg:text-[5.6rem]">
             {LINES.map((l, i) => <MaskLine key={l} text={l} i={i} accent={i === 2} />)}
           </h1>
-          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8 }} className="mt-8 max-w-xl text-base leading-relaxed text-zinc-300 md:text-lg">
+          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7, duration: 0.8 }} className="mt-8 max-w-xl text-base leading-relaxed text-zinc-300 md:text-lg">
             Single and double storey modular homes that arrive with ABB free@home automation, security, networking and solar + battery already built in.
           </motion.p>
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.8 }} className="mt-10 flex flex-wrap gap-3">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.85, duration: 0.8 }} className="mt-10 flex flex-wrap gap-3">
             <button data-testid="hero-cta-configure" onClick={() => scrollToId("builder")} className="btn-primary">
               Build your package <ArrowDownRight className="h-4 w-4" />
             </button>

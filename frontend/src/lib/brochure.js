@@ -37,7 +37,9 @@ export async function downloadBrochure(home) {
   doc.setFillColor(255, 255, 255).rect(0, 0, W, 297, "F");
   doc.setFillColor(26, 26, 26).rect(0, 0, W, 27, "F");
   try { doc.addImage(await toDataUrl(`${process.env.PUBLIC_URL || ""}/cube-logo.png`), "PNG", M, 10, 32, 12); } catch { doc.setFontSize(16).setTextColor(...TIMBER).text("CUBE", M, 18); }
-  doc.setFontSize(8).setTextColor(255, 255, 255).text(`${CONTACT.phone}  ·  ${CONTACT.email}`, W - M, 17, { align: "right" });
+  doc.setFont("helvetica", "bold").setFontSize(9).setTextColor(255, 255, 255).text("Engineered to think.", 50, 17);
+  doc.setTextColor(...LIME).text("Built to last.", 50 + doc.getTextWidth("Engineered to think. "), 17);
+  doc.setFont("helvetica", "normal").setFontSize(8).setTextColor(255, 255, 255).text(`${CONTACT.phone}  ·  ${CONTACT.email}`, W - M, 17, { align: "right" });
   doc.setDrawColor(...LIME).setLineWidth(1.2).line(0, 27, W, 27);
 
   doc.setFontSize(8).setTextColor(...TIMBER).text(`${home.series.toUpperCase()} SERIES  ·  ${home.storeys === "single" ? "SINGLE" : "DOUBLE"} STOREY`, M, 36);
