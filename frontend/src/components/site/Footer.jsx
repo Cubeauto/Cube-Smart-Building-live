@@ -6,7 +6,7 @@ import { useGoTo } from "../../lib/api";
 
 const ICONS = { facebook: Facebook, instagram: Instagram, linkedin: Linkedin, youtube: Youtube };
 const SITE = [["homes", "Homes"], ["smart", "Smart systems"], ["upgrade", "Upgrades"], ["process", "Process"], ["builder", "Build your package"], ["/portfolio", "Portfolio"], ["/blog", "Blog"], ["about", "Who we are"], ["consult", "Contact"]];
-const linkClass = "text-left text-sm transition-colors hover:text-white";
+const linkClass = "whitespace-nowrap text-left text-[13px] leading-5 text-zinc-400 transition-colors hover:text-white";
 
 const SiteLink = ({ id, label, goTo }) => (id.startsWith("/")
   ? <Link to={id} data-testid={`footer-link-${id.slice(1)}`} className={linkClass}>{label}</Link>
@@ -32,7 +32,7 @@ export const Footer = () => {
           </div>
           <nav aria-label="Site" data-testid="footer-site-links" className="md:col-span-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Site</p>
-            <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-3 md:grid-flow-col md:grid-cols-none md:grid-rows-2 md:justify-start md:gap-x-8">
+            <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 md:grid-flow-col md:auto-cols-max md:grid-cols-none md:grid-rows-2 md:justify-start md:gap-x-9">
               {SITE.map(([id, l]) => <SiteLink key={id} id={id} label={l} goTo={goTo} />)}
             </div>
           </nav>

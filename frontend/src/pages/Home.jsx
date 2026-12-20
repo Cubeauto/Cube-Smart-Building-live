@@ -12,6 +12,7 @@ import { About } from "../components/site/About";
 import { Enquiry } from "../components/site/Enquiry";
 import { ProjectsStrip } from "../components/site/ProjectsStrip";
 import { Footer } from "../components/site/Footer";
+import { BlogStrip } from "../components/site/BlogStrip";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { scrollToId } from "../lib/api";
 import { HOMES, AUTOMATION, ADDONS } from "../lib/content";
@@ -50,6 +51,7 @@ export default function HomePage() {
       <Builder state={build} setState={(s) => setBuild({ ...s, touched: true })} />
       <ProjectsStrip />
       <About />
+      <BlogStrip />
       <Enquiry type={type} setType={setType} pkg={pkg} project={project} clearProject={() => setProject("")} />
       <Footer />
     </main>

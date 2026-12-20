@@ -122,3 +122,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Tests: backend/tests/test_blog.py, test_portfolio.py (soft-delete cleanup only).
 
 - Post-review fixes: admin allow-list re-checked every 10 min; blog "writing" lock self-clears after 5 min and is claimed atomically; builder "Continue to enquiry" now sends the shown package.
+
+- Home page: BlogStrip (3 latest published articles, hidden when none) after About. Footer site links: smaller single-line text, even spacing.
