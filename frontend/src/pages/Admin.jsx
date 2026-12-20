@@ -50,7 +50,7 @@ const Dashboard = () => {
   const [state, setState] = useState({ loading: true, admin: false, items: [] });
   const [kind, setKind] = useState("");
   const [status, setStatus] = useState("");
-  const [tab, setTab] = useState("enquiries");
+  const [tab, setTab] = useState(new URLSearchParams(window.location.search).get("tab") === "blog" ? "blog" : "enquiries");
 
   const headers = useCallback(async () => ({ Authorization: `Bearer ${await getToken()}` }), [getToken]);
 

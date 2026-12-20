@@ -9,6 +9,7 @@ import { useSeo } from "../lib/seo";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
+import { ShareButtons } from "../components/site/ShareButtons";
 import { PageCTA } from "../components/site/PageCTA";
 import { formatDate } from "./Blog";
 
@@ -63,6 +64,7 @@ const Article = ({ p }) => (
           </dl>
         </section>
       )}
+      <ShareButtons p={p} kind="blog" />
       <p className="mt-8 text-sm text-[#5F6368]">General information only. Rules, rebates and costs differ between states and change over time, so check what applies to your home.</p>
     </div>
   </article>

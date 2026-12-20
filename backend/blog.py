@@ -7,11 +7,13 @@ import re
 import uuid
 from datetime import datetime, timedelta, timezone
 from html import escape
+from urllib.parse import quote
 from typing import Callable, List, Literal, Optional
 from xml.sax.saxutils import escape as xml_escape
 
 from emergentintegrations.llm.chat import LlmChat, StreamDone, TextDelta, UserMessage
 from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Request, Response
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, ConfigDict, Field
 from pymongo.errors import DuplicateKeyError
 
@@ -203,6 +205,29 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
         if not doc:
             raise HTTPException(404, "Article not found")
         return doc
+
+    @router.get("/share/blog/{post_id}", response_class=HTMLResponse)
+    async def share_page(post_id: str, request: Request):
+        """Link-preview page for WhatsApp/Facebook: crawlers read the tags, people are sent on to the article."""
+        doc = await db.posts.find_one({**PUBLIC, "id": post_id}, {"_id": 0})
+        proto = request.headers.get("x-forwarded-proto", request.url.scheme).split(",")[0].strip()
+        base = f"{proto}://{request.headers.get('x-forwarded-host') or request.headers.get('host', '')}"
+        if not doc:
+            return HTMLResponse(f'<meta http-equiv="refresh" content="0;url={base}/blog">', status_code=404)
+        page = escape(f"{base}/blog/{quote(post_id)}")
+        cover = doc.get("cover", "")
+        image = escape(f"{base}{cover}" if cover.startswith("/") else cover)
+        title = escape(f"{doc['title']} | Cube Smart Building")
+        desc = escape((doc.get("meta_description") or doc.get("excerpt") or "An article from Cube Smart Building.")[:200])
+        return HTMLResponse(
+            '<!doctype html><html lang="en-AU"><head><meta charset="utf-8">'
+            f'<title>{title}</title><meta name="description" content="{desc}">'
+            '<meta property="og:type" content="article"><meta property="og:site_name" content="Cube Smart Building">'
+            f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
+            f'<meta property="og:image" content="{image}"><meta property="og:url" content="{page}">'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">'
+            f'<link rel="canonical" href="{page}"><meta http-equiv="refresh" content="0;url={page}">'
+            f'</head><body><a href="{page}">Read {escape(doc["title"])}</a></body></html>')
 
     @router.get("/sitemap.xml")
     async def sitemap(request: Request):

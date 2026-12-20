@@ -32,9 +32,12 @@ def test_draft_is_hidden_until_published(c):
     assert live["status"] == "published" and live["published_at"]
     assert c.get(f"/api/blog/{post['id']}").json()["title"] == "TEST_ Draft article"
     assert f"/blog/{post['id']}" in c.get("/api/sitemap.xml").text
+    share = c.get(f"/api/share/blog/{post['id']}")
+    assert share.status_code == 200 and 'og:title" content="TEST_ Draft article' in share.text
 
     assert c.post(f"/api/admin/blog/{post['id']}/unpublish").json()["status"] == "draft"
     assert c.get(f"/api/blog/{post['id']}").status_code == 404
+    assert c.get(f"/api/share/blog/{post['id']}").status_code == 404
 
 
 def test_edit_and_remove(c):

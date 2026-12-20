@@ -2,7 +2,7 @@ export const CONTACT = {
   company: "Cube Smart Building Group Pty Ltd",
   phone: "1300 991 272",
   phoneHref: "tel:1300991272",
-  email: "101@cubeautomation.com.au",
+  email: "101@cubesmartbuilding.com.au",
   hours: "Office: Mon – Fri, 8:00 am – 5:00 pm",
   coverage: "Australia-wide",
   socials: [

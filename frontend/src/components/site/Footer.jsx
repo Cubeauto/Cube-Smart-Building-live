@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 import { useGoTo } from "../../lib/api";
 
 const ICONS = { facebook: Facebook, instagram: Instagram, linkedin: Linkedin, youtube: Youtube };
-const SITE = [["homes", "Homes"], ["smart", "Smart systems"], ["upgrade", "Upgrades"], ["process", "Process"], ["builder", "Build your package"], ["/portfolio", "Portfolio"], ["/blog", "Blog"], ["about", "Who we are"], ["consult", "Contact"]];
+const SITE = [["homes", "Homes"], ["smart", "Smart systems"], ["upgrade", "Upgrades"], ["process", "Process"], ["builder", "Build your package"], ["/portfolio", "Portfolio"], ["/blog", "Blog"], ["consult", "Contact"]];
 const linkClass = "whitespace-nowrap text-left text-[13px] leading-5 text-zinc-400 transition-colors hover:text-white";
 
 const SiteLink = ({ id, label, goTo }) => (id.startsWith("/")
@@ -42,13 +42,15 @@ export const Footer = () => {
               <li><a href={CONTACT.phoneHref} className="text-lg font-semibold text-white hover:text-[#F26A1B]" data-testid="footer-phone">{CONTACT.phone}</a></li>
               <li><a href={`mailto:${CONTACT.email}`} className="hover:text-white" data-testid="footer-email">{CONTACT.email}</a></li>
               <li>{CONTACT.hours}</li>
-              <li>Servicing {CONTACT.coverage}</li>
             </ul>
           </div>
         </div>
         <div className="mt-8 flex flex-col gap-3 border-t border-white/10 py-4 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {CONTACT.company}. All rights reserved.</p>
-          <button onClick={() => (window.__lenis ? window.__lenis.scrollTo(0) : window.scrollTo(0, 0))} data-testid="footer-back-to-top" className="flex items-center gap-2 hover:text-white">Back to top <ArrowUp className="h-3.5 w-3.5" /></button>
+          <div className="flex items-center gap-6">
+            <Link to="/admin?tab=blog" data-testid="footer-blog-admin-link" className="hover:text-white">Blog admin</Link>
+            <button onClick={() => (window.__lenis ? window.__lenis.scrollTo(0) : window.scrollTo(0, 0))} data-testid="footer-back-to-top" className="flex items-center gap-2 hover:text-white">Back to top <ArrowUp className="h-3.5 w-3.5" /></button>
+          </div>
         </div>
       </div>
     </footer>
