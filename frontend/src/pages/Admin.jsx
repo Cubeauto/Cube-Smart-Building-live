@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Navigate, Link } from "react-router-dom";
 import axios from "axios";
 import { Show, UserButton, useAuth, SignOutButton } from "@clerk/react";
-import { Download, RefreshCw, Loader2 } from "lucide-react";
+import { Download, RefreshCw, Loader2, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { API } from "../lib/api";
 import { Logo } from "../components/site/Logo";
@@ -27,6 +27,20 @@ const Detail = ({ e }) => (
   </div>
 );
 
+// Opens the admin's own email app with the customer's details and package already written in.
+const replyHref = (e) => {
+  const first = e.name.trim().split(/\s+/)[0];
+  const pkg = [["Enquired about", e.source_project], ["Home", e.home_model], ["Facade", e.facade], ["Automation", e.automation], ["Add-ons", (e.addons ?? []).join(", ")],
+    ["Project", e.project_type], ["Build location", e.location], ["Preferred time", [e.preferred_date, e.preferred_time].filter(Boolean).join(" ")]]
+    .filter(([, v]) => v).map(([k, v]) => `- ${k}: ${v}`);
+  const body = [`Hi ${first},`, "", "Thanks for your enquiry with Cube Smart Building.",
+    ...(pkg.length ? ["", "Here is what you asked about:", ...pkg] : []),
+    ...(e.message ? ["", "Your message:", e.message] : []),
+    "", "", "Kind regards,", "Cube Smart Building", "1300 991 272"].join("\r\n");
+  const subject = `Your Cube Smart Building enquiry${e.home_model ? `: ${e.home_model}` : ""}`;
+  return `mailto:${e.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};
+
 const Row = ({ e, onStatus }) => (
   <li data-testid={`admin-enquiry-${e.id}`} className="rounded-2xl border border-[#EDEDED] bg-white p-5 sm:p-6">
     <div className="flex flex-wrap items-start justify-between gap-4">
@@ -42,6 +56,9 @@ const Row = ({ e, onStatus }) => (
       </select>
     </div>
     <div className="mt-4"><Detail e={e} /></div>
+    <div className="mt-5 flex flex-wrap gap-2">
+      <a href={replyHref(e)} data-testid={`admin-enquiry-reply-${e.id}`} className="btn-primary !px-4"><Mail className="h-4 w-4" /> Reply by email</a>
+    </div>
   </li>
 );
 

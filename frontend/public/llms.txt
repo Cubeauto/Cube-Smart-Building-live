@@ -15,6 +15,7 @@
 - /homes/apex-220: double storey home
 - /homes/apex-280: double storey dual-living home
 - /portfolio: smart home and building automation projects
+- /guides: guides to planning a smart modular home in each Australian state and territory (/guides/new-south-wales, /guides/victoria, /guides/queensland, /guides/western-australia, /guides/south-australia, /guides/tasmania, /guides/australian-capital-territory, /guides/northern-territory)
 - /blog: plain-English guides on modular homes, home automation, security, networking and energy for Australian homeowners and builders
 
 ## Notes

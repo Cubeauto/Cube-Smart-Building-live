@@ -128,3 +128,6 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Nav: Blog added, Portfolio removed (still in footer). Footer: Who we are and "Servicing Australia-wide" removed, "Blog admin" link (/admin?tab=blog). Display email now 101@cubesmartbuilding.com.au (ADMIN_EMAIL env unchanged). Article share buttons + /api/share/blog/{id} preview page.
 
 - Facade choice carries from home page -> builder (facade pills, summary image) -> enquiry (facade field; admin detail, CSV, alert + customer emails). Related articles ("Keep reading", 2) on posts. Alerts/blog notices go to NOTIFY_EMAIL (backend/.env); ADMIN_EMAIL still controls admin sign-in only. Fixed crash on builder "Continue to enquiry".
+
+- State guides: /guides + /guides/:id for 8 states/territories (frontend/src/lib/guides.js, pages/Guides.jsx), Service + FAQPage JSON-LD, in sitemap, llms.txt and footer. General climate/planning content only, no rules/prices.
+- Admin enquiries: "Reply by email" button (mailto with customer package prefilled).

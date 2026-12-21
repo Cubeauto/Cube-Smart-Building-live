@@ -10,6 +10,7 @@ import PortfolioPage from "@/pages/Portfolio";
 import ProjectDetailPage from "@/pages/ProjectDetail";
 import BlogPage from "@/pages/Blog";
 import BlogPostPage from "@/pages/BlogPost";
+import GuidePage, { GuidesPage } from "@/pages/Guides";
 
 function App() {
   return (
@@ -21,6 +22,8 @@ function App() {
         <Route path="/portfolio/:id" element={<ProjectDetailPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:id" element={<BlogPostPage />} />
+        <Route path="/guides" element={<GuidesPage />} />
+        <Route path="/guides/:id" element={<GuidePage />} />
         <Route path="/*" element={
           <ClerkAuthProvider>
             <Routes>
