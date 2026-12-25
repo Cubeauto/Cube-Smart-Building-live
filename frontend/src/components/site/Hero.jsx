@@ -40,7 +40,7 @@ export const Hero = () => {
           {LINES.map((l, i) => <MaskLine key={l} text={l} i={i} />)}
         </h1>
         <motion.p {...fadeUp(1.7)} data-testid="hero-subtitle" className="mt-7 max-w-2xl text-base leading-relaxed text-zinc-300 md:text-lg">
-          Smart building systems designed and installed as one: automation, security, networking and energy, for new modular homes and the home you already live in.
+          Smart building systems designed and installed as one: automation, security, networking and energy, for the home you already live in and for our modular homes, which are 95% factory built.
         </motion.p>
         <motion.div {...fadeUp(1.85)} className="mt-9 flex flex-wrap justify-center gap-3">
           <button data-testid="hero-cta-configure" onClick={() => scrollToId("builder")} className="btn-primary">Build your package <ArrowDownRight className="h-4 w-4" /></button>

@@ -2,7 +2,7 @@ import { Home, Wrench, HardHat, ArrowRight } from "lucide-react";
 import { Reveal, Eyebrow } from "./Reveal";
 
 const PATHS = [
-  ["new", Home, "Build a new modular home", "Single or double storey, delivered with the smart systems already wired in.", "See modular homes", "/modular-homes"],
+  ["new", Home, "Build a new modular home", "Single or double storey, 95% built in our factory and finished on your block, with the smart systems already in.", "See modular homes", "/modular-homes"],
   ["upgrade", Wrench, "Upgrade my existing home", "Add ABB-free@home, security, networking, blinds, music, solar and battery to the home you live in now.", "Plan my upgrade", "consult"],
   ["builder", HardHat, "Builders & developers", "Smart-home packages, automation and commissioning for your projects, from one team.", "Talk about a project", "consult"],
 ];

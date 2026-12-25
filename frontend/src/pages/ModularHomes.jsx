@@ -10,10 +10,10 @@ import { PageCTA } from "../components/site/PageCTA";
 import { Eyebrow } from "../components/site/Reveal";
 
 const POINTS = [
-  [Factory, "Built in modules", "Each home is made as steel-framed modules and finished indoors, out of the weather."],
+  [Factory, "95% built in the factory", "Steel frame, cladding, services, linings, kitchen and smart systems are all completed indoors, out of the weather."],
   [Layers, "Single or double storey", "Start from a Monolith single storey or an Apex double storey design, then adjust the layout."],
-  [Cpu, "Smart systems built in", "Automation, security, networking and energy are wired in before the home reaches your block."],
-  [Truck, "Delivered to your site", "Modules are transported to your block and joined on prepared footings."],
+  [Cpu, "Smart systems built in", "Automation, security, networking and energy are part of the factory build, not an add-on afterwards."],
+  [Truck, "5% finished on site", "Finished modules arrive at your block to be set in place, joined, connected and handed over."],
 ];
 
 export default function ModularHomesPage() {
@@ -21,7 +21,7 @@ export default function ModularHomesPage() {
   useEffect(() => { window.scrollTo(0, 0); window.__lenis?.scrollTo(0, { immediate: true }); }, []);
   useSeo({
     title: "Modular Homes: Single and Double Storey Designs | Cube Smart Building",
-    description: "Browse Cube Smart Building's single and double storey modular home designs for Australia, each with indicative floor plans, facade options and smart systems built in.",
+    description: "Browse Cube Smart Building's single and double storey modular home designs for Australia, 95% built in the factory and 5% finished on site, each with indicative floor plans, facade options and smart systems built in.",
   });
   return (
     <main data-testid="modular-homes-page" className="bg-[#FAFAF8] text-[#111111]">
@@ -36,17 +36,17 @@ export default function ModularHomesPage() {
         <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-white"><span className="h-2 w-2 bg-[#F26A1B]" />Cube Smart Building</p>
           <p data-testid="modular-homes-video-text" className="font-display mt-6 text-5xl font-extrabold uppercase leading-[0.9] tracking-[-0.03em] sm:text-7xl lg:text-8xl">
-            <span className="block">Smart.</span><span className="block">Modular.</span><span className="block text-[#F26A1B]">Factory built.</span>
+            <span className="block">Smart.</span><span className="block">Modular.</span><span className="block text-[#F26A1B]">Built differently.</span>
           </p>
-          <p className="mt-6 max-w-xl text-base text-zinc-200 md:text-lg">Engineered steel homes, delivered as fully finished, intelligent residences.</p>
+          <p className="mt-6 max-w-xl text-base text-zinc-200 md:text-lg">We have changed how a home is built. Around 95% of the construction happens in our factory, so only the last 5% is left to do on your block.</p>
           <dl data-testid="modular-homes-split" className="mt-8 flex max-w-xl items-stretch gap-0 overflow-hidden border border-white/20">
             <div className="flex-[95] bg-[#F26A1B] px-5 py-4 text-[#111111]">
               <dt className="font-display text-4xl font-extrabold leading-none sm:text-5xl">95%</dt>
-              <dd className="mt-1 text-sm font-semibold uppercase tracking-[0.12em]">Built in the factory</dd>
+              <dd className="mt-1 text-sm font-semibold uppercase tracking-[0.12em]">Factory construction</dd>
             </div>
             <div className="min-w-[7.5rem] flex-[5] bg-white/10 px-5 py-4 backdrop-blur">
               <dt className="font-display text-4xl font-extrabold leading-none sm:text-5xl">5%</dt>
-              <dd className="mt-1 text-sm font-semibold uppercase tracking-[0.12em]">On site</dd>
+              <dd className="mt-1 text-sm font-semibold uppercase tracking-[0.12em]">On your site</dd>
             </div>
           </dl>
         </div>

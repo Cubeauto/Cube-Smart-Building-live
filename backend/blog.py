@@ -40,6 +40,8 @@ Search and AI-answer rules:
 - Make it relevant across Australia. Where it genuinely helps, mention how things differ between states, climates or city and regional areas. Never stuff place names.
 - End the body with a short "Next step" paragraph inviting the reader to talk to Cube Smart Building.
 
+Construction method: about 95% of each Cube modular home is built in the factory and about 5% is finished on site. You may state this, in your own words, when modular construction is relevant.
+
 Honesty rules (strict):
 - General education only. Do NOT state prices, costs, savings figures, rebate amounts, timeframes, warranties, licence numbers, certifications, statistics or legal requirements as facts. Say that these vary and the reader should check current rules for their state or get a quote.
 - Do NOT invent Cube projects, customers, reviews, awards, staff, partnerships or guarantees. Do not claim Cube is an official ABB partner.

@@ -51,7 +51,7 @@ export const Homes = ({ onConfigure }) => {
             <h2 className="font-display mt-6 text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl lg:text-6xl">Single or double storey.<br /><span className="font-light italic">Smart from day one.</span></h2>
           </Reveal>
           <Reveal className="lg:col-span-5" delay={0.1}>
-            <p className="text-base leading-relaxed text-[#5F6368] md:text-lg">Steel-framed modules finished in the factory, then delivered and joined on your site. Choose your layout and finishes — we wire in the smart systems before it ever leaves the floor.</p>
+            <p className="text-base leading-relaxed text-[#5F6368] md:text-lg">Every design below follows the same method: 95% of the work is completed on the factory floor and the remaining 5% on your site. Choose your layout and finishes, and the smart systems go in before the home leaves the factory.</p>
             <div className="mt-8 inline-flex rounded-full border border-[#111111]/15 bg-white p-1">
               {TABS.map(([id, label]) => (
                 <button key={id} data-testid={`filter-tab-${id}`} onClick={() => setTab(id)}

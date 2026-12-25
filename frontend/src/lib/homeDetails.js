@@ -4,7 +4,7 @@ const IMG = "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-483
 
 export const DETAILS = {
   "monolith-60": {
-    summary: "A compact two-module home for a backyard secondary dwelling, holiday retreat or downsizer. Open living at one end, two bedrooms at the other, with the smart systems pre-wired in the factory.",
+    summary: "A compact two-module home for a backyard secondary dwelling, holiday retreat or downsizer. Open living at one end, two bedrooms at the other, with the smart systems fitted during the factory build.",
     interiors: [["Kitchen & living", IMG + "989b80db699b611e7bdf041fe1378dbeae2d23c6c1bb6bfb0eea97824ba6ad9c.jpeg"], ["Bedroom 1", IMG + "5fe083f26fd5ccb79539046152a83f81399d5a0fb9dcefd712068aa2cfda043c.jpeg"], ["Kitchen", IMG + "a21a49161da023747acfe078c2181207eb2fead4ce863424c3df738beb2443c8.jpeg"], ["Bathroom", IMG + "fcdf08e0624b514d46d7ee206ead584b5c97fe5e8a342b00fad98221babf09c9.jpeg"], ["Alfresco", IMG + "5650fac943e4c8354ed4f1266f15fa93811608850f2461e23572ea1cc30695a2.jpeg"]],
     facades: [["Timber & Charcoal", IMG + "32fa23a02bd1ecce71f4c5d278ccfa6b57faf0cf43bce4d6c77270a1e210dcb9.jpeg"], ["Coastal White", IMG + "10d245b3d5eb4a0c53faeac505ec3c64e9273f194052a531ff0d9e45da9bfb4f.jpeg"], ["Brick & Bronze", IMG + "9fc4fd2054064798e2a71d881799a6263f8e8962d565c49d7b0de9581a67e56b.jpeg"]],
     grid: [18, 10],

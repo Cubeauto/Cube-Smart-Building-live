@@ -3,6 +3,7 @@
 > Cube Smart Building Group Pty Ltd supplies single and double storey modular homes in Australia with smart systems built in, and upgrades existing homes with the same systems. It services customers Australia-wide.
 
 ## What it offers
+- Construction method: about 95% of each Cube modular home is built in the factory and about 5% is completed on the customer's site.
 - Modular homes: single storey (Monolith series) and double storey (Apex series) sample designs, each with indicative floor plans and facade options.
 - Smart systems: ABB-free@home automation for lighting, climate, blinds, intercom and music; security and CCTV; networking and Wi-Fi; energy monitoring; solar and battery; EV charging.
 - Upgrades: adding smart systems to an existing home.

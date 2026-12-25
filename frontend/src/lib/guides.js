@@ -36,7 +36,7 @@ export const GUIDES = [
   {
     id: "western-australia", name: "Western Australia", short: "WA",
     places: ["Perth", "Mandurah", "Bunbury", "Margaret River", "Geraldton", "Kalgoorlie", "Broome"],
-    intro: "Western Australia runs from a mild south-west to a hot, dry interior and a tropical north. Long distances make factory-built homes a practical option for many regional blocks.",
+    intro: "Western Australia runs from a mild south-west to a hot, dry interior and a tropical north. With 95% of a Cube home built in the factory, far less work has to happen on a distant block.",
     climate: [
       ["Hot, dry summers", "Around Perth and the south-west, summers are hot and dry with cooling afternoon sea breezes. Shading and ventilation are key."],
       ["Remote and regional sites", "Many blocks are a long way from major centres. Access, transport route and site services should be looked at early in planning."],

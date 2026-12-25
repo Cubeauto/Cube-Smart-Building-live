@@ -8,6 +8,7 @@ export const HomesTeaser = () => (
     <div className="mx-auto max-w-[1440px] px-5 text-center sm:px-8 lg:px-12">
       <Eyebrow light>Modular homes</Eyebrow>
       <h2 className="font-display mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">Building new? Start with a Cube home.</h2>
+      <p className="mx-auto mt-4 max-w-2xl text-[#5F6368] md:text-lg">A different way to build: 95% of each home is made in the factory, leaving just 5% of the work for your site.</p>
       <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {HOMES.map((h) => (
           <Link key={h.id} to={`/homes/${h.id}`} data-testid={`homes-teaser-${h.id}`} className="group text-left">

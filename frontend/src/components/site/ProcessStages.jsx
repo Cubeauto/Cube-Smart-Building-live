@@ -11,6 +11,7 @@ const Stage = ({ s }) => (
       <span className="flex items-center gap-6 text-left">
         <span className="font-display text-2xl font-extrabold text-[#9AA0A6] transition-colors duration-300 group-data-[state=open]:text-[#F26A1B]">{s.n}</span>
         <span className="font-display text-2xl font-bold tracking-tight text-[#111111] md:text-3xl">{s.t}</span>
+        <span data-testid={`stage-where-${s.n}`} className={`hidden shrink-0 rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] sm:inline ${s.where === "Factory" ? "bg-[#F26A1B] text-[#111111]" : "border border-[#DADADA] text-[#5F6368]"}`}>{s.where}</span>
       </span>
     </AccordionTrigger>
     <AccordionContent className="pb-8 pl-[3.75rem]">
@@ -34,8 +35,8 @@ export const ProcessStages = () => {
         <div>
           <Reveal className="text-center">
             <p className="mb-6 flex items-center justify-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-[#5F6368]"><span className="h-2 w-2 bg-[#F26A1B]" />The Process</p>
-            <h2 className="font-display mb-8 text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">Eight stages, one coordinated build.</h2>
-            <p className="mx-auto mb-10 max-w-xl leading-relaxed text-[#5F6368] md:text-lg">From initial design through to handover, Cube Smart Building coordinates every trade, service and system as a single construction solution.</p>
+            <h2 className="font-display mb-8 text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">Eight stages. 95% in the factory.</h2>
+            <p className="mx-auto mb-10 max-w-xl leading-relaxed text-[#5F6368] md:text-lg">We have moved construction off the building site. About 95% of the work on a Cube home is done in the factory and the last 5% on your block, with every trade, service and system coordinated as one build.</p>
           </Reveal>
           <div ref={ref} className="relative aspect-[21/9] overflow-hidden border border-[#EDEDED]">
             <motion.img style={{ y }} src={`${process.env.PUBLIC_URL || ""}/process-steel.jpg`} alt="Steel fabrication" className="h-[122%] w-full object-cover" loading="lazy" />
