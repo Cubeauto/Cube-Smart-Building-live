@@ -237,6 +237,7 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
         base = f"{proto}://{request.headers.get('x-forwarded-host') or request.headers.get('host', '')}"
         urls = [("/", ""), ("/portfolio", ""), ("/blog", ""), ("/guides", ""), ("/modular-homes", "")]
         urls += [(f"/guides/{g}", "") for g in GUIDE_IDS]
+        urls += [(f"/services/{s}", "") for s in ("automation", "security", "networking", "energy")]
         urls += [(f"/homes/{h}", "") for h in ("monolith-60", "monolith-120", "apex-220", "apex-280")]
         urls += [(f"/portfolio/{p['id']}", "") async for p in db.projects.find({**LIVE, "published": True}, {"_id": 0, "id": 1})]
         urls += [(f"/blog/{p['id']}", p.get("published_at", "")[:10]) async for p in db.posts.find(PUBLIC, {"_id": 0, "id": 1, "published_at": 1})]

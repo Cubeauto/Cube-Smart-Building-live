@@ -11,6 +11,7 @@ import { About } from "../components/site/About";
 import { Enquiry } from "../components/site/Enquiry";
 import { ProjectsStrip } from "../components/site/ProjectsStrip";
 import { Footer } from "../components/site/Footer";
+import { HomesTeaser } from "../components/site/HomesTeaser";
 import { BlogStrip } from "../components/site/BlogStrip";
 import { DETAILS } from "../lib/homeDetails";
 import { SmoothScroll } from "../components/site/SmoothScroll";
@@ -48,6 +49,7 @@ export default function HomePage() {
       <EditorialMarquee />
       <SmartSystems />
       <Audiences onPick={pick} />
+      <HomesTeaser />
       <ProcessStages />
       <Builder state={build} setState={(s) => setBuild({ ...s, touched: true })} />
       <ProjectsStrip />

@@ -135,3 +135,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Modular Homes is now its own page (/modular-homes, pages/ModularHomes.jsx) linked from header/footer; homes grid removed from the home page (builder on home still lists homes).
 
 - Home page refocused on smart building: centred hero with 4 service tiles (automation, security, networking, energy), all section headers centred, process/about/enquiry single-column centred. Default SEO title/description now smart-building first.
+
+- Service pages /services/{automation,security,networking,energy} (lib/services.js, pages/Service.jsx) opened by hero tiles; HomesTeaser row on home page.

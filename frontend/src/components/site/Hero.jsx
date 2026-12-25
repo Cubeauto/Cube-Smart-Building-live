@@ -1,18 +1,13 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, Phone, LayoutPanelTop, ShieldCheck, Wifi, Sun } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowDownRight, ArrowUpRight, Phone } from "lucide-react";
+import { SERVICES } from "../../lib/services";
 import { IMG, CONTACT } from "../../lib/content";
 import { scrollToId } from "../../lib/api";
 
 const LINES = ["Engineered to think.", "Built to last."];
 const ease = [0.22, 1, 0.36, 1];
-const SERVICES = [
-  [LayoutPanelTop, "Automation", "ABB free@home lighting, climate, blinds and music"],
-  [ShieldCheck, "Security", "Alarm, CCTV, intercom and door access"],
-  [Wifi, "Networking", "Data cabling and strong Wi-Fi in every room"],
-  [Sun, "Energy", "Solar, battery, monitoring and EV charging"],
-];
-
 const MaskLine = ({ text, i }) => (
   <span className="block overflow-hidden pb-[0.08em]">
     <motion.span className={`block ${i ? "text-[#F26A1B]" : ""}`} initial={{ y: "105%" }} animate={{ y: "0%" }} transition={{ duration: 1.1, delay: i ? 1.25 : 0.25, ease }}>
@@ -52,13 +47,13 @@ export const Hero = () => {
           <a data-testid="hero-cta-call" href={CONTACT.phoneHref} className="btn-ghost"><Phone className="h-4 w-4" /> {CONTACT.phone}</a>
         </motion.div>
         <motion.div {...fadeUp(2)} data-testid="hero-services" className="mt-12 grid w-full grid-cols-2 gap-3 lg:grid-cols-4">
-          {SERVICES.map(([Icon, t, d]) => (
-            <button key={t} type="button" data-testid={`hero-service-${t.toLowerCase()}`} onClick={() => scrollToId("smart")}
+          {SERVICES.map(({ id, icon: Icon, name, short }) => (
+            <Link key={id} to={`/services/${id}`} data-testid={`hero-service-${id}`}
               className="glass group flex flex-col items-center px-4 py-6 text-center transition-colors duration-300 hover:border-[#F26A1B]">
               <Icon className="h-7 w-7 text-[#F26A1B]" strokeWidth={1.5} />
-              <span className="font-display mt-4 text-lg font-bold text-white sm:text-xl">{t}</span>
-              <span className="mt-1.5 text-xs leading-snug text-zinc-300 sm:text-sm">{d}</span>
-            </button>
+              <span className="font-display mt-4 flex items-center gap-1 text-lg font-bold text-white sm:text-xl">{name}<ArrowUpRight className="h-4 w-4 text-[#F26A1B] opacity-0 transition-opacity group-hover:opacity-100" /></span>
+              <span className="mt-1.5 text-xs leading-snug text-zinc-300 sm:text-sm">{short}</span>
+            </Link>
           ))}
         </motion.div>
       </div>

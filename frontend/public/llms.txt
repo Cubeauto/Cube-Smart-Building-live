@@ -10,6 +10,7 @@
 
 ## Key pages
 - /: overview of homes, smart systems, process and enquiry form
+- /services/automation, /services/security, /services/networking, /services/energy: what each smart building service includes, how it works and common questions
 - /modular-homes: all single and double storey modular home designs
 - /homes/monolith-60: compact single storey home
 - /homes/monolith-120: single storey family home
