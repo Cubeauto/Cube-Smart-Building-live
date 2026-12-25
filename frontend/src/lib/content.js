@@ -5,7 +5,7 @@ export const CONTACT = {
   email: "101@cubesmartbuilding.com.au",
   hours: "Office: Mon – Fri, 8:00 am – 5:00 pm",
   coverage: "Australia-wide",
-  reviewsHref: "https://www.google.com/maps/search/?api=1&query=Cube+Automation+%26+Electrical+Group+Gold+Coast+QLD",
+  reviewsHref: "https://www.google.com/search?q=Cube+Smart+Building+Group&hl=en",
   socials: [
     { id: "facebook", label: "Facebook", href: "https://www.facebook.com/Cubeautomation/" },
     { id: "instagram", label: "Instagram", href: "https://www.instagram.com/cubeautomation/" },
