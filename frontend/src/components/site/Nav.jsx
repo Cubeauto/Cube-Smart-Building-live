@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { Logo } from "./Logo";
+import { Socials } from "./Socials";
 import { CONTACT } from "../../lib/content";
 import { useGoTo } from "../../lib/api";
 
@@ -51,6 +52,7 @@ export const Nav = () => {
             </button>
           ))}
           <a href={CONTACT.phoneHref} className="mt-6 flex items-center gap-2 font-mono text-sm text-[#F26A1B]"><Phone className="h-4 w-4" /> {CONTACT.phone}</a>
+          <Socials prefix="nav-mobile" dark className="mt-6 text-zinc-300" />
         </div>
       )}
     </header>

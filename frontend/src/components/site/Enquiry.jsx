@@ -3,6 +3,7 @@ import { Loader2, Phone, Mail, Clock, X } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, TIMES } from "../../lib/content";
 import { submitEnquiry } from "../../lib/api";
+import { Socials } from "./Socials";
 import { Reveal, Eyebrow } from "./Reveal";
 
 const TYPES = [["new", "New modular home"], ["upgrade", "Upgrade my existing home"], ["builder", "Builder / developer project"]];
@@ -73,6 +74,7 @@ export const Enquiry = ({ type, setType, pkg, project = "", clearProject }) => {
             <li><a href={`mailto:${CONTACT.email}`} data-testid="consult-email-link" className="flex items-center gap-3 text-base hover:text-[#F26A1B]"><Mail className="h-5 w-5 text-[#F26A1B]" />{CONTACT.email}</a></li>
             <li className="flex items-center gap-3 text-base"><Clock className="h-5 w-5 text-[#F26A1B]" />{CONTACT.hours}</li>
           </ul>
+          <Socials prefix="consult" className="mt-6 justify-center" />
         </Reveal>
         <div className="mt-12 border border-[#EDEDED] bg-white p-6 sm:p-10">
           {done ? (

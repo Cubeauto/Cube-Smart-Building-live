@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import { Facebook, Instagram, Linkedin, Youtube, ArrowUp } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import { Socials } from "./Socials";
 import { CONTACT } from "../../lib/content";
 import { Logo } from "./Logo";
 import { useGoTo } from "../../lib/api";
 
-const ICONS = { facebook: Facebook, instagram: Instagram, linkedin: Linkedin, youtube: Youtube };
 const SITE = [["smart", "Smart systems"], ["upgrade", "Upgrades"], ["process", "Process"], ["builder", "Build your package"], ["/portfolio", "Portfolio"], ["/blog", "Blog"], ["/guides", "State guides"], ["about", "About"]];
 const linkClass = "whitespace-nowrap text-left text-[13px] leading-5 text-zinc-400 transition-colors hover:text-white";
 
@@ -23,12 +23,7 @@ export const Footer = () => {
             <Logo className="h-14 w-auto" />
             <p className="font-display mt-3 max-w-sm text-xl font-bold text-white" data-testid="footer-tagline">Engineered to think. <span className="text-[#F26A1B]">Built to last.</span></p>
             <p className="mt-1 max-w-sm text-sm text-zinc-400">Smart modular homes, delivered Australia-wide.</p>
-            <div className="mt-4 flex gap-2">
-              {CONTACT.socials.map((s) => {
-                const Icon = ICONS[s.id];
-                return <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} data-testid={`footer-social-${s.id}`} className="rounded-full border border-white/15 p-2.5 transition-colors hover:border-[#F26A1B] hover:text-[#F26A1B]"><Icon className="h-4 w-4" /></a>;
-              })}
-            </div>
+            <Socials prefix="footer" dark className="mt-4" />
           </div>
           <nav aria-label="Site" data-testid="footer-site-links" className="md:col-span-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Site</p>
