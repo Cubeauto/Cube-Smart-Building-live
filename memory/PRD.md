@@ -143,3 +143,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Socials component (Cube Automation Facebook/Instagram/LinkedIn/YouTube) shown in footer, contact section and mobile menu.
 
 - Header shows social icons on wide desktops (>=1536px). "Read our Google reviews" button (CONTACT.reviewsHref, a Google Maps search link until the exact listing URL is supplied) in footer, contact section and mobile menu.
+
+- Social icons removed from header; footer icons larger in each network brand colour.
