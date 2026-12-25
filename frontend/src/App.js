@@ -10,6 +10,7 @@ import PortfolioPage from "@/pages/Portfolio";
 import ProjectDetailPage from "@/pages/ProjectDetail";
 import ModularHomesPage from "@/pages/ModularHomes";
 import ServicePage from "@/pages/Service";
+import AboutPage from "@/pages/About";
 import BlogPage from "@/pages/Blog";
 import BlogPostPage from "@/pages/BlogPost";
 import GuidePage, { GuidesPage } from "@/pages/Guides";
@@ -26,6 +27,7 @@ function App() {
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:id" element={<BlogPostPage />} />
         <Route path="/services/:id" element={<ServicePage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/guides" element={<GuidesPage />} />
         <Route path="/guides/:id" element={<GuidePage />} />
         <Route path="/*" element={

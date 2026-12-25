@@ -149,3 +149,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Google business page is now a 5th icon in the Socials row (reviews pill removed); footer brand icons reduced to 36px.
 
 - Automation service page header plays the Cube Automation home banner video (hot-linked from cubeautomation.com.au/public/front/video/Cube-N.mp4, 21 MB).
+
+- About Us page (/about, pages/About.jsx) with the user-supplied 2020 / 2024 / Now story timeline; linked from footer and the home "Who we are" section.

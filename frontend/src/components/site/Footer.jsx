@@ -5,7 +5,7 @@ import { CONTACT } from "../../lib/content";
 import { Logo } from "./Logo";
 import { useGoTo } from "../../lib/api";
 
-const SITE = [["smart", "Smart systems"], ["upgrade", "Upgrades"], ["process", "Process"], ["builder", "Build your package"], ["/portfolio", "Portfolio"], ["/blog", "Blog"], ["/guides", "State guides"], ["about", "About"]];
+const SITE = [["smart", "Smart systems"], ["upgrade", "Upgrades"], ["process", "Process"], ["builder", "Build your package"], ["/portfolio", "Portfolio"], ["/blog", "Blog"], ["/guides", "State guides"], ["/about", "About us"]];
 const linkClass = "whitespace-nowrap text-left text-[13px] leading-5 text-zinc-400 transition-colors hover:text-white";
 
 const SiteLink = ({ id, label, goTo }) => (id.startsWith("/")
