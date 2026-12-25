@@ -63,18 +63,18 @@ export const Enquiry = ({ type, setType, pkg, project = "", clearProject }) => {
 
   return (
     <section id="consult" data-testid="consult-section" className="border-t border-[#EDEDED] bg-[#FAFAF8] py-24 text-[#111111] lg:py-32">
-      <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
-        <Reveal className="lg:col-span-5">
+      <div className="mx-auto max-w-4xl px-5 sm:px-8">
+        <Reveal className="text-center">
           <Eyebrow light>Contact</Eyebrow>
           <h2 className="font-display mt-6 text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl">Tell us about your project.</h2>
           <p className="mt-6 text-lg text-[#5F6368]">One short form for quotes, consultations and upgrades. We reply within one business day.</p>
-          <ul className="mt-10 space-y-5">
-            <li><a href={CONTACT.phoneHref} data-testid="consult-phone-link" className="font-display flex items-center gap-4 text-2xl font-bold hover:text-[#F26A1B]"><Phone className="h-5 w-5 text-[#F26A1B]" />{CONTACT.phone}</a></li>
-            <li><a href={`mailto:${CONTACT.email}`} data-testid="consult-email-link" className="flex items-center gap-4 text-lg hover:text-[#F26A1B]"><Mail className="h-5 w-5 text-[#F26A1B]" />{CONTACT.email}</a></li>
-            <li className="flex items-center gap-4 text-lg"><Clock className="h-5 w-5 text-[#F26A1B]" />{CONTACT.hours}</li>
+          <ul className="mt-8 flex flex-col items-center gap-x-10 gap-y-4 md:flex-row md:justify-center">
+            <li><a href={CONTACT.phoneHref} data-testid="consult-phone-link" className="font-display flex items-center gap-3 text-xl font-bold hover:text-[#F26A1B]"><Phone className="h-5 w-5 text-[#F26A1B]" />{CONTACT.phone}</a></li>
+            <li><a href={`mailto:${CONTACT.email}`} data-testid="consult-email-link" className="flex items-center gap-3 text-base hover:text-[#F26A1B]"><Mail className="h-5 w-5 text-[#F26A1B]" />{CONTACT.email}</a></li>
+            <li className="flex items-center gap-3 text-base"><Clock className="h-5 w-5 text-[#F26A1B]" />{CONTACT.hours}</li>
           </ul>
         </Reveal>
-        <div className="border border-[#EDEDED] bg-white p-6 sm:p-10 lg:col-span-7">
+        <div className="mt-12 border border-[#EDEDED] bg-white p-6 sm:p-10">
           {done ? (
             <div data-testid="enquiry-success">
               <p className="font-display text-2xl font-bold">Received. Talk soon.</p>

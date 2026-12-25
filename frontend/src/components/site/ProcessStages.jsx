@@ -30,21 +30,21 @@ export const ProcessStages = () => {
 
   return (
     <section id="process" data-testid="process-section" className="border-t border-[#EDEDED] bg-[#FAFAF8] px-5 py-24 text-[#111111] sm:px-8 md:py-36 lg:px-12">
-      <div className="mx-auto grid max-w-[1440px] items-start gap-12 md:grid-cols-12 lg:gap-20">
-        <div className="md:sticky md:top-28 md:col-span-5">
-          <Reveal>
-            <p className="mb-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-[#5F6368]"><span className="h-2 w-2 bg-[#F26A1B]" />The Process</p>
+      <div className="mx-auto max-w-4xl">
+        <div>
+          <Reveal className="text-center">
+            <p className="mb-6 flex items-center justify-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-[#5F6368]"><span className="h-2 w-2 bg-[#F26A1B]" />The Process</p>
             <h2 className="font-display mb-8 text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">Eight stages, one coordinated build.</h2>
-            <p className="mb-10 max-w-md leading-relaxed text-[#5F6368]">From initial design through to handover, Cube Smart Building coordinates every trade, service and system as a single construction solution.</p>
+            <p className="mx-auto mb-10 max-w-xl leading-relaxed text-[#5F6368] md:text-lg">From initial design through to handover, Cube Smart Building coordinates every trade, service and system as a single construction solution.</p>
           </Reveal>
-          <div ref={ref} className="relative aspect-[4/3] overflow-hidden border border-[#EDEDED]">
+          <div ref={ref} className="relative aspect-[21/9] overflow-hidden border border-[#EDEDED]">
             <motion.img style={{ y }} src={`${process.env.PUBLIC_URL || ""}/process-steel.jpg`} alt="Steel fabrication" className="h-[122%] w-full object-cover" loading="lazy" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111111]/75 to-transparent p-6">
               <span className="font-mono text-sm uppercase tracking-widest text-white">Design → Handover</span>
             </div>
           </div>
         </div>
-        <Reveal delay={0.1} className="md:col-span-7">
+        <Reveal delay={0.1} className="mt-8">
           <Accordion type="single" collapsible defaultValue="01" className="w-full" data-testid="process-accordion">
             {PROCESS.map((s) => <Stage key={s.n} s={s} />)}
           </Accordion>

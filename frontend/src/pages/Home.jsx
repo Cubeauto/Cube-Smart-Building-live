@@ -14,7 +14,7 @@ import { Footer } from "../components/site/Footer";
 import { BlogStrip } from "../components/site/BlogStrip";
 import { DETAILS } from "../lib/homeDetails";
 import { SmoothScroll } from "../components/site/SmoothScroll";
-import { scrollToId } from "../lib/api";
+import { scrollToId, useGoTo } from "../lib/api";
 import { HOMES, AUTOMATION, ADDONS } from "../lib/content";
 
 export default function HomePage() {
@@ -29,7 +29,8 @@ export default function HomePage() {
     const t = setTimeout(() => scrollToId(id), 400);
     return () => clearTimeout(t);
   }, [location.hash]);
-  const pick = (id, target) => { setType(id); scrollToId(target); };
+  const goTo = useGoTo();
+  const pick = (id, target) => { setType(id); goTo(target); };
   const home = HOMES.find((h) => h.id === build.homeId);
   const facades = DETAILS[build.homeId]?.facades ?? [];
   const pkg = {

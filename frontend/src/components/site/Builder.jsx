@@ -52,9 +52,9 @@ export const Builder = ({ state, setState }) => {
   return (
     <section id="builder" data-testid="builder-section" className="border-t border-[#EDEDED] bg-[#FAFAF8] py-24 text-[#111111] lg:py-36">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <Reveal>
+        <Reveal className="mx-auto max-w-4xl text-center">
           <Eyebrow light>Build your package</Eyebrow>
-          <h2 className="font-display mt-6 max-w-4xl text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl lg:text-6xl">Pick a home. Add the brains. <span className="text-[#5F6368]">Get a quote.</span></h2>
+          <h2 className="font-display mt-6 text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl lg:text-6xl">Choose your systems. <span className="text-[#5F6368]">Get a quote.</span></h2>
         </Reveal>
         <div className="mt-16 grid gap-12 lg:grid-cols-12">
           <div className="space-y-12 lg:col-span-7">

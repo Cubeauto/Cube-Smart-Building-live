@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
-const DEFAULT_TITLE = "Smart Modular Homes Australia-Wide | Cube Smart Building";
-const DEFAULT_DESC = "Single and double storey modular homes with ABB-free@home automation, security, networking, solar and battery built in. Cube Smart Building services Australia-wide.";
+const DEFAULT_TITLE = "Smart Building Systems and Modular Homes Australia-Wide | Cube Smart Building";
+const DEFAULT_DESC = "Home automation, security, networking, solar and battery designed and installed as one smart building system, for new modular homes and existing homes. Cube Smart Building services Australia-wide.";
 
 const setMeta = (attr, key, content) => {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);

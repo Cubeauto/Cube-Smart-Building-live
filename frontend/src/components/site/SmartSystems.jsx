@@ -82,17 +82,17 @@ const Intro = () => (
 export const SmartSystems = () => (
   <section id="smart" data-testid="smart-section" className="bg-[#1A1A1A] py-24 text-white lg:py-32">
     <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-      <Reveal className="mb-14 grid items-end gap-8 md:grid-cols-12">
-        <div className="md:col-span-8">
-          <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase text-[#F26A1B]"><span className="h-2 w-2 bg-[#F26A1B]" />Smart systems · Powered by ABB-free@home®</p>
+      <Reveal className="mx-auto mb-14 max-w-3xl text-center">
+        <div>
+          <p className="mb-5 flex items-center justify-center gap-3 font-mono text-xs uppercase text-[#F26A1B]"><span className="h-2 w-2 bg-[#F26A1B]" />Smart systems · Powered by ABB-free@home®</p>
           <h2 className="font-display text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">One installer. Every system.</h2>
         </div>
-        <p className="leading-relaxed text-zinc-300 md:col-span-4">Automation, security, networking, music and energy designed together and wired in during the build — so everything works as one.</p>
+        <p className="mt-6 leading-relaxed text-zinc-300 md:text-lg">Automation, security, networking, music and energy designed together and wired in during the build — so everything works as one.</p>
       </Reveal>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {SYSTEMS.map(([Icon, t, d], i) => (
           <Reveal key={t} delay={(i % 4) * 0.05}>
-            <div data-testid={`system-tile-${i}`} className="h-full border border-white/10 bg-[#242424] p-6 transition-colors duration-300 hover:border-[#F26A1B]/50">
+            <div data-testid={`system-tile-${i}`} className="flex h-full flex-col items-center border border-white/10 bg-[#242424] p-6 text-center transition-colors duration-300 hover:border-[#F26A1B]/50">
               <Icon className="mb-5 h-6 w-6 text-[#F26A1B]" strokeWidth={1.5} />
               <p className="font-display text-lg font-bold text-white">{t}</p>
               <p className="mt-2 text-sm leading-relaxed text-zinc-300">{d}</p>
