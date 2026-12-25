@@ -27,19 +27,27 @@ export default function ModularHomesPage() {
     <main data-testid="modular-homes-page" className="bg-[#FAFAF8] text-[#111111]">
       <SmoothScroll />
       <Nav />
-      <section className="relative overflow-hidden pb-16 pt-36 lg:pt-44">
+      <section data-testid="modular-homes-hero" className="relative flex min-h-[78svh] items-end overflow-hidden bg-[#1A1A1A] pb-14 pt-36 text-white lg:pb-20">
+        <video data-testid="modular-homes-video" autoPlay muted loop playsInline preload="metadata" aria-label="Modular steel frame architecture" className="absolute inset-0 h-full w-full object-cover">
+          <source src={`${process.env.PUBLIC_URL || ""}/hero-building.webm`} type="video/webm" />
+          <source src={`${process.env.PUBLIC_URL || ""}/hero-building.mp4`} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] via-[#1A1A1A]/45 to-[#1A1A1A]/25" />
+        <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-white"><span className="h-2 w-2 bg-[#F26A1B]" />Cube Smart Building</p>
+          <p data-testid="modular-homes-video-text" className="font-display mt-6 text-5xl font-extrabold uppercase leading-[0.9] tracking-[-0.03em] sm:text-7xl lg:text-8xl">
+            <span className="block">Smart.</span><span className="block">Modular.</span><span className="block text-[#F26A1B]">Sustainable.</span>
+          </p>
+          <p className="mt-6 max-w-xl text-base text-zinc-200 md:text-lg">Engineered steel homes built in a controlled factory environment, delivered as fully finished, intelligent residences.</p>
+        </div>
+      </section>
+      <section className="relative overflow-hidden pb-16 pt-16 lg:pt-20">
         <div className="blueprint absolute inset-0 opacity-60" />
         <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <Eyebrow light>Modular homes</Eyebrow>
           <h1 data-testid="modular-homes-heading" className="font-display mt-6 max-w-4xl text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">Modular homes, <span className="text-[#F26A1B]">ready to think.</span></h1>
           <p className="mt-6 max-w-2xl text-base text-[#5F6368] md:text-lg">Four sample designs to start from. Open any home to see its floor plan, room sizes, facades and interiors, or send it straight to the package builder.</p>
-          <div className="mt-12 aspect-[16/9] overflow-hidden rounded-[28px] border border-[#EDEDED] bg-[#EDEDED] md:aspect-[21/9]">
-            <video data-testid="modular-homes-video" autoPlay muted loop playsInline preload="metadata" aria-label="Modular steel frame architecture" className="h-full w-full object-cover">
-              <source src={`${process.env.PUBLIC_URL || ""}/hero-building.webm`} type="video/webm" />
-              <source src={`${process.env.PUBLIC_URL || ""}/hero-building.mp4`} type="video/mp4" />
-            </video>
-          </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-testid="modular-homes-points">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-testid="modular-homes-points">
             {POINTS.map(([Icon, t, d]) => (
               <div key={t} className="rounded-[24px] border border-[#EDEDED] bg-white p-6">
                 <Icon className="h-6 w-6 text-[#F26A1B]" />
