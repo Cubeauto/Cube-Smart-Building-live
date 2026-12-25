@@ -34,7 +34,7 @@ const DetailHero = ({ home }) => (
   <section className="relative overflow-hidden bg-[#FAFAF8] pb-20 pt-36 text-[#111111] lg:pt-44">
     <div className="blueprint absolute inset-0 opacity-60" />
     <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-      <Link to="/#homes" data-testid="detail-back-link" className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#5F6368] hover:text-[#111111]"><ArrowLeft className="h-4 w-4" /> All homes</Link>
+      <Link to="/modular-homes" data-testid="detail-back-link" className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#5F6368] hover:text-[#111111]"><ArrowLeft className="h-4 w-4" /> All homes</Link>
       <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-6">
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#5F6368]">{home.series} series · {home.storeys === "single" ? "Single storey" : "Double storey"}</p>

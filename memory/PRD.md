@@ -131,3 +131,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 
 - State guides: /guides + /guides/:id for 8 states/territories (frontend/src/lib/guides.js, pages/Guides.jsx), Service + FAQPage JSON-LD, in sitemap, llms.txt and footer. General climate/planning content only, no rules/prices.
 - Admin enquiries: "Reply by email" button (mailto with customer package prefilled).
+
+- Modular Homes is now its own page (/modular-homes, pages/ModularHomes.jsx) linked from header/footer; homes grid removed from the home page (builder on home still lists homes).

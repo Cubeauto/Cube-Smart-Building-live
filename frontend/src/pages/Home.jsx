@@ -3,7 +3,6 @@ import { useLocation } from "react-router-dom";
 import { Nav } from "../components/site/Nav";
 import { Hero } from "../components/site/Hero";
 import { EditorialMarquee } from "../components/site/Marquee";
-import { Homes } from "../components/site/Homes";
 import { SmartSystems } from "../components/site/SmartSystems";
 import { Audiences } from "../components/site/Audiences";
 import { ProcessStages } from "../components/site/ProcessStages";
@@ -30,7 +29,6 @@ export default function HomePage() {
     const t = setTimeout(() => scrollToId(id), 400);
     return () => clearTimeout(t);
   }, [location.hash]);
-  const configure = (homeId) => { setBuild((b) => ({ ...b, homeId, facade: "", touched: true })); scrollToId("builder"); };
   const pick = (id, target) => { setType(id); scrollToId(target); };
   const home = HOMES.find((h) => h.id === build.homeId);
   const facades = DETAILS[build.homeId]?.facades ?? [];
@@ -47,7 +45,6 @@ export default function HomePage() {
       <Nav />
       <Hero />
       <EditorialMarquee />
-      <Homes onConfigure={configure} />
       <SmartSystems />
       <Audiences onPick={pick} />
       <ProcessStages />

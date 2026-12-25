@@ -8,6 +8,7 @@ import AuthPage from "@/pages/AuthPage";
 import HomeDetailPage from "@/pages/HomeDetail";
 import PortfolioPage from "@/pages/Portfolio";
 import ProjectDetailPage from "@/pages/ProjectDetail";
+import ModularHomesPage from "@/pages/ModularHomes";
 import BlogPage from "@/pages/Blog";
 import BlogPostPage from "@/pages/BlogPost";
 import GuidePage, { GuidesPage } from "@/pages/Guides";
@@ -17,6 +18,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/modular-homes" element={<ModularHomesPage />} />
         <Route path="/homes/:id" element={<HomeDetailPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/portfolio/:id" element={<ProjectDetailPage />} />
