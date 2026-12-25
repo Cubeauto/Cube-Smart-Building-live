@@ -23,7 +23,6 @@ export const Footer = () => {
             <Logo className="h-14 w-auto" />
             <p className="font-display mt-3 max-w-sm text-xl font-bold text-white" data-testid="footer-tagline">Engineered to think. <span className="text-[#F26A1B]">Built to last.</span></p>
             <p className="mt-1 max-w-sm text-sm text-zinc-400">Smart modular homes, delivered Australia-wide.</p>
-            <Socials prefix="footer" dark reviews brand className="mt-5" />
           </div>
           <nav aria-label="Site" data-testid="footer-site-links" className="md:col-span-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Site</p>
@@ -38,6 +37,7 @@ export const Footer = () => {
               <li><a href={`mailto:${CONTACT.email}`} className="hover:text-white" data-testid="footer-email">{CONTACT.email}</a></li>
               <li>{CONTACT.hours}</li>
             </ul>
+            <Socials prefix="footer" dark reviews brand className="mt-5" />
           </div>
         </div>
         <div className="mt-8 flex flex-col gap-3 border-t border-white/10 py-4 text-xs sm:flex-row sm:items-center sm:justify-between">
