@@ -74,7 +74,7 @@ export const Enquiry = ({ type, setType, pkg, project = "", clearProject }) => {
             <li><a href={`mailto:${CONTACT.email}`} data-testid="consult-email-link" className="flex items-center gap-3 text-base hover:text-[#F26A1B]"><Mail className="h-5 w-5 text-[#F26A1B]" />{CONTACT.email}</a></li>
             <li className="flex items-center gap-3 text-base"><Clock className="h-5 w-5 text-[#F26A1B]" />{CONTACT.hours}</li>
           </ul>
-          <Socials prefix="consult" className="mt-6 justify-center" />
+          <Socials prefix="consult" reviews className="mt-6 justify-center" />
         </Reveal>
         <div className="mt-12 border border-[#EDEDED] bg-white p-6 sm:p-10">
           {done ? (

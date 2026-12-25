@@ -35,6 +35,7 @@ export const Nav = () => {
           ))}
         </nav>
         <div className="flex items-center gap-3">
+          <Socials prefix="nav" dark className="hidden text-zinc-300 2xl:flex [&_a]:p-2" />
           <a href={CONTACT.phoneHref} data-testid="nav-call-link" className="hidden items-center gap-2 font-mono text-xs text-zinc-300 hover:text-white md:flex">
             <Phone className="h-3.5 w-3.5 text-[#F26A1B]" /> {CONTACT.phone}
           </a>
@@ -52,7 +53,7 @@ export const Nav = () => {
             </button>
           ))}
           <a href={CONTACT.phoneHref} className="mt-6 flex items-center gap-2 font-mono text-sm text-[#F26A1B]"><Phone className="h-4 w-4" /> {CONTACT.phone}</a>
-          <Socials prefix="nav-mobile" dark className="mt-6 text-zinc-300" />
+          <Socials prefix="nav-mobile" dark reviews className="mt-6 text-zinc-300" />
         </div>
       )}
     </header>
