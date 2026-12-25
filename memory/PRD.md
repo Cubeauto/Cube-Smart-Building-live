@@ -155,3 +155,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Modular Homes page: home banner video from cubesmartbuilding.com.au (copied to frontend/public/hero-building.{webm,mp4}) shown as a banner under the heading; page colours unchanged.
 
 - Modular Homes page: video is now the full-width header with the original site text over it (Smart. Modular. Sustainable. + line); page heading and points sit below in the light scheme.
+
+- Modular Homes hero: "Sustainable"/"controlled factory environment" replaced by user-stated 95% factory / 5% on site split.
