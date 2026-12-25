@@ -33,13 +33,18 @@ export default function ServicePage() {
     <main data-testid="service-page" className="bg-[#FAFAF8] text-[#111111]">
       <SmoothScroll />
       <Nav />
-      <section className="relative overflow-hidden pb-16 pt-36 text-center lg:pt-44">
-        <div className="blueprint absolute inset-0 opacity-60" />
+      <section className={`relative overflow-hidden pb-16 pt-36 text-center lg:pt-44 ${s.video ? "bg-[#1A1A1A] text-white lg:pb-24 lg:pt-56" : ""}`}>
+        {s.video ? (
+          <>
+            <video key={s.video} data-testid="service-video" src={s.video} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-[#1A1A1A]/65" />
+          </>
+        ) : <div className="blueprint absolute inset-0 opacity-60" />}
         <div className="relative mx-auto max-w-4xl px-5 sm:px-8">
           <Icon className="mx-auto h-10 w-10 text-[#F26A1B]" strokeWidth={1.5} />
-          <div className="mt-6"><Eyebrow light>Smart building · {s.name}</Eyebrow></div>
+          <div className="mt-6"><Eyebrow light={!s.video}>Smart building · {s.name}</Eyebrow></div>
           <h1 data-testid="service-heading" className="font-display mt-6 text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">{s.title} <span className="text-[#F26A1B]">{s.accent}</span></h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base text-[#5F6368] md:text-lg">{s.intro}</p>
+          <p className={`mx-auto mt-6 max-w-2xl text-base md:text-lg ${s.video ? "text-zinc-200" : "text-[#5F6368]"}`}>{s.intro}</p>
           <nav aria-label="Services" className="mt-10 inline-flex flex-wrap justify-center rounded-full border border-[#EDEDED] bg-white p-1" data-testid="service-tabs">
             {SERVICES.map((x) => (
               <Link key={x.id} to={`/services/${x.id}`} data-testid={`service-tab-${x.id}`} aria-current={x.id === s.id ? "page" : undefined}

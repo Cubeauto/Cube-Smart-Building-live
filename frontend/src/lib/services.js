@@ -3,7 +3,7 @@ import { LayoutPanelTop, ShieldCheck, Wifi, Sun } from "lucide-react";
 // Service pages. General descriptions only: no prices, savings, warranties or project claims.
 export const SERVICES = [
   {
-    id: "automation", name: "Automation", icon: LayoutPanelTop, short: "ABB free@home lighting, climate, blinds and music",
+    id: "automation", name: "Automation", video: "https://cubeautomation.com.au/public/front/video/Cube-N.mp4", icon: LayoutPanelTop, short: "ABB free@home lighting, climate, blinds and music",
     title: "Home automation", accent: "that just works.",
     intro: "Lighting, climate, blinds, music and door access brought together in one ABB-free@home system, controlled from wall panels, one app or your voice.",
     features: [

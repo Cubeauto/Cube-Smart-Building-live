@@ -147,3 +147,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Social icons removed from header; footer icons larger in each network brand colour.
 
 - Google business page is now a 5th icon in the Socials row (reviews pill removed); footer brand icons reduced to 36px.
+
+- Automation service page header plays the Cube Automation home banner video (hot-linked from cubeautomation.com.au/public/front/video/Cube-N.mp4, 21 MB).
