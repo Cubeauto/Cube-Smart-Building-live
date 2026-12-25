@@ -145,3 +145,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Header shows social icons on wide desktops (>=1536px). "Read our Google reviews" button (CONTACT.reviewsHref, Google search for "Cube Smart Building Group" as supplied by user, without the masked panel ids) in footer, contact section and mobile menu.
 
 - Social icons removed from header; footer icons larger in each network brand colour.
+
+- Google business page is now a 5th icon in the Socials row (reviews pill removed); footer brand icons reduced to 36px.

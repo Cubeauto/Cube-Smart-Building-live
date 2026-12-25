@@ -52,7 +52,7 @@ export const Nav = () => {
             </button>
           ))}
           <a href={CONTACT.phoneHref} className="mt-6 flex items-center gap-2 font-mono text-sm text-[#F26A1B]"><Phone className="h-4 w-4" /> {CONTACT.phone}</a>
-          <Socials prefix="nav-mobile" dark reviews className="mt-6 text-zinc-300" />
+          <Socials prefix="nav-mobile" dark className="mt-6 text-zinc-300" />
         </div>
       )}
     </header>

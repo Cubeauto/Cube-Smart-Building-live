@@ -37,7 +37,7 @@ export const Footer = () => {
               <li><a href={`mailto:${CONTACT.email}`} className="hover:text-white" data-testid="footer-email">{CONTACT.email}</a></li>
               <li>{CONTACT.hours}</li>
             </ul>
-            <Socials prefix="footer" dark reviews brand className="mt-5" />
+            <Socials prefix="footer" dark brand className="mt-5" />
           </div>
         </div>
         <div className="mt-8 flex flex-col gap-3 border-t border-white/10 py-4 text-xs sm:flex-row sm:items-center sm:justify-between">
