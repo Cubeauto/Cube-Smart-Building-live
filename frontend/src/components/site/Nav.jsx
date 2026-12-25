@@ -6,7 +6,8 @@ import { CONTACT } from "../../lib/content";
 import { useGoTo } from "../../lib/api";
 
 const LINKS = [
-  ["/modular-homes", "Modular Homes"], ["smart", "Smart Systems"], ["upgrade", "Upgrades"], ["process", "Process"], ["about", "About"], ["/blog", "Blog"], ["consult", "Contact"],
+  ["top", "Home"], ["/modular-homes", "Modular Home"], ["/services/automation", "Automation"], ["/services/security", "Security"],
+  ["/services/networking", "Networking"], ["/services/energy", "Energy"], ["consult", "Contact"],
 ];
 
 export const Nav = () => {
@@ -27,7 +28,7 @@ export const Nav = () => {
         <Link to="/" data-testid="nav-brand-logo" aria-label="Cube Smart Building home"><Logo /></Link>
         <nav className="hidden items-center gap-7 whitespace-nowrap xl:flex">
           {LINKS.map(([id, label]) => (
-            <button key={id} data-testid={`nav-link-${id.replace("/", "")}`} onClick={() => go(id)} className="nav-link font-mono text-xs uppercase tracking-[0.18em] text-zinc-300 hover:text-white">
+            <button key={id} data-testid={`nav-link-${id.split("/").pop()}`} onClick={() => go(id)} className="nav-link font-mono text-xs uppercase tracking-[0.18em] text-zinc-300 hover:text-white">
               {label}
             </button>
           ))}
@@ -45,7 +46,7 @@ export const Nav = () => {
       {open && (
         <div data-testid="nav-mobile-menu" className="border-t border-white/10 bg-[#1A1A1A]/95 px-5 pb-8 pt-4 backdrop-blur-xl xl:hidden">
           {LINKS.map(([id, label], i) => (
-            <button key={id} data-testid={`nav-mobile-link-${id.replace("/", "")}`} onClick={() => go(id)} className="flex w-full items-baseline gap-4 border-b border-white/10 py-4 text-left text-2xl font-display font-semibold text-white">
+            <button key={id} data-testid={`nav-mobile-link-${id.split("/").pop()}`} onClick={() => go(id)} className="flex w-full items-baseline gap-4 border-b border-white/10 py-4 text-left text-2xl font-display font-semibold text-white">
               <span className="font-mono text-xs text-[#F26A1B]">0{i + 1}</span>{label}
             </button>
           ))}

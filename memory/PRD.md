@@ -137,3 +137,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Home page refocused on smart building: centred hero with 4 service tiles (automation, security, networking, energy), all section headers centred, process/about/enquiry single-column centred. Default SEO title/description now smart-building first.
 
 - Service pages /services/{automation,security,networking,energy} (lib/services.js, pages/Service.jsx) opened by hero tiles; HomesTeaser row on home page.
+
+- Header menu: Home, Modular Home, Automation, Security, Networking, Energy, Contact. Footer holds the rest (Smart systems, Upgrades, Process, Build your package, Portfolio, Blog, State guides, About).

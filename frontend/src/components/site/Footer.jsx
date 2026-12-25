@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 import { useGoTo } from "../../lib/api";
 
 const ICONS = { facebook: Facebook, instagram: Instagram, linkedin: Linkedin, youtube: Youtube };
-const SITE = [["/modular-homes", "Modular homes"], ["smart", "Smart systems"], ["upgrade", "Upgrades"], ["process", "Process"], ["builder", "Build your package"], ["/portfolio", "Portfolio"], ["/blog", "Blog"], ["/guides", "State guides"], ["consult", "Contact"]];
+const SITE = [["smart", "Smart systems"], ["upgrade", "Upgrades"], ["process", "Process"], ["builder", "Build your package"], ["/portfolio", "Portfolio"], ["/blog", "Blog"], ["/guides", "State guides"], ["about", "About"]];
 const linkClass = "whitespace-nowrap text-left text-[13px] leading-5 text-zinc-400 transition-colors hover:text-white";
 
 const SiteLink = ({ id, label, goTo }) => (id.startsWith("/")
