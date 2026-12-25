@@ -151,3 +151,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Automation service page header plays the Cube Automation home banner video (hot-linked from cubeautomation.com.au/public/front/video/Cube-N.mp4, 21 MB).
 
 - About Us page (/about, pages/About.jsx) with the user-supplied 2020 / 2024 / Now story timeline; linked from footer and the home "Who we are" section.
+
+- Modular Homes page: home banner video from cubesmartbuilding.com.au (copied to frontend/public/hero-building.{webm,mp4}) shown as a banner under the heading; page colours unchanged.

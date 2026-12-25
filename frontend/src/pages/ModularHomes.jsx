@@ -33,7 +33,13 @@ export default function ModularHomesPage() {
           <Eyebrow light>Modular homes</Eyebrow>
           <h1 data-testid="modular-homes-heading" className="font-display mt-6 max-w-4xl text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">Modular homes, <span className="text-[#F26A1B]">ready to think.</span></h1>
           <p className="mt-6 max-w-2xl text-base text-[#5F6368] md:text-lg">Four sample designs to start from. Open any home to see its floor plan, room sizes, facades and interiors, or send it straight to the package builder.</p>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-testid="modular-homes-points">
+          <div className="mt-12 aspect-[16/9] overflow-hidden rounded-[28px] border border-[#EDEDED] bg-[#EDEDED] md:aspect-[21/9]">
+            <video data-testid="modular-homes-video" autoPlay muted loop playsInline preload="metadata" aria-label="Modular steel frame architecture" className="h-full w-full object-cover">
+              <source src={`${process.env.PUBLIC_URL || ""}/hero-building.webm`} type="video/webm" />
+              <source src={`${process.env.PUBLIC_URL || ""}/hero-building.mp4`} type="video/mp4" />
+            </video>
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-testid="modular-homes-points">
             {POINTS.map(([Icon, t, d]) => (
               <div key={t} className="rounded-[24px] border border-[#EDEDED] bg-white p-6">
                 <Icon className="h-6 w-6 text-[#F26A1B]" />
