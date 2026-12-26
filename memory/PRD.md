@@ -163,3 +163,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Modular Homes page: BuildCompare section (traditional site build vs Cube 95% factory method), general statements only.
 
 - BuildCompare: build time row added (user figures: typical 12 months, modular 5 months start to finish).
+
+- Modular Homes page: BuildTimeline (indicative program from user screenshot; stage 8 = 4 wks, total ~25 weeks).
