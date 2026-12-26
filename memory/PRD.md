@@ -167,3 +167,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Modular Homes page: BuildTimeline (indicative program from user screenshot; stage 8 = 4 wks, total ~25 weeks).
 
 - Modular Homes page: HomeTypeCompare (Container / Metal Frame / Modular; user-supplied indicative costs, build times, sizes). 5-month wording kept alongside ~25 week timeline at user request.
+
+- Automation service page: ABB "Everything connected in one app" block (AbbIntro, shared with home page) under the video header.

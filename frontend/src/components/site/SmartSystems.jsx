@@ -50,7 +50,7 @@ const Panel = () => {
   );
 };
 
-const Intro = () => (
+export const AbbIntro = () => (
   <div className="grid gap-10 border border-white/10 bg-[#242424] p-7 md:grid-cols-12 md:p-12">
     <div className="md:col-span-6">
       <img src={`${P}/abb/logo.png`} alt="ABB" data-testid="abb-logo" className="mb-6 h-9 w-auto md:h-11" />
@@ -100,7 +100,7 @@ export const SmartSystems = () => (
           </Reveal>
         ))}
       </div>
-      <Reveal className="mt-14"><Intro /></Reveal>
+      <Reveal className="mt-14"><AbbIntro /></Reveal>
       <div data-testid="abb-partner-strip" className="mt-12 flex items-center gap-8 border-y border-white/10 py-6">
         <span className="shrink-0 font-mono text-xs uppercase text-zinc-300">Works with</span>
         <div className="min-w-0 flex-1">

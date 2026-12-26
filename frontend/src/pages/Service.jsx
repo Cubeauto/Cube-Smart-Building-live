@@ -7,7 +7,8 @@ import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { PageCTA } from "../components/site/PageCTA";
-import { Eyebrow } from "../components/site/Reveal";
+import { Reveal, Eyebrow } from "../components/site/Reveal";
+import { AbbIntro } from "../components/site/SmartSystems";
 
 const serviceLd = (s) => ({
   "@context": "https://schema.org",
@@ -53,6 +54,11 @@ export default function ServicePage() {
           </nav>
         </div>
       </section>
+      {s.id === "automation" && (
+        <section data-testid="service-abb" className="bg-[#1A1A1A] py-16 text-white lg:py-20">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12"><Reveal><AbbIntro /></Reveal></div>
+        </section>
+      )}
       <section className="border-t border-[#EDEDED] py-20">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <h2 className="font-display text-center text-3xl font-extrabold tracking-tight sm:text-4xl">What's included</h2>
