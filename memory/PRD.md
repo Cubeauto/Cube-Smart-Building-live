@@ -159,3 +159,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Modular Homes hero: "Sustainable"/"controlled factory environment" replaced by user-stated 95% factory / 5% on site split.
 
 - Construction method message (95% factory / 5% on site, user-stated) applied with varied wording: home hero, who-we-help, homes teaser, process (heading, intro, per-stage Planning/Factory/On site tags, stages 02/03/08 reworded), Modular Homes hero/points/intro, home detail, WA guide, llms.txt, blog AI prompt.
+
+- Modular Homes page: BuildCompare section (traditional site build vs Cube 95% factory method), general statements only.
