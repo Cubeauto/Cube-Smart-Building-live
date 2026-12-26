@@ -7,6 +7,7 @@ import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { BuildCompare } from "../components/site/BuildCompare";
 import { BuildTimeline } from "../components/site/BuildTimeline";
+import { HomeTypeCompare } from "../components/site/HomeTypeCompare";
 import { Homes } from "../components/site/Homes";
 import { PageCTA } from "../components/site/PageCTA";
 import { Eyebrow } from "../components/site/Reveal";
@@ -72,6 +73,7 @@ export default function ModularHomesPage() {
       </section>
       <BuildCompare />
       <BuildTimeline />
+      <HomeTypeCompare />
       <Homes onConfigure={(id) => navigate(`/?home=${id}#builder`)} />
       <PageCTA title="Found a home you like?" />
       <Footer />

@@ -165,3 +165,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - BuildCompare: build time row added (user figures: typical 12 months, modular 5 months start to finish).
 
 - Modular Homes page: BuildTimeline (indicative program from user screenshot; stage 8 = 4 wks, total ~25 weeks).
+
+- Modular Homes page: HomeTypeCompare (Container / Metal Frame / Modular; user-supplied indicative costs, build times, sizes). 5-month wording kept alongside ~25 week timeline at user request.
