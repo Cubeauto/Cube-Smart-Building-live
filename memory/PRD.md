@@ -192,3 +192,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Blog tab: "Publish weekly articles automatically" switch (blog_settings.auto_publish, default off; only cron-written articles with a full body go live; admin emailed). Daily chat summary email: cron daily-chat-summary 8am Sydney -> POST /api/cron/chat-summary (yesterday questions, nothing sent if none). Shared cron check in backend/cron_auth.py.
 
 - Chat box: five numbered topic buttons (Modular Homes, Automation, Security, Networking, Energy), each opening three tappable starter questions (ChatWidget.jsx TOPICS). Blog read counting: POST /api/blog/{id}/view, one row per browser per article in blog_views; weekly Monday email adds a line with 7-day visitor count for the latest published article.
+
+- Admin Blog tab shows "Opened by N visitors" per article (views field on GET /api/admin/blog). Chat opens to the matching topic questions on /modular-homes, /homes/* and /services/* pages.

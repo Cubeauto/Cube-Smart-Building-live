@@ -13,6 +13,8 @@ const TOPICS = [
   { name: "Networking", questions: ["How do I get strong Wi-Fi in every room?", "What is UniFi WiFi 6?", "Should I plan data cabling before building?"] },
   { name: "Energy", questions: ["Can solar and a battery run my home in a blackout?", "What battery systems do you install?", "Can I see my energy use in an app?"] },
 ];
+const PAGE_TOPIC = [[/^\/(modular-homes|homes\/)/, 0], [/^\/services\/automation/, 1], [/^\/services\/security/, 2], [/^\/services\/networking/, 3], [/^\/services\/energy/, 4]];
+const pageTopic = (path) => { const hit = PAGE_TOPIC.find(([re]) => re.test(path)); return hit ? TOPICS[hit[1]] : null; };
 const sessionId = () => {
   let id = sessionStorage.getItem("cube-chat-id");
   if (!id) { id = crypto.randomUUID(); sessionStorage.setItem("cube-chat-id", id); }
@@ -27,6 +29,7 @@ export const ChatWidget = () => {
   const [busy, setBusy] = useState(false);
   const [ended, setEnded] = useState(false);
   const [topic, setTopic] = useState(null);
+  useEffect(() => { setTopic(pageTopic(pathname)); }, [pathname]);
   const [lead, setLead] = useState({ step: "idle", name: "", phone: "", email: "" });
   const endRef = useRef(null);
   useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [items, busy, open, lead.step]);

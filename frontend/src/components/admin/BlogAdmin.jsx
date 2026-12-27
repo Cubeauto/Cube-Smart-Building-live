@@ -80,6 +80,7 @@ const Row = ({ p, onEdit, onToggle, onRemove }) => {
           <span data-testid={`admin-post-status-${p.id}`} className={`rounded-full px-2 py-0.5 ${live ? "bg-[#F26A1B]/10 text-[#B84A0B]" : "bg-[#EDEDED]"}`}>{live ? "Live on site" : "Draft, waiting for approval"}</span>
           <span>{p.source === "ai" ? "Written by AI" : "Written by you"}</span>
           <span>{new Date(p.created_at).toLocaleDateString("en-AU")}</span>
+          {(live || p.views > 0) && <span data-testid={`admin-post-views-${p.id}`} className="font-semibold text-[#111111]">Opened by {p.views} visitor{p.views === 1 ? "" : "s"}</span>}
         </div>
       </div>
       <div className="flex flex-wrap gap-2">

@@ -292,7 +292,8 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
     @router.get("/admin/blog")
     async def admin_list(_: dict = Depends(require_admin)):
         posts = await db.posts.find(LIVE, {"_id": 0}).sort("created_at", -1).to_list(500)
-        return {"posts": [Post(**p).model_dump() for p in posts], "settings": await settings()}
+        views = {v["_id"]: v["n"] async for v in db.blog_views.aggregate([{"$group": {"_id": "$post_id", "n": {"$sum": 1}}}])}
+        return {"posts": [{**Post(**p).model_dump(), "views": views.get(p["id"], 0)} for p in posts], "settings": await settings()}
 
     @router.post("/admin/blog", response_model=Post, status_code=201)
     async def admin_create(data: PostIn, _: dict = Depends(require_admin)):

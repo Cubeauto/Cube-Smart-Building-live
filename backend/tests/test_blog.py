@@ -102,3 +102,8 @@ def test_view_counted_once_per_visitor(c):
     if posts:
         for _ in range(2):
             assert c.post(f"/api/blog/{posts[0]['id']}/view", json={"visitor": "TEST-visitor-1"}).status_code == 204
+
+
+def test_admin_list_has_view_counts(c):
+    posts = c.get("/api/admin/blog").json()["posts"]
+    assert all(isinstance(p["views"], int) and p["views"] >= 0 for p in posts)
