@@ -70,7 +70,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(level
 logger = logging.getLogger(__name__)
 
 STATUSES = ["new", "contacted", "quoted", "won", "closed"]
-Kind = Literal["quote", "build", "booking"]
+Kind = Literal["quote", "build", "booking", "chat"]
 
 
 class EnquiryIn(BaseModel):
@@ -94,6 +94,8 @@ class EnquiryIn(BaseModel):
 
 class Enquiry(EnquiryIn):
     model_config = ConfigDict(extra="ignore")
+    email: str = ""  # chat call-back requests may have a phone number only
+    chat_session: str = ""
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     status: str = "new"
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
@@ -158,7 +160,7 @@ async def require_admin(user: dict = Depends(require_user)) -> dict:
     return user
 
 
-KIND_LABEL = {"quote": "Quote request", "build": "Home package build", "booking": "Consultation booking"}
+KIND_LABEL = {"quote": "Quote request", "build": "Home package build", "booking": "Consultation booking", "chat": "Chat call-back request"}
 
 
 def _alert_html(e: Enquiry) -> str:
@@ -190,6 +192,7 @@ async def send_alert(e: Enquiry) -> None:
 
 
 CUSTOMER_INTRO = {
+    "chat": "Thanks for chatting with us and leaving your details. Our team will contact you during office hours.",
     "build": "Thanks for building your Cube package. Here's a summary of the home and smart systems you chose. Our team will prepare a written quote and contact you within one business day.",
     "quote": "Thanks for your enquiry. Here's a copy of what you sent us. Our team will contact you within one business day.",
     "booking": "Thanks for booking a consultation. Here are the details you requested. We'll contact you to confirm the time.",
@@ -225,6 +228,8 @@ def _customer_html(e: Enquiry) -> str:
 
 
 async def send_customer_confirmation(e: Enquiry) -> None:
+    if not e.email:
+        return
     try:
         await send_email(to=[e.email], subject=f"Your {KIND_LABEL[e.kind].lower()} with {EMAIL_FROM_NAME}",
                          html=_customer_html(e), idempotency_key=f"enquiry-customer-{e.id}")
@@ -253,7 +258,7 @@ async def me(user: dict = Depends(require_user)):
 
 @api_router.get("/admin/enquiries", response_model=List[Enquiry])
 async def list_enquiries(kind: Optional[Kind] = None, status: Optional[str] = None, _: dict = Depends(require_admin)):
-    q = {}
+    q = {"archived": {"$ne": True}}
     if kind:
         q["kind"] = kind
     if status in STATUSES:
@@ -285,7 +290,17 @@ async def notify_admins(subject: str, html: str) -> None:
 
 
 app.include_router(build_blog_router(db, require_admin, notify_admins))
-app.include_router(build_chat_router(db))
+
+
+async def save_chat_lead(fields: dict, background: BackgroundTasks) -> str:
+    enquiry = Enquiry(kind="chat", **fields)
+    await db.enquiries.insert_one(enquiry.model_dump())
+    background.add_task(send_alert, enquiry)
+    background.add_task(send_customer_confirmation, enquiry)
+    return enquiry.id
+
+
+app.include_router(build_chat_router(db, require_admin, rate_limit, save_chat_lead))
 app.include_router(clerk_router)
 
 app.add_middleware(

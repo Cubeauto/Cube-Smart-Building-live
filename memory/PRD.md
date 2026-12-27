@@ -185,3 +185,6 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - City guides (Sydney, Melbourne, Brisbane, Perth, Adelaide, Gold Coast, Hobart, Darwin) at /guides/:id, listed on /guides, sitemap, llms.txt.
 - Home page FAQ (8 questions, FAQPage JSON-LD), footer FAQ link.
 - Networking page rewritten around UniFi WiFi 6.
+
+- Admin Chats tab (transcripts, GET /api/admin/chats). Chat "Request a call back" form -> POST /api/chat/lead -> enquiry kind "chat" (email optional) + alert email. Enquiries/chats with archived:true are hidden in admin (used by tests).
+- Weekly blog stays draft-for-approval (user confirmed). Blog AI prompt updated with brand names, Australia-wide phrasing and 6 more topics.

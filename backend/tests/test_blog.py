@@ -59,3 +59,26 @@ def test_cron_needs_secret_and_respects_pause(c):
         assert c.post("/api/cron/blog-draft", json={"event": "schedule.triggered"}, headers=auth).json() == {"status": "duplicate"}
     finally:
         c.put("/api/admin/blog/settings", json={"auto_enabled": before})
+
+
+def test_chat_lead_becomes_enquiry_and_shows_in_admin(c, monkeypatch):
+    async def no_email(_):
+        return None
+    monkeypatch.setattr(server, "send_alert", no_email)  # never email the real inbox from tests
+    monkeypatch.setattr(server, "send_customer_confirmation", no_email)
+    db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    sid = f"TEST_{uuid.uuid4()}"
+    db.chat_messages.insert_many([
+        {"id": str(uuid.uuid4()), "session_id": sid, "role": "user", "content": "TEST_ question about solar", "at": "2026-01-01T00:00:00"},
+        {"id": str(uuid.uuid4()), "session_id": sid, "role": "assistant", "content": "TEST_ answer", "at": "2026-01-01T00:00:00z"},
+    ])
+    assert c.post("/api/chat/lead", json={"session_id": sid, "name": "T", "phone": "0400000000"}).status_code == 422
+    assert c.post("/api/chat/lead", json={"session_id": sid, "name": "TEST_ Lead", "phone": "0400 000 000"}).status_code == 201
+    lead = next(e for e in c.get("/api/admin/enquiries?kind=chat").json() if e["chat_session"] == sid)
+    assert lead["email"] == "" and "TEST_ question about solar" in lead["message"]
+    chat = next(x for x in c.get("/api/admin/chats").json() if x["session_id"] == sid)
+    assert [m["role"] for m in chat["messages"]] == ["user", "assistant"] and chat["lead"]["name"] == "TEST_ Lead"
+    # Soft delete only: archived records are hidden from the admin lists.
+    db.enquiries.update_many({"chat_session": sid}, {"$set": {"archived": True, "status": "closed"}})
+    db.chat_messages.update_many({"session_id": sid}, {"$set": {"archived": True}})
+    assert all(x["session_id"] != sid for x in c.get("/api/admin/chats").json())

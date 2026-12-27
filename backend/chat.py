@@ -7,8 +7,10 @@ from collections import defaultdict, deque
 from datetime import datetime, timezone
 
 from emergentintegrations.llm.chat import LlmChat, StreamDone, TextDelta, UserMessage
-from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel, Field
+from typing import Callable, Optional
+
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
+from pydantic import BaseModel, EmailStr, Field
 
 logger = logging.getLogger(__name__)
 
@@ -30,12 +32,20 @@ Rules:
 - Do not invent prices, quotes, savings, rebates, warranties, licence numbers, stock, appointment times, customer names or project details. If you do not know, say so and offer the phone number or enquiry form.
 - You cannot book, quote or take payment. For a quote or site-specific advice, ask the visitor to use the enquiry form or call during office hours; outside office hours suggest the enquiry form so the team can reply the next business day.
 - Rules, approvals and rebates differ between states; tell the visitor to check what applies locally.
+- If the visitor wants a call back or a quote, tell them they can press "Request a call back" under this chat to leave their name and phone number.
 - Never ask for passwords, card details or other sensitive information."""
 
 
 class ChatIn(BaseModel):
     session_id: str = Field(min_length=8, max_length=64)
     message: str = Field(min_length=1, max_length=600)
+
+
+class LeadIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=64)
+    name: str = Field(min_length=2, max_length=120)
+    phone: str = Field(min_length=6, max_length=30, pattern=r"^[0-9+() -]+$")
+    email: Optional[EmailStr] = None
 
 
 _hits: dict[str, deque] = defaultdict(deque)
@@ -51,7 +61,7 @@ def _limit(request: Request) -> None:
     q.append(now)
 
 
-def build_router(db) -> APIRouter:
+def build_router(db, require_admin: Callable, lead_limit: Callable, save_lead: Callable) -> APIRouter:
     router = APIRouter(prefix="/api")
 
     @router.post("/chat")
@@ -81,5 +91,28 @@ def build_router(db) -> APIRouter:
             {"id": str(uuid.uuid4()), "session_id": data.session_id, "role": "assistant", "content": reply, "at": now.isoformat() + "z"},
         ])
         return {"reply": reply, "ended": False}
+
+    @router.post("/chat/lead", status_code=201)
+    async def chat_lead(data: LeadIn, background: BackgroundTasks, _: None = Depends(lead_limit)):
+        """The visitor asks for a call back: saved as an enquiry with what they asked in the chat."""
+        asked = [m["content"] async for m in db.chat_messages.find({"session_id": data.session_id, "role": "user"}, {"_id": 0, "content": 1}).sort("at", 1).limit(MAX_TURNS)]
+        message = ("Call back requested from the website chat.\n\nThe visitor asked:\n" + "\n".join(f"- {q}" for q in asked))[:3000] if asked else "Call back requested from the website chat."
+        lead_id = await save_lead({"name": data.name.strip(), "phone": data.phone.strip(), "email": str(data.email or ""),
+                                   "message": message, "contact_method": "Phone", "chat_session": data.session_id}, background)
+        return {"id": lead_id, "status": "received"}
+
+    @router.get("/admin/chats")
+    async def admin_chats(_: dict = Depends(require_admin)):
+        sessions = await db.chat_messages.aggregate([
+            {"$match": {"archived": {"$ne": True}}},
+            {"$sort": {"at": 1}},
+            {"$group": {"_id": "$session_id", "started_at": {"$first": "$at"}, "last_at": {"$last": "$at"},
+                        "messages": {"$push": {"role": "$role", "content": "$content", "at": "$at"}}}},
+            {"$sort": {"last_at": -1}}, {"$limit": 200},
+        ]).to_list(200)
+        leads = {e["chat_session"]: e async for e in db.enquiries.find(
+            {"chat_session": {"$in": [s["_id"] for s in sessions]}}, {"_id": 0, "chat_session": 1, "name": 1, "phone": 1})}
+        return [{"session_id": s["_id"], "started_at": s["started_at"], "last_at": s["last_at"].rstrip("z"), "messages": s["messages"],
+                 "lead": ({"name": leads[s["_id"]]["name"], "phone": leads[s["_id"]]["phone"]} if s["_id"] in leads else None)} for s in sessions]
 
     return router

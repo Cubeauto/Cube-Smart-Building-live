@@ -19,8 +19,9 @@ export const ChatWidget = () => {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [ended, setEnded] = useState(false);
+  const [lead, setLead] = useState({ step: "idle", name: "", phone: "", email: "" });
   const endRef = useRef(null);
-  useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [items, busy, open]);
+  useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [items, busy, open, lead.step]);
   if (/^\/(admin|sign-in|sign-up)/.test(pathname)) return null;
 
   const send = async (e) => {
@@ -40,6 +41,21 @@ export const ChatWidget = () => {
     } finally { setBusy(false); }
   };
 
+  const sendLead = async (e) => {
+    e.preventDefault();
+    setLead((l) => ({ ...l, step: "sending" }));
+    try {
+      await axios.post(`${API}/chat/lead`, { session_id: sessionId(), name: lead.name.trim(), phone: lead.phone.trim(), email: lead.email.trim() || null });
+      setItems((m) => [...m, { role: "assistant", content: `Thanks ${lead.name.trim().split(/\s+/)[0]}. Your details have been sent to the Cube team, who will call you on ${lead.phone.trim()} during office hours (${CONTACT.hours}).` }]);
+      setLead((l) => ({ ...l, step: "done" }));
+    } catch (err) {
+      const detail = err?.response?.data?.detail;
+      setItems((m) => [...m, { role: "assistant", content: typeof detail === "string" ? detail : "Sorry, that didn't go through. Please check your name, phone number and email, then try again." }]);
+      setLead((l) => ({ ...l, step: "form" }));
+    }
+  };
+  const field = "w-full border border-[#DADADA] px-3 py-2 text-sm text-[#111111] outline-none focus:border-[#F26A1B]";
+
   return (
     <div className="fixed bottom-5 right-5 z-[900] flex flex-col items-end gap-3" data-testid="chat-widget">
       {open && (
@@ -56,6 +72,18 @@ export const ChatWidget = () => {
               <p key={i} data-testid={`chat-message-${m.role}`} className={`max-w-[85%] whitespace-pre-wrap px-3.5 py-2.5 text-sm leading-relaxed ${m.role === "user" ? "ml-auto bg-[#F26A1B] text-[#111111]" : "border border-[#EDEDED] bg-white text-[#111111]"}`}>{m.content}</p>
             ))}
             {busy && <p data-testid="chat-typing" className="flex w-fit items-center gap-2 border border-[#EDEDED] bg-white px-3.5 py-2.5 text-sm text-[#5F6368]"><Loader2 className="h-4 w-4 animate-spin" /> Typing…</p>}
+            {(lead.step === "form" || lead.step === "sending") && (
+              <form onSubmit={sendLead} data-testid="chat-lead-form" className="space-y-2 border border-[#F26A1B] bg-white p-3">
+                <p className="text-sm font-semibold text-[#111111]">Request a call back</p>
+                <input data-testid="chat-lead-name" required minLength={2} maxLength={120} autoComplete="name" placeholder="Your name" aria-label="Your name" value={lead.name} onChange={(e) => setLead((l) => ({ ...l, name: e.target.value }))} className={field} />
+                <input data-testid="chat-lead-phone" required type="tel" minLength={6} maxLength={30} pattern="[0-9+() \-]+" autoComplete="tel" placeholder="Phone number" aria-label="Phone number" value={lead.phone} onChange={(e) => setLead((l) => ({ ...l, phone: e.target.value }))} className={field} />
+                <input data-testid="chat-lead-email" type="email" maxLength={120} autoComplete="email" placeholder="Email (optional)" aria-label="Email, optional" value={lead.email} onChange={(e) => setLead((l) => ({ ...l, email: e.target.value }))} className={field} />
+                <div className="flex gap-2">
+                  <button type="submit" data-testid="chat-lead-submit" disabled={lead.step === "sending"} className="flex-1 bg-[#F26A1B] px-3 py-2 text-sm font-semibold text-[#111111] disabled:opacity-60">{lead.step === "sending" ? "Sending…" : "Send to the team"}</button>
+                  <button type="button" data-testid="chat-lead-cancel" onClick={() => setLead((l) => ({ ...l, step: "idle" }))} className="border border-[#DADADA] px-3 py-2 text-sm text-[#5F6368]">Cancel</button>
+                </div>
+              </form>
+            )}
             <span ref={endRef} />
           </div>
           <form onSubmit={send} className="flex gap-2 border-t border-[#EDEDED] p-3">
@@ -63,7 +91,8 @@ export const ChatWidget = () => {
               className="min-w-0 flex-1 border border-[#DADADA] px-3 py-2 text-sm text-[#111111] outline-none focus:border-[#F26A1B]" />
             <button type="submit" data-testid="chat-send-button" disabled={busy || ended || !text.trim()} aria-label="Send" className="bg-[#F26A1B] px-3 text-[#111111] disabled:opacity-50"><Send className="h-4 w-4" /></button>
           </form>
-          <p className="px-3 pb-3 text-[11px] text-[#5F6368]">AI answers can be wrong. For quotes, call {CONTACT.phone} or use the enquiry form.</p>
+          {lead.step === "idle" && <button type="button" data-testid="chat-lead-open" onClick={() => setLead((l) => ({ ...l, step: "form" }))} className="mx-3 mb-2 border border-[#F26A1B] px-3 py-2 text-sm font-semibold text-[#111111] hover:bg-[#F26A1B]/10">Request a call back</button>}
+          <p className="px-3 pb-3 text-[11px] text-[#5F6368]">AI answers can be wrong. Chats are saved so the Cube team can review them.</p>
         </div>
       )}
       <button type="button" data-testid="chat-toggle-button" aria-expanded={open} onClick={() => setOpen((o) => !o)}

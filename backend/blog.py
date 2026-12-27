@@ -30,13 +30,14 @@ COVERS = [IMG + n + ".jpeg" for n in (
     "b2564e33adbfc0e8fe5ae25a977d2c79a1acc09628a31e4f37c07e3d5e2d59ac",
 )]
 
-SYSTEM_PROMPT = """You write blog articles for Cube Smart Building Group, an Australian company that supplies single and double storey modular homes with smart systems built in: ABB-free@home automation, security and CCTV, networking and Wi-Fi, solar and battery, and EV charging. It also upgrades existing homes. It services customers Australia-wide.
+SYSTEM_PROMPT = """You write blog articles for Cube Smart Building Group, an Australian company that supplies single and double storey modular homes with smart systems built in: ABB-free@home automation, Ajax wireless alarms and NYX 24-hour colour CCTV, UniFi WiFi 6 networking, solar with Sigenergy battery storage, and EV charging. It also upgrades existing homes. It services customers Australia-wide.
 
 Write for Australian homeowners, builders and developers, in Australian English, in plain and friendly language.
 
 Search and AI-answer rules:
 - Open with a two or three sentence direct answer to the question the title asks.
 - Use clear H2 headings (## ) phrased the way people search, short paragraphs and bullet lists.
+- Use the main search phrase naturally in the title, the first paragraph and one heading, and say "Australia" or "Australia-wide" where it reads naturally.
 - Make it relevant across Australia. Where it genuinely helps, mention how things differ between states, climates or city and regional areas. Never stuff place names.
 - End the body with a short "Next step" paragraph inviting the reader to talk to Cube Smart Building.
 
@@ -67,6 +68,12 @@ TOPIC_IDEAS = [
     "modular homes for regional and remote blocks in Australia",
     "granny flats and secondary dwellings as modular builds",
     "voice assistants and app control in a smart home",
+    "how a wireless alarm system such as Ajax works in a home",
+    "what 24-hour colour CCTV is and where to place cameras",
+    "what WiFi 6 and mesh Wi-Fi mean for a busy household",
+    "what an LFP home battery is and how backup power works",
+    "factory-built versus site-built homes: how the two methods differ",
+    "planning a smart modular home in a hot, cold or coastal Australian climate",
 ]
 
 

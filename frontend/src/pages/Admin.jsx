@@ -2,16 +2,17 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Navigate, Link } from "react-router-dom";
 import axios from "axios";
 import { Show, UserButton, useAuth, SignOutButton } from "@clerk/react";
-import { Download, RefreshCw, Loader2, Mail } from "lucide-react";
+import { Download, RefreshCw, Loader2, Mail, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { API } from "../lib/api";
 import { Logo } from "../components/site/Logo";
 import { ProjectsAdmin } from "../components/admin/ProjectsAdmin";
+import { ChatsAdmin } from "../components/admin/ChatsAdmin";
 import { BlogAdmin } from "../components/admin/BlogAdmin";
 
 const STATUSES = ["new", "contacted", "quoted", "won", "closed"];
-const KINDS = [["", "All"], ["build", "Package builds"], ["quote", "Quotes"], ["booking", "Bookings"]];
-const KIND_LABEL = { build: "Package", quote: "Quote", booking: "Booking" };
+const KINDS = [["", "All"], ["build", "Package builds"], ["quote", "Quotes"], ["booking", "Bookings"], ["chat", "Chat call-backs"]];
+const KIND_LABEL = { build: "Package", quote: "Quote", booking: "Booking", chat: "Chat call-back" };
 const COLS = ["created_at", "kind", "status", "source_project", "name", "email", "phone", "location", "home_model", "facade", "automation", "addons", "preferred_date", "preferred_time", "contact_method", "message"];
 
 const toCsv = (rows) => {
@@ -57,7 +58,8 @@ const Row = ({ e, onStatus }) => (
     </div>
     <div className="mt-4"><Detail e={e} /></div>
     <div className="mt-5 flex flex-wrap gap-2">
-      <a href={replyHref(e)} data-testid={`admin-enquiry-reply-${e.id}`} className="btn-primary !px-4"><Mail className="h-4 w-4" /> Reply by email</a>
+      {e.email && <a href={replyHref(e)} data-testid={`admin-enquiry-reply-${e.id}`} className="btn-primary !px-4"><Mail className="h-4 w-4" /> Reply by email</a>}
+      {e.kind === "chat" && <a href={`tel:${e.phone.replace(/[^+\d]/g, "")}`} data-testid={`admin-enquiry-call-${e.id}`} className="btn-primary !px-4"><Phone className="h-4 w-4" /> Call {e.phone}</a>}
     </div>
   </li>
 );
@@ -113,12 +115,13 @@ const Dashboard = () => {
   const count = (k) => state.items.filter((i) => i.kind === k).length;
   const tabs = (
     <div className="mb-8 inline-flex rounded-full border border-[#EDEDED] bg-white p-1">
-      {[["enquiries", "Enquiries"], ["projects", "Portfolio projects"], ["blog", "Blog"]].map(([id, l]) => (
+      {[["enquiries", "Enquiries"], ["projects", "Portfolio projects"], ["blog", "Blog"], ["chats", "Chats"]].map(([id, l]) => (
         <button key={id} data-testid={`admin-tab-${id}`} onClick={() => setTab(id)}
           className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${tab === id ? "bg-[#F26A1B] text-[#111111]" : "text-[#5F6368] hover:text-[#111111]"}`}>{l}</button>
       ))}
     </div>
   );
+  if (tab === "chats") return <div>{tabs}<ChatsAdmin headers={headers} /></div>;
   if (tab === "blog") return <div>{tabs}<BlogAdmin headers={headers} /></div>;
   if (tab === "projects") return <div>{tabs}<ProjectsAdmin headers={headers} /></div>;
   return (
