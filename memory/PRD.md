@@ -171,3 +171,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Automation service page: ABB "Everything connected in one app" block (AbbIntro, shared with home page) under the video header.
 
 - Service pages: tab selector removed from banners. Security page: user banner image (Ajax + NYX), content rewritten for Ajax wireless alarm and NYX 24-hour colour CCTV / PTZ, custom SEO title/description, llms.txt line.
+
+- Networking page: user banner image (UniFi WiFi 6), full width under header. Page copy not yet rewritten for UniFi.

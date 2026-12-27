@@ -46,7 +46,9 @@ export const SERVICES = [
     ],
   },
   {
-    id: "networking", name: "Networking", icon: Wifi, short: "Data cabling and strong Wi-Fi in every room",
+    id: "networking", name: "Networking",
+    banner: "https://customer-assets-v7afamib.emergentagent.net/job_cubesmart-modular--8y1kmw41/artifacts/838f3ff11c4aa0cb_Gemini_Generated_Image_f5a35eb86c573934.webp",
+    bannerAlt: "UniFi WiFi 6 networking: ceiling access point, network switch and gateway, with high-speed WiFi 6, mesh coverage, security and app control", icon: Wifi, short: "Data cabling and strong Wi-Fi in every room",
     title: "Home networking", accent: "behind every smart system.",
     intro: "Data cabling, a tidy network rack and well-placed Wi-Fi access points, so streaming, working from home and every smart device has a reliable connection.",
     features: [
