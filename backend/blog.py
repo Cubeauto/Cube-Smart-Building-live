@@ -17,6 +17,11 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, ConfigDict, Field
 from pymongo.errors import DuplicateKeyError
 
+try:
+    from backend.cron_auth import accept_cron
+except ImportError:
+    from cron_auth import accept_cron
+
 logger = logging.getLogger(__name__)
 
 IMG = "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/"
@@ -116,7 +121,8 @@ class GenerateIn(BaseModel):
 
 
 class SettingsIn(BaseModel):
-    auto_enabled: bool
+    auto_enabled: Optional[bool] = None
+    auto_publish: Optional[bool] = None
 
 
 GUIDE_IDS = ("new-south-wales", "victoria", "queensland", "western-australia", "south-australia", "tasmania",
@@ -160,7 +166,7 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
     async def settings() -> dict:
         doc = await db.blog_settings.find_one({"id": "blog"}, {"_id": 0}) or {}
         stale = (datetime.now(timezone.utc) - timedelta(minutes=STALE_MINUTES)).isoformat()
-        return {"auto_enabled": doc.get("auto_enabled", True), "generating": bool(doc.get("generating")) and doc.get("started_at", "") >= stale,
+        return {"auto_enabled": doc.get("auto_enabled", True), "auto_publish": doc.get("auto_publish", False), "generating": bool(doc.get("generating")) and doc.get("started_at", "") >= stale,
                 "last_error": doc.get("last_error", ""), "last_run_at": doc.get("last_run_at", "")}
 
     async def set_settings(**fields) -> None:
@@ -172,7 +178,7 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
             slug, n = f"{base}-{n}", n + 1
         return slug
 
-    async def write_draft(topic: str) -> None:
+    async def write_draft(topic: str, weekly: bool = False) -> None:
         """Runs in the background: asks the model for one article and saves it as a draft."""
         try:
             titles = [p["title"] async for p in db.posts.find(LIVE, {"_id": 0, "title": 1}).sort("created_at", -1).limit(60)]
@@ -186,8 +192,16 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
                         meta_title=data.get("meta_title", "")[:80], meta_description=data.get("meta_description", "")[:200],
                         keywords=[str(k)[:60] for k in data.get("keywords", [])][:12],
                         faq=[Faq(q=str(f["q"])[:200], a=str(f["a"])[:800]) for f in data.get("faq", [])][:8])
+            # Only the weekly article can go live on its own, only when the admin switched that on, and never if it came back thin.
+            live = weekly and (await settings())["auto_publish"] and len(post.body) >= 1500
+            if live:
+                post.status, post.published_at = "published", _now()
             await db.posts.insert_one(post.model_dump())
             await set_settings(generating=False, last_error="", last_run_at=_now())
+            if live:
+                await notify("New blog article published", f"<p>This week's article was published automatically:</p><p><strong>{escape(post.title)}</strong></p>"
+                             "<p>You can read, edit or hide it from the Blog tab on your website's admin page.</p>")
+                return
             await notify("New blog draft ready to review", f"<p>A new blog draft is waiting for your approval:</p><p><strong>{escape(post.title)}</strong></p>"
                          "<p>Open the Blog tab on your website's admin page to read, edit and publish it. It is not visible to visitors until you publish.</p>")
         except Exception as exc:
@@ -195,7 +209,7 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
             message = "Your AI balance has run out. Top up the Universal Key in your Emergent profile." if "budget" in str(exc).lower() else "The article could not be written. Please try again."
             await set_settings(generating=False, last_error=message, last_run_at=_now())
 
-    async def start_draft(background: BackgroundTasks, topic: str = "") -> bool:
+    async def start_draft(background: BackgroundTasks, topic: str = "", weekly: bool = False) -> bool:
         # One article at a time. The claim is a single atomic upsert, so two requests cannot both start.
         # A claim older than STALE_MINUTES is treated as abandoned (restart or stalled call) and can be retaken.
         stale = (datetime.now(timezone.utc) - timedelta(minutes=STALE_MINUTES)).isoformat()
@@ -204,7 +218,7 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
             await db.blog_settings.update_one({"id": "blog", **free}, {"$set": {"generating": True, "last_error": "", "started_at": _now()}}, upsert=True)
         except DuplicateKeyError:
             return False
-        background.add_task(write_draft, topic)
+        background.add_task(write_draft, topic, weekly)
         return True
 
     @router.get("/blog", response_model=List[PostCard])
@@ -268,7 +282,9 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
 
     @router.put("/admin/blog/settings")
     async def admin_settings(data: SettingsIn, _: dict = Depends(require_admin)):
-        await set_settings(auto_enabled=data.auto_enabled)
+        changes = data.model_dump(exclude_none=True)
+        if changes:
+            await set_settings(**changes)
         return await settings()
 
     @router.post("/admin/blog/generate", status_code=202)
@@ -302,22 +318,10 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
     async def cron_blog_draft(request: Request, background: BackgroundTasks, authorization: Optional[str] = Header(default=None),
                               x_webhook_id: Optional[str] = Header(default=None)):
         # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
-        secret = os.environ.get("WEBHOOK_CRON_SECRET", "")
-        scheme, _, token = (authorization or "").partition(" ")
-        if not secret or scheme.lower() != "bearer" or not hmac.compare_digest(token.encode(), secret.encode()):
-            raise HTTPException(401, "Unauthorized")
-        try:
-            envelope = await request.json()
-        except Exception:
-            raise HTTPException(400, "Invalid body")
-        if not isinstance(envelope, dict):
-            raise HTTPException(400, "Invalid body")
-        run_id = x_webhook_id or envelope.get("run_id") or str(uuid.uuid4())
-        first = await db.cron_runs.update_one({"run_id": run_id}, {"$setOnInsert": {"run_id": run_id, "at": _now()}}, upsert=True)
-        if first.upserted_id is None:
+        if not await accept_cron(db, request, authorization, x_webhook_id):
             return {"status": "duplicate"}
         if not (await settings())["auto_enabled"]:
             return {"status": "paused"}
-        return {"status": "writing" if await start_draft(background) else "busy"}
+        return {"status": "writing" if await start_draft(background, weekly=True) else "busy"}
 
     return router

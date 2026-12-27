@@ -82,3 +82,14 @@ def test_chat_lead_becomes_enquiry_and_shows_in_admin(c, monkeypatch):
     db.enquiries.update_many({"chat_session": sid}, {"$set": {"archived": True, "status": "closed"}})
     db.chat_messages.update_many({"session_id": sid}, {"$set": {"archived": True}})
     assert all(x["session_id"] != sid for x in c.get("/api/admin/chats").json())
+
+
+def test_auto_publish_switch_and_chat_summary_cron(c):
+    before = c.get("/api/admin/blog").json()["settings"]
+    assert before["auto_publish"] in (True, False)
+    try:
+        on = c.put("/api/admin/blog/settings", json={"auto_publish": True}).json()
+        assert on["auto_publish"] is True and on["auto_enabled"] == before["auto_enabled"]
+    finally:
+        c.put("/api/admin/blog/settings", json={"auto_publish": before["auto_publish"]})
+    assert c.post("/api/cron/chat-summary", json={}).status_code == 401

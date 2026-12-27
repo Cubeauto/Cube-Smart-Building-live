@@ -116,6 +116,7 @@ export const BlogAdmin = ({ headers }) => {
   };
   const generate = () => call((h) => axios.post(`${API}/admin/blog/generate`, { topic }, h), "Writing a draft. This takes about a minute.", "Could not start writing").then(() => setTopic(""));
   const toggleAuto = () => call((h) => axios.put(`${API}/admin/blog/settings`, { auto_enabled: !data.settings.auto_enabled }, h), null, "Could not change the setting");
+  const togglePublish = () => call((h) => axios.put(`${API}/admin/blog/settings`, { auto_publish: !data.settings.auto_publish }, h), data.settings.auto_publish ? "Auto-publish turned off" : "Auto-publish turned on", "Could not change the setting");
   const toggle = (p) => call((h) => axios.post(`${API}/admin/blog/${p.id}/${p.status === "published" ? "unpublish" : "publish"}`, {}, h), p.status === "published" ? "Article hidden" : "Article is now live", "Could not update the article");
   const remove = () => call((h) => axios.delete(`${API}/admin/blog/${removing.id}`, h), "Article removed", "Could not remove the article").finally(() => setRemoving(null));
 
@@ -128,11 +129,20 @@ export const BlogAdmin = ({ headers }) => {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-xl">
             <p className="font-display text-xl font-bold">Weekly AI drafts</p>
-            <p className="mt-1 text-sm text-[#5F6368]">Every Monday at 9 am Sydney time a new article is written and saved here as a draft. Nothing goes live until you press Publish. You get an email when a draft is ready.</p>
+            <p className="mt-1 text-sm text-[#5F6368]">Every Monday at 9 am Sydney time a new article is written and saved here. You get an email each time.</p>
           </div>
           <label className="flex items-center gap-3 text-sm font-medium">
             <input data-testid="blog-auto-toggle" type="checkbox" checked={Boolean(settings.auto_enabled)} onChange={toggleAuto} className="h-5 w-5 accent-[#F26A1B]" />
-            {settings.auto_enabled ? "Weekly drafts are on" : "Weekly drafts are paused"}
+            {settings.auto_enabled ? "Weekly articles are on" : "Weekly articles are paused"}
+          </label>
+        </div>
+        <div className="mt-4 flex flex-wrap items-start justify-between gap-4 border-t border-[#EDEDED] pt-4">
+          <p className="max-w-xl text-sm text-[#5F6368]">{settings.auto_publish
+            ? "Auto-publish is on: each Monday's article goes live on the website without waiting for you. You get an email when it is published and can edit or hide it here."
+            : "Auto-publish is off: nothing goes live until you press Publish."}</p>
+          <label className="flex items-center gap-3 text-sm font-medium">
+            <input data-testid="blog-auto-publish-toggle" type="checkbox" checked={Boolean(settings.auto_publish)} onChange={togglePublish} className="h-5 w-5 accent-[#F26A1B]" />
+            Publish weekly articles automatically
           </label>
         </div>
         <div className="mt-5 flex flex-wrap gap-3">

@@ -4,15 +4,23 @@ import os
 import time
 import uuid
 from collections import defaultdict, deque
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from emergentintegrations.llm.chat import LlmChat, StreamDone, TextDelta, UserMessage
+from html import escape
 from typing import Callable, Optional
+from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Request
 from pydantic import BaseModel, EmailStr, Field
 
+try:
+    from backend.cron_auth import accept_cron
+except ImportError:
+    from cron_auth import accept_cron
+
 logger = logging.getLogger(__name__)
+SYDNEY = ZoneInfo("Australia/Sydney")
 
 MAX_TURNS = 20
 SYSTEM_PROMPT = """You are the website chat assistant for Cube Smart Building Group Pty Ltd, an Australian company. You are an AI assistant, not a person; say so if asked. Answer in Australian English, in a friendly, plain way, in 2 to 5 short sentences. No markdown headings.
@@ -61,7 +69,7 @@ def _limit(request: Request) -> None:
     q.append(now)
 
 
-def build_router(db, require_admin: Callable, lead_limit: Callable, save_lead: Callable) -> APIRouter:
+def build_router(db, require_admin: Callable, lead_limit: Callable, save_lead: Callable, notify: Callable) -> APIRouter:
     router = APIRouter(prefix="/api")
 
     @router.post("/chat")
@@ -114,5 +122,35 @@ def build_router(db, require_admin: Callable, lead_limit: Callable, save_lead: C
             {"chat_session": {"$in": [s["_id"] for s in sessions]}}, {"_id": 0, "chat_session": 1, "name": 1, "phone": 1})}
         return [{"session_id": s["_id"], "started_at": s["started_at"], "last_at": s["last_at"].rstrip("z"), "messages": s["messages"],
                  "lead": ({"name": leads[s["_id"]]["name"], "phone": leads[s["_id"]]["phone"]} if s["_id"] in leads else None)} for s in sessions]
+
+    async def send_summary() -> None:
+        """Emails the admin yesterday's chat questions (Sydney time). Nothing is sent on a day with no chats."""
+        today = datetime.now(SYDNEY).replace(hour=0, minute=0, second=0, microsecond=0)
+        start, end = (today - timedelta(days=1)).astimezone(timezone.utc).isoformat(), today.astimezone(timezone.utc).isoformat()
+        chats: dict[str, list[str]] = {}
+        async for m in db.chat_messages.find({"role": "user", "archived": {"$ne": True}, "at": {"$gte": start, "$lt": end}}, {"_id": 0, "session_id": 1, "content": 1}).sort("at", 1):
+            chats.setdefault(m["session_id"], []).append(m["content"])
+        if not chats:
+            return
+        leads = {e["chat_session"]: e async for e in db.enquiries.find({"chat_session": {"$in": list(chats)}}, {"_id": 0, "chat_session": 1, "name": 1, "phone": 1})}
+        blocks = []
+        for n, (sid, asked) in enumerate(chats.items(), 1):
+            lead = leads.get(sid)
+            who = f' (call back requested: {escape(lead["name"])}, {escape(lead["phone"])})' if lead else ""
+            blocks.append(f"<p><strong>Visitor {n}</strong>{who}</p><ul>" + "".join(f"<li>{escape(q)}</li>" for q in asked) + "</ul>")
+        day = (today - timedelta(days=1)).strftime("%A %d %B")
+        total = sum(len(a) for a in chats.values())
+        await notify(f"Website chat: {total} question{'s' if total != 1 else ''} on {day}",
+                     f"<p>Here is what visitors asked the website chat on {day}.</p>" + "".join(blocks)
+                     + "<p>Open the Chats tab on your website's admin page to read the full conversations and the AI's answers.</p>")
+
+    @router.post("/cron/chat-summary", status_code=202)
+    async def cron_chat_summary(request: Request, background: BackgroundTasks, authorization: Optional[str] = Header(default=None),
+                                x_webhook_id: Optional[str] = Header(default=None)):
+        # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+        if not await accept_cron(db, request, authorization, x_webhook_id):
+            return {"status": "duplicate"}
+        background.add_task(send_summary)
+        return {"status": "accepted"}
 
     return router

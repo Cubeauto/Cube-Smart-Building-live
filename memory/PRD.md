@@ -188,3 +188,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 
 - Admin Chats tab (transcripts, GET /api/admin/chats). Chat "Request a call back" form -> POST /api/chat/lead -> enquiry kind "chat" (email optional) + alert email. Enquiries/chats with archived:true are hidden in admin (used by tests).
 - Weekly blog stays draft-for-approval (user confirmed). Blog AI prompt updated with brand names, Australia-wide phrasing and 6 more topics.
+
+- Blog tab: "Publish weekly articles automatically" switch (blog_settings.auto_publish, default off; only cron-written articles with a full body go live; admin emailed). Daily chat summary email: cron daily-chat-summary 8am Sydney -> POST /api/cron/chat-summary (yesterday questions, nothing sent if none). Shared cron check in backend/cron_auth.py.

@@ -7,3 +7,11 @@ crons:
     method: POST
     # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
     enabled: true
+  - name: daily-chat-summary
+    description: "Emails the admin each morning with what visitors asked the website chat the day before"
+    cron: "0 8 * * *"
+    timezone: "Australia/Sydney"
+    endpoint: "{{BASE_URL}}/api/cron/chat-summary"
+    method: POST
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    enabled: true

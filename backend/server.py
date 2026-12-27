@@ -300,7 +300,7 @@ async def save_chat_lead(fields: dict, background: BackgroundTasks) -> str:
     return enquiry.id
 
 
-app.include_router(build_chat_router(db, require_admin, rate_limit, save_chat_lead))
+app.include_router(build_chat_router(db, require_admin, rate_limit, save_chat_lead, notify_admins))
 app.include_router(clerk_router)
 
 app.add_middleware(
