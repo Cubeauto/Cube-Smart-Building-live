@@ -279,7 +279,7 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
     async def sitemap(request: Request):
         proto = request.headers.get("x-forwarded-proto", request.url.scheme).split(",")[0].strip()
         base = f"{proto}://{request.headers.get('x-forwarded-host') or request.headers.get('host', '')}"
-        urls = [("/", ""), ("/portfolio", ""), ("/blog", ""), ("/guides", ""), ("/modular-homes", ""), ("/about", "")]
+        urls = [("/", ""), ("/portfolio", ""), ("/blog", ""), ("/guides", ""), ("/modular-homes", "")]
         urls += [(f"/guides/{g}", "") for g in GUIDE_IDS]
         urls += [(f"/services/{s}", "") for s in ("automation", "security", "networking", "energy")]
         urls += [(f"/homes/{h}", "") for h in ("monolith-60", "monolith-120", "apex-220", "apex-280")]

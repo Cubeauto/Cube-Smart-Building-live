@@ -29,6 +29,8 @@ export const ChatWidget = () => {
   const [busy, setBusy] = useState(false);
   const [ended, setEnded] = useState(false);
   const [topic, setTopic] = useState(null);
+  const [nudgeOff, setNudgeOff] = useState(() => sessionStorage.getItem("cube-chat-nudge") === "off");
+  const hideNudge = () => { sessionStorage.setItem("cube-chat-nudge", "off"); setNudgeOff(true); };
   useEffect(() => { setTopic(pageTopic(pathname)); }, [pathname]);
   const [lead, setLead] = useState({ step: "idle", name: "", phone: "", email: "" });
   const endRef = useRef(null);
@@ -123,7 +125,13 @@ export const ChatWidget = () => {
           <p className="px-3 pb-3 text-[11px] text-[#5F6368]">AI answers can be wrong. Chats are saved so the Cube team can review them.</p>
         </div>
       )}
-      <button type="button" data-testid="chat-toggle-button" aria-expanded={open} onClick={() => setOpen((o) => !o)}
+      {!open && !nudgeOff && items.length === 1 && pageTopic(pathname) && (
+        <div data-testid="chat-nudge" className="chat-nudge flex items-center gap-1 border border-[#EDEDED] bg-white py-1 pl-4 pr-1 text-sm font-medium text-[#111111] shadow-xl">
+          <button type="button" data-testid="chat-nudge-open" onClick={() => { hideNudge(); setOpen(true); }} className="py-1.5 text-left hover:text-[#B84A0B]">Questions about {pageTopic(pathname).name}?</button>
+          <button type="button" data-testid="chat-nudge-close" aria-label="Dismiss" onClick={hideNudge} className="p-1.5 text-[#5F6368] hover:text-[#111111]"><X className="h-4 w-4" /></button>
+        </div>
+      )}
+      <button type="button" data-testid="chat-toggle-button" aria-expanded={open} onClick={() => { hideNudge(); setOpen((o) => !o); }}
         className="flex items-center gap-2 rounded-full bg-[#F26A1B] px-5 py-3.5 text-sm font-semibold text-[#111111] shadow-xl transition-transform duration-300 hover:-translate-y-0.5">
         {open ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}<span>{open ? "Close" : "24hr chat"}</span>
       </button>

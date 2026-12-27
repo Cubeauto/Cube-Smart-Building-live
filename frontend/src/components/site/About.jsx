@@ -1,5 +1,4 @@
-import { Link } from "react-router-dom";
-import { ShieldCheck, BadgeCheck, FileCheck, Images, ArrowRight } from "lucide-react";
+import { ShieldCheck, BadgeCheck, FileCheck, Images } from "lucide-react";
 import { Reveal, Eyebrow } from "./Reveal";
 
 // Bracketed items are placeholders until the business supplies the real details.
@@ -17,7 +16,6 @@ export const About = () => (
         <Eyebrow light>Who we are</Eyebrow>
         <h2 className="font-display mt-6 text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl">One team, from first plan to smart home.</h2>
         <p className="mt-6 text-lg leading-relaxed text-[#5F6368]">Cube Smart Building is a team of licensed installers and smart-home specialists. We design, install and commission the automation, security, networking and energy systems in new modular homes, existing homes and builder projects.</p>
-        <Link to="/about" data-testid="about-story-link" className="btn-ghost mt-8 inline-flex">Read our story <ArrowRight className="h-4 w-4" /></Link>
       </Reveal>
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {TRUST.map(([Icon, title, detail]) => (

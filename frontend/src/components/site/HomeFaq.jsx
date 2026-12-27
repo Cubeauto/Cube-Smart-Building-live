@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Reveal, Eyebrow } from "./Reveal";
 
 export const HOME_FAQ = [
-  ["What does Cube Smart Building do?", "Cube Smart Building supplies modular homes and designs and installs the smart systems inside them: automation, security, networking and energy. The same systems can be added to a home you already live in.", "/about"],
+  ["What does Cube Smart Building do?", "Cube Smart Building supplies modular homes and designs and installs the smart systems inside them: automation, security, networking and energy. The same systems can be added to a home you already live in.", "/modular-homes"],
   ["How is a Cube modular home built?", "About 95% of the home is built in the factory and about 5% is finished on your block. A modular build takes around 5 months start to finish, compared with around 12 months for a typical site build.", "/modular-homes"],
   ["Which home automation system do you install?", "We install ABB-free@home, which brings lighting, climate, blinds, music and door access into one system controlled from wall panels, an app or your voice.", "/services/automation"],
   ["What home security do you install?", "We install Ajax wireless intrusion alarms and NYX 24-hour colour CCTV, including PTZ cameras, with video intercom, smart locks and alerts to your phone.", "/services/security"],
