@@ -173,3 +173,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Service pages: tab selector removed from banners. Security page: user banner image (Ajax + NYX), content rewritten for Ajax wireless alarm and NYX 24-hour colour CCTV / PTZ, custom SEO title/description, llms.txt line.
 
 - Networking page: user banner image (UniFi WiFi 6), full width under header. Page copy not yet rewritten for UniFi.
+
+- Energy page: user banner image (solar + Sigenergy battery), full width under header. Page copy not yet rewritten for Sigenergy.

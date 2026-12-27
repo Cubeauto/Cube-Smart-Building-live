@@ -67,7 +67,9 @@ export const SERVICES = [
     ],
   },
   {
-    id: "energy", name: "Energy", icon: Sun, short: "Solar, battery, monitoring and EV charging",
+    id: "energy", name: "Energy",
+    banner: "https://customer-assets-v7afamib.emergentagent.net/job_cubesmart-modular--8y1kmw41/artifacts/c22f34f248817b63_Gemini_Generated_Image_b1f1d036766f8a25.webp",
+    bannerAlt: "Solar and battery: rooftop solar panels and a Sigenergy home battery, with 48 kWh LFP capacity, backup power and mySigen app control", icon: Sun, short: "Solar, battery, monitoring and EV charging",
     title: "Home energy", accent: "you can see and manage.",
     intro: "Rooftop solar, battery storage, energy monitoring and EV charging designed as one system, so you can see what your home makes and uses.",
     features: [
