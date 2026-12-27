@@ -19,6 +19,9 @@ export const SERVICES = [
       ["Can automation be added to a home I already live in?", "Yes. ABB-free@home can be installed in an existing home as well as built into a new modular one. We look at your current wiring first and recommend the best approach."],
       ["Do I need my phone to turn on a light?", "No. Wall switches and panels work as normal. The app and voice control are extra ways to control the same things."],
       ["Does it work with other brands?", "ABB-free@home connects with many compatible products, including Philips Hue, Sonos and Matter devices. Tell us what you already own and we will check."],
+      ["What is ABB-free@home?", "ABB-free@home is a home automation system from ABB. It brings lighting, heating and cooling, blinds, door communication and music into one system, controlled from wall switches, touch panels, an app or your voice."],
+      ["Does home automation still work if the internet goes down?", "Wall switches, panels and scenes keep working inside the home. Control from outside the home and some voice assistants need an internet connection."],
+      ["Do you install home automation Australia-wide?", "Yes. Cube Smart Building services customers Australia-wide, for new modular homes and existing homes. Tell us where you are and we will talk through how we can help."],
     ],
   },
   {
@@ -43,6 +46,9 @@ export const SERVICES = [
       ["Do the NYX cameras show colour at night?", "Yes. The NYX cameras we install are 24-hour colour cameras, so footage stays in colour after dark instead of switching to black and white."],
       ["Can I view my cameras when I am away?", "Yes. Cameras and alerts can be viewed from your phone wherever you have an internet connection."],
       ["Can security be added to an existing home?", "Yes. Because the Ajax alarm is wireless, it suits existing homes as well as new builds. Cameras, intercom and smart locks can be fitted to either."],
+      ["Does a wireless alarm rely on my home Wi-Fi?", "No. The sensors talk to the Ajax hub over their own wireless link rather than your home Wi-Fi. The hub then uses an internet connection to send alerts to your phone."],
+      ["What does PTZ mean on a camera?", "PTZ stands for pan, tilt and zoom. A PTZ camera can turn, tilt and zoom in, so one camera can look around a wide area."],
+      ["Do you install home security Australia-wide?", "Yes. Cube Smart Building services customers Australia-wide, for new modular homes and existing homes. Tell us where you are and we will talk through how we can help."],
     ],
   },
   {
@@ -64,6 +70,10 @@ export const SERVICES = [
       ["Why not just use Wi-Fi for everything?", "Wi-Fi is convenient, but cabled connections are more dependable for cameras, TVs and home offices. A good home network uses both."],
       ["When should networking be planned?", "As early as possible. Cabling is simplest to run during the build, before walls and ceilings are closed."],
       ["Can you improve the Wi-Fi in an existing home?", "Yes. We can add cabled access points and tidy up the existing equipment to improve coverage."],
+      ["What is UniFi?", "UniFi is a range of networking equipment from Ubiquiti, including Wi-Fi access points, switches and gateways, all managed together from one app. It is the equipment we use for home networks."],
+      ["What is WiFi 6?", "WiFi 6 is a newer Wi-Fi standard designed to handle more devices at once. It suits homes with many phones, TVs, cameras and smart devices."],
+      ["What is mesh Wi-Fi coverage?", "Several access points work together as one network, so your devices move between them as you walk through the home without dropping out."],
+      ["Do you install home networks Australia-wide?", "Yes. Cube Smart Building services customers Australia-wide, for new modular homes and existing homes. Tell us where you are and we will talk through how we can help."],
     ],
   },
   {
@@ -85,6 +95,20 @@ export const SERVICES = [
       ["Are there rebates for solar or batteries?", "Rebates and incentives differ between states and change over time. Check the current programs for your state, and we can talk through what may apply."],
       ["Can I add a battery later?", "Yes. A home can be set up for solar now and prepared so a battery or EV charger can be added later."],
       ["How much will I save?", "That depends on your home, your power use and your energy plan, so we do not quote a general figure. We can discuss your situation in a consultation."],
+      ["Which home battery do you install?", "We install Sigenergy home batteries, which use LFP cells and are managed through the mySigen app. The capacity is chosen to suit your home and how you use power."],
+      ["What is an LFP battery?", "LFP stands for lithium iron phosphate, a type of lithium battery chemistry widely used in home energy storage."],
+      ["Will a battery keep my home running in a blackout?", "A battery can be set up to provide backup power. What it can run, and for how long, depends on the battery size and how the home is wired, so we plan this with you."],
+      ["Do you install solar and batteries Australia-wide?", "Yes. Cube Smart Building services customers Australia-wide, for new modular homes and existing homes. Tell us where you are and we will talk through how we can help."],
     ],
   },
+];
+
+export const MODULAR_FAQ = [
+  ["What is a modular home?", "A modular home is built as finished sections, called modules, in a factory. The modules are then transported to your block, set in place, joined and connected."],
+  ["How much of a Cube modular home is built in the factory?", "About 95% of the construction is completed in the factory, including the steel frame, cladding, services, linings, kitchen and smart systems. The remaining 5% or so is finished on your site."],
+  ["How long does a modular home take to build?", "Around 5 months from start to finish, compared with around 12 months for a typical site build. Times vary with the design, approvals and your site."],
+  ["Do you build single and double storey modular homes?", "Yes. The Monolith designs are single storey and the Apex designs are double storey, and layouts can be adjusted to suit your block and how you live."],
+  ["Are smart home systems included in a modular home?", "Yes. Automation, security, networking and energy systems are fitted as part of the factory build, so the home arrives with them in place."],
+  ["Do you deliver modular homes Australia-wide?", "Yes. Cube Smart Building services customers Australia-wide. Transport route and site access are checked for each block before a design is confirmed."],
+  ["What approvals does a modular home need?", "Approval requirements differ between states and councils and change over time. Check with your local council or a building certifier for what applies to your block."],
 ];

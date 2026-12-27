@@ -175,3 +175,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Networking page: user banner image (UniFi WiFi 6), full width under header. Page copy not yet rewritten for UniFi.
 
 - Energy page: user banner image (solar + Sigenergy battery), full width under header. Page copy not yet rewritten for Sigenergy.
+
+- GEO FAQs: each service page now has 6-7 questions (FAQPage JSON-LD), Modular Homes page has 7 (MODULAR_FAQ + JSON-LD). Mentions UniFi and Sigenergy per user banners.

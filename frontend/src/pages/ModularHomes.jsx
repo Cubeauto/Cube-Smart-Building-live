@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Factory, Layers, Cpu, Truck } from "lucide-react";
+import { MODULAR_FAQ } from "../lib/services";
 import { useSeo } from "../lib/seo";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
@@ -25,6 +26,7 @@ export default function ModularHomesPage() {
   useSeo({
     title: "Modular Homes: Single and Double Storey Designs | Cube Smart Building",
     description: "Browse Cube Smart Building's single and double storey modular home designs for Australia, 95% built in the factory and 5% finished on site, each with indicative floor plans, facade options and smart systems built in.",
+    jsonLd: { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: MODULAR_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   });
   return (
     <main data-testid="modular-homes-page" className="bg-[#FAFAF8] text-[#111111]">
@@ -75,6 +77,19 @@ export default function ModularHomesPage() {
       <BuildTimeline />
       <HomeTypeCompare />
       <Homes onConfigure={(id) => navigate(`/?home=${id}#builder`)} />
+      <section className="border-t border-[#EDEDED] py-20">
+        <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          <h2 className="font-display text-center text-3xl font-extrabold tracking-tight">Common questions</h2>
+          <dl className="mt-6 divide-y divide-[#EDEDED]" data-testid="modular-homes-faq">
+            {MODULAR_FAQ.map(([q, a]) => (
+              <div key={q} className="py-5">
+                <dt className="font-semibold">{q}</dt>
+                <dd className="mt-2 text-[#5F6368]">{a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
       <PageCTA title="Found a home you like?" />
       <Footer />
     </main>
