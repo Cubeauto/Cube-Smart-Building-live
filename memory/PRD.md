@@ -198,3 +198,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Chat nudge bubble ("Questions about <topic>?") above the chat button on service and modular-home pages; dismissed for the session once closed or opened. About Us page removed (route, footer link, sitemap, llms.txt); /about now shows the home page. Home page about section kept.
 
 - Privacy Policy (/privacy) and Terms & Conditions (/terms) pages in pages/Legal.jsx; linked from footer bottom row, chat notice and sitemap. General draft text, not lawyer-reviewed; governing state, ABN and address not stated.
+
+- Cookie notice (components/site/CookieBanner.jsx): Accept all / Essential only, choice in localStorage cube-cookie-choice; analytics (PostHog) and blog view counting only run after Accept. Blog read counts therefore only include visitors who accepted.

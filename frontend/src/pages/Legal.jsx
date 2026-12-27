@@ -43,7 +43,9 @@ const PRIVACY = {
       "We keep personal information only for as long as we need it for the purposes above or as the law requires.",
     ]],
     ["Cookies and browser storage", [
-      "This website uses cookies and browser storage to keep the chat session together, remember choices such as a dismissed prompt, count article views and measure website usage. You can clear or block these in your browser settings; some features may not work as intended if you do.",
+      "Essential cookies and browser storage keep the website working: they hold the chat session together, remember your cookie choice and remember prompts you have dismissed. These are always on.",
+      "Analytics cookies and storage measure how the website is used and count each blog article view once per browser. These are only used if you choose \"Accept all\" on the cookie notice. If you choose \"Essential only\", they are switched off.",
+      "To change your choice, clear this website's data in your browser settings and the cookie notice will appear again.",
     ]],
     ["Links to other sites", [
       "This website links to other sites, including social media pages and Google. We are not responsible for the privacy practices of those sites.",
@@ -107,7 +109,10 @@ const TERMS = {
 };
 
 function LegalPage({ doc }) {
-  useEffect(() => { window.scrollTo(0, 0); window.__lenis?.scrollTo(0, { immediate: true }); }, [doc.id]);
+  useEffect(() => {
+    const target = window.location.hash && document.querySelector(window.location.hash);
+    if (target) target.scrollIntoView(); else { window.scrollTo(0, 0); window.__lenis?.scrollTo(0, { immediate: true }); }
+  }, [doc.id]);
   useSeo({ title: `${doc.title} | Cube Smart Building`, description: doc.description });
   return (
     <main data-testid={`${doc.id}-page`} className="bg-[#FAFAF8] text-[#111111]">

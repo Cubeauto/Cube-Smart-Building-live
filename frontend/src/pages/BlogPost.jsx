@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import axios from "axios";
+import { cookieChoice } from "../components/site/CookieBanner";
 import ReactMarkdown from "react-markdown";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { API } from "../lib/api";
@@ -100,6 +101,7 @@ export default function BlogPostPage() {
     axios.get(`${API}/blog/${id}`).then((r) => {
       if (!live) return;
       setState({ loading: false, p: r.data });
+      if (cookieChoice() !== "accepted") return;
       let visitor = localStorage.getItem("cube-visitor");
       if (!visitor) { visitor = crypto.randomUUID(); localStorage.setItem("cube-visitor", visitor); }
       axios.post(`${API}/blog/${id}/view`, { visitor }).catch(() => {});
