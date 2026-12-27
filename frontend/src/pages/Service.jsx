@@ -35,8 +35,8 @@ export default function ServicePage() {
       <SmoothScroll />
       <Nav />
       {s.banner && (
-        <div data-testid="service-banner" className="bg-[#0B0D12] pt-[84px]">
-          <img src={s.banner} alt={s.bannerAlt} className="mx-auto block w-full max-w-[2000px]" />
+        <div data-testid="service-banner" className="mx-auto max-w-[1440px] px-5 pt-[108px] sm:px-8 lg:px-12">
+          <img src={s.banner} alt={s.bannerAlt} className="block w-full" />
         </div>
       )}
       <section className={`relative overflow-hidden pb-16 text-center ${s.banner ? "pt-16 lg:pt-20" : "pt-36 lg:pt-44"} ${s.video ? "bg-[#1A1A1A] text-white lg:pb-24 lg:pt-56" : ""}`}>
