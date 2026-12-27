@@ -1,6 +1,7 @@
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "sonner";
+import { ChatWidget } from "@/components/site/ChatWidget";
 import ClerkAuthProvider from "@/components/auth/ClerkAuthProvider";
 import HomePage from "@/pages/Home";
 import AdminPage from "@/pages/Admin";
@@ -41,6 +42,7 @@ function App() {
           </ClerkAuthProvider>
         } />
       </Routes>
+      <ChatWidget />
       <Toaster position="bottom-right" theme="light" richColors />
     </BrowserRouter>
   );

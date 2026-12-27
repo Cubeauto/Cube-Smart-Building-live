@@ -1,0 +1,75 @@
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
+import axios from "axios";
+import { MessageCircle, X, Send, Loader2 } from "lucide-react";
+import { API } from "../../lib/api";
+import { CONTACT } from "../../lib/content";
+
+const HELLO = { role: "assistant", content: "Hi, I'm Cube's AI assistant. I'm here 24 hours a day. Ask me about modular homes, automation, security, networking or energy." };
+const sessionId = () => {
+  let id = sessionStorage.getItem("cube-chat-id");
+  if (!id) { id = crypto.randomUUID(); sessionStorage.setItem("cube-chat-id", id); }
+  return id;
+};
+
+export const ChatWidget = () => {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [items, setItems] = useState([HELLO]);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const endRef = useRef(null);
+  useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [items, busy, open]);
+  if (/^\/(admin|sign-in|sign-up)/.test(pathname)) return null;
+
+  const send = async (e) => {
+    e.preventDefault();
+    const message = text.trim();
+    if (!message || busy || ended) return;
+    setItems((m) => [...m, { role: "user", content: message }]);
+    setText("");
+    setBusy(true);
+    try {
+      const { data } = await axios.post(`${API}/chat`, { session_id: sessionId(), message });
+      setItems((m) => [...m, { role: "assistant", content: data.reply }]);
+      setEnded(Boolean(data.ended));
+    } catch (err) {
+      const detail = err?.response?.data?.detail;
+      setItems((m) => [...m, { role: "assistant", content: typeof detail === "string" ? detail : `Sorry, I couldn't answer just now. Please call ${CONTACT.phone} or use the enquiry form.` }]);
+    } finally { setBusy(false); }
+  };
+
+  return (
+    <div className="fixed bottom-5 right-5 z-[900] flex flex-col items-end gap-3" data-testid="chat-widget">
+      {open && (
+        <div data-testid="chat-panel" data-lenis-prevent className="flex h-[min(34rem,calc(100svh-7rem))] w-[min(23rem,calc(100vw-2.5rem))] flex-col overflow-hidden border border-[#EDEDED] bg-white shadow-2xl">
+          <div className="flex items-center justify-between bg-[#1A1A1A] px-4 py-3 text-white">
+            <div>
+              <p className="font-display text-base font-bold">Chat with Cube</p>
+              <p className="flex items-center gap-2 text-xs text-zinc-300"><span className="h-2 w-2 rounded-full bg-[#F26A1B]" />AI assistant · 24 hours</p>
+            </div>
+            <button type="button" aria-label="Close chat" data-testid="chat-close-button" onClick={() => setOpen(false)} className="p-1 text-zinc-300 hover:text-white"><X className="h-5 w-5" /></button>
+          </div>
+          <div className="flex-1 space-y-3 overflow-y-auto bg-[#FAFAF8] p-4" data-testid="chat-messages" aria-live="polite">
+            {items.map((m, i) => (
+              <p key={i} data-testid={`chat-message-${m.role}`} className={`max-w-[85%] whitespace-pre-wrap px-3.5 py-2.5 text-sm leading-relaxed ${m.role === "user" ? "ml-auto bg-[#F26A1B] text-[#111111]" : "border border-[#EDEDED] bg-white text-[#111111]"}`}>{m.content}</p>
+            ))}
+            {busy && <p data-testid="chat-typing" className="flex w-fit items-center gap-2 border border-[#EDEDED] bg-white px-3.5 py-2.5 text-sm text-[#5F6368]"><Loader2 className="h-4 w-4 animate-spin" /> Typing…</p>}
+            <span ref={endRef} />
+          </div>
+          <form onSubmit={send} className="flex gap-2 border-t border-[#EDEDED] p-3">
+            <input data-testid="chat-input" value={text} maxLength={600} disabled={ended} onChange={(e) => setText(e.target.value)} placeholder={ended ? "Chat ended" : "Type your question"} aria-label="Your message"
+              className="min-w-0 flex-1 border border-[#DADADA] px-3 py-2 text-sm text-[#111111] outline-none focus:border-[#F26A1B]" />
+            <button type="submit" data-testid="chat-send-button" disabled={busy || ended || !text.trim()} aria-label="Send" className="bg-[#F26A1B] px-3 text-[#111111] disabled:opacity-50"><Send className="h-4 w-4" /></button>
+          </form>
+          <p className="px-3 pb-3 text-[11px] text-[#5F6368]">AI answers can be wrong. For quotes, call {CONTACT.phone} or use the enquiry form.</p>
+        </div>
+      )}
+      <button type="button" data-testid="chat-toggle-button" aria-expanded={open} onClick={() => setOpen((o) => !o)}
+        className="flex items-center gap-2 rounded-full bg-[#F26A1B] px-5 py-3.5 text-sm font-semibold text-[#111111] shadow-xl transition-transform duration-300 hover:-translate-y-0.5">
+        {open ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}<span>{open ? "Close" : "24hr chat"}</span>
+      </button>
+    </div>
+  );
+};

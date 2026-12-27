@@ -113,7 +113,8 @@ class SettingsIn(BaseModel):
 
 
 GUIDE_IDS = ("new-south-wales", "victoria", "queensland", "western-australia", "south-australia", "tasmania",
-             "australian-capital-territory", "northern-territory")
+             "australian-capital-territory", "northern-territory",
+             "sydney", "melbourne", "brisbane", "perth", "adelaide", "gold-coast", "hobart", "darwin")
 STALE_MINUTES = 5
 LIVE = {"archived": {"$ne": True}}
 PUBLIC = {**LIVE, "status": "published"}

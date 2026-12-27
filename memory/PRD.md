@@ -179,3 +179,9 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - GEO FAQs: each service page now has 6-7 questions (FAQPage JSON-LD), Modular Homes page has 7 (MODULAR_FAQ + JSON-LD). Mentions UniFi and Sigenergy per user banners.
 
 - Sitewide SEO/GEO pass: per-page keywords meta (page phrases + Australia-wide base set), canonical + og:url set at runtime, Australia-wide in titles/descriptions, service seoTitle/description/keywords for all four, home JSON-LD with all states, knowsAbout brands and OfferCatalog, llms.txt service area + products.
+
+## Dec 2026 - Chat, cities, home FAQ, networking rewrite
+- 24hr AI chat widget on all public pages (components/site/ChatWidget.jsx, backend/chat.py POST /api/chat, session_id multi-turn stored in chat_messages, 20-turn cap, per-IP rate limit, claude-sonnet-5-5 via Emergent LLM key). Not shown on admin/sign-in. Transcripts not yet visible in admin.
+- City guides (Sydney, Melbourne, Brisbane, Perth, Adelaide, Gold Coast, Hobart, Darwin) at /guides/:id, listed on /guides, sitemap, llms.txt.
+- Home page FAQ (8 questions, FAQPage JSON-LD), footer FAQ link.
+- Networking page rewritten around UniFi WiFi 6.

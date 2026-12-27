@@ -90,6 +90,98 @@ export const GUIDES = [
   },
 ];
 
+// City guides use the same page as the state guides.
+export const CITIES = [
+  {
+    id: "sydney", name: "Sydney", short: "Sydney", city: true, state: "new-south-wales",
+    places: ["Northern Beaches", "Hills District", "Western Sydney", "Sutherland Shire", "Inner West", "Central Coast"],
+    intro: "Sydney is humid and mild near the coast and noticeably hotter in the west. Blocks are often tight or sloping, so access and planning matter from the start.",
+    climate: [
+      ["Coast versus the west", "Coastal suburbs get sea breezes and salt air, while Western Sydney sees much hotter summer days. Shading and glazing choices change between the two."],
+      ["Tight and sloping blocks", "Many blocks have narrow access or a slope. Delivery route and crane access for modules should be checked before a design is chosen."],
+      ["Bushland edges", "Suburbs beside bushland can be mapped as bushfire-prone, which affects materials. Check how your block is mapped early."],
+    ],
+    smart: "Automated blinds and zoned cooling suit hot western suburbs. Solar with a battery, cameras and intercom are common additions across the city.",
+  },
+  {
+    id: "melbourne", name: "Melbourne", short: "Melbourne", city: true, state: "victoria",
+    places: ["Bayside", "Eastern suburbs", "Western suburbs", "Northern suburbs", "Mornington Peninsula", "Geelong"],
+    intro: "Melbourne has cool winters and weather that changes quickly. Staying warm efficiently is usually the first priority for a new home.",
+    climate: [
+      ["Cool winters", "Heating runs for much of the year, so insulation, glazing and a well-sealed home make the biggest difference to comfort."],
+      ["Changeable weather", "Conditions swing within a day. Automation that reacts to temperature and sun keeps rooms steady without constant adjusting."],
+      ["Growth areas", "New estates in the outer suburbs often have their own design guidelines. Check them before settling on a facade."],
+    ],
+    smart: "Room-by-room heating schedules, automated blinds for winter sun and energy monitoring are popular, along with solar for all-electric homes.",
+  },
+  {
+    id: "brisbane", name: "Brisbane", short: "Brisbane", city: true, state: "queensland",
+    places: ["North Brisbane", "Southside", "Bayside", "Ipswich", "Logan", "Moreton Bay"],
+    intro: "Brisbane is warm and humid with summer storms. Homes are planned around shade, airflow and outdoor living.",
+    climate: [
+      ["Heat and humidity", "Shading, cross-ventilation and ceiling fans do much of the work before air conditioning is needed."],
+      ["Storms and flooding", "Summer storms are common and some blocks are flood-mapped. Check council mapping before choosing a design and floor level."],
+      ["Sloping blocks", "Many Brisbane blocks slope. Footings and module delivery access should be looked at early."],
+    ],
+    smart: "With plenty of sun, solar and battery systems are widely used. Automated blinds and cooling zones keep the home comfortable, and surge protection is worth discussing.",
+  },
+  {
+    id: "perth", name: "Perth", short: "Perth", city: true, state: "western-australia",
+    places: ["Northern suburbs", "Southern suburbs", "Swan Valley", "Fremantle", "Mandurah", "Perth Hills"],
+    intro: "Perth has hot, dry summers, mild winters and a cooling afternoon sea breeze. Sun and shade shape most design decisions.",
+    climate: [
+      ["Hot, dry summers", "Shading to the north and west, good insulation and ventilation keep the home comfortable through long summers."],
+      ["Sandy coastal sites", "Many blocks are on sand and close to the coast. Footings and exterior finishes should suit the site and the salt air."],
+      ["Bushfire-prone hills", "The Perth Hills and bushland edges can be mapped as bushfire-prone. Check your block before choosing materials."],
+    ],
+    smart: "Strong sunshine suits solar and battery storage. Automated blinds, zoned cooling and EV charging are common choices.",
+  },
+  {
+    id: "adelaide", name: "Adelaide", short: "Adelaide", city: true, state: "south-australia",
+    places: ["Northern suburbs", "Southern suburbs", "Eastern suburbs", "Adelaide Hills", "Barossa Valley", "Fleurieu Peninsula"],
+    intro: "Adelaide has hot, dry summers with regular heatwaves and cool winters. A home here has to cope with both.",
+    climate: [
+      ["Summer heatwaves", "Runs of very hot days are common. Shading, insulation and cooling the home ahead of the peak all help."],
+      ["Cooler hills", "The Adelaide Hills are cooler and wetter than the plains, so heating and glazing matter more there."],
+      ["Bushland edges", "Suburbs beside bushland can be mapped as bushfire-prone, which affects materials. Check how your block is mapped early."],
+    ],
+    smart: "Solar with a battery, energy monitoring and automated blinds fit well. Scenes that pre-cool the home before a hot afternoon are a simple addition.",
+  },
+  {
+    id: "gold-coast", name: "Gold Coast", short: "Gold Coast", city: true, state: "queensland",
+    places: ["Southport", "Burleigh Heads", "Coomera", "Robina", "Hinterland", "Tweed Heads"],
+    intro: "The Gold Coast is where Cube began. It is warm and humid, with salt air near the beaches and cooler, wetter hinterland behind.",
+    climate: [
+      ["Salt air near the beach", "Close to the ocean, exterior finishes and fixings need to cope with salt. Ask about suitable cladding and roofing."],
+      ["Heat, humidity and storms", "Shade, airflow and covered outdoor areas matter, and summer storms are part of life."],
+      ["Canal and hinterland blocks", "Waterfront and sloping hinterland blocks each have their own access and footing needs to check early."],
+    ],
+    smart: "Solar and battery systems, cameras, intercom and automated blinds are popular, with remote monitoring for holiday homes.",
+  },
+  {
+    id: "hobart", name: "Hobart", short: "Hobart", city: true, state: "tasmania",
+    places: ["Eastern Shore", "Kingborough", "Glenorchy", "Sorell", "Huon Valley", "Derwent Valley"],
+    intro: "Hobart is the coolest capital, with cold winters and many hillside blocks. Warmth and weather-tightness come first.",
+    climate: [
+      ["Cold winters", "Heating is used for much of the year. High insulation levels, good glazing and a well-sealed home pay off."],
+      ["Hillside blocks", "Many blocks are steep. Access for module delivery and the type of footings should be checked early."],
+      ["Wind and bushland", "Exposed sites see strong winds and some are bushfire-prone. Check how your block is mapped."],
+    ],
+    smart: "Room-by-room heating control, schedules that warm the home before you arrive and energy monitoring are the most asked-for features.",
+  },
+  {
+    id: "darwin", name: "Darwin", short: "Darwin", city: true, state: "northern-territory",
+    places: ["Palmerston", "Northern suburbs", "Howard Springs", "Humpty Doo", "Litchfield", "Katherine"],
+    intro: "Darwin is tropical, with a hot, humid wet season and a dry season. Homes are designed for shade, airflow and cyclones.",
+    climate: [
+      ["Wet and dry seasons", "Heavy rain and humidity in the wet season make shade, airflow, fans and covered outdoor areas essential."],
+      ["Cyclone region", "Darwin is in a cyclone region, which affects how a home is engineered and tied down. Confirm the wind rating for your site."],
+      ["Rural blocks", "Larger rural blocks around Darwin may need their own services planned, such as water and wastewater."],
+    ],
+    smart: "Solar and battery storage suit the strong sun. Cooling zones and remote monitoring are useful, especially on rural blocks.",
+  },
+];
+
 export const guideFaq = (g) => [
   { q: `Does Cube Smart Building service ${g.name}?`, a: `Yes. Cube Smart Building services customers Australia-wide, including ${g.name}. Tell us where your block is and we will talk through delivery and site access.` },
   { q: `Can a modular home be designed for the ${g.short} climate?`, a: "Yes. Insulation, glazing, shading and exterior finishes are chosen to suit your site. Final plans are drawn for your block and its conditions." },

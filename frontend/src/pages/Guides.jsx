@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
-import { GUIDES, guideFaq } from "../lib/guides";
+import { GUIDES, CITIES, guideFaq } from "../lib/guides";
 import { HOMES } from "../lib/content";
 import { useSeo } from "../lib/seo";
 import { Nav } from "../components/site/Nav";
@@ -27,7 +27,7 @@ const guideLd = (g) => ({
   "@graph": [
     { "@type": "Service", name: `Smart modular homes in ${g.name}`, serviceType: "Modular homes and smart home systems",
       provider: { "@type": "HomeAndConstructionBusiness", name: "Cube Smart Building Group Pty Ltd" },
-      areaServed: { "@type": "State", name: g.name, containedInPlace: { "@type": "Country", name: "Australia" } } },
+      areaServed: { "@type": g.city ? "City" : "State", name: g.name, containedInPlace: { "@type": "Country", name: "Australia" } } },
     { "@type": "FAQPage", mainEntity: guideFaq(g).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ],
 });
@@ -60,6 +60,16 @@ export function GuidesPage() {
             </Link>
           ))}
         </div>
+        <div className="mx-auto mt-16 max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Major cities</h2>
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4" data-testid="guides-cities">
+            {CITIES.map((c) => (
+              <Link key={c.id} to={`/guides/${c.id}`} data-testid={`guide-card-${c.id}`} className="group flex items-center justify-between rounded-[18px] border border-[#EDEDED] bg-white px-5 py-4 transition-colors hover:border-[#F26A1B]">
+                <span className="font-display text-lg font-bold">{c.name}</span><ArrowUpRight className="h-4 w-4 text-[#F26A1B]" />
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
     </Shell>
   );
@@ -67,10 +77,10 @@ export function GuidesPage() {
 
 export default function GuidePage() {
   const { id } = useParams();
-  const g = GUIDES.find((x) => x.id === id);
+  const g = [...GUIDES, ...CITIES].find((x) => x.id === id);
   useTop(id);
   useSeo({
-    title: g ? `Smart Modular Homes in ${g.name} (${g.short}) | Cube Smart Building` : "",
+    title: g ? `Smart Modular Homes in ${g.city ? g.name : `${g.name} (${g.short})`} | Cube Smart Building` : "",
     keywords: g ? [`modular homes ${g.name}`, `modular homes ${g.short}`, `smart home ${g.name}`, `home automation ${g.short}`, `home security ${g.short}`, `solar and battery ${g.short}`, ...g.places.map((p) => `modular homes ${p}`)].join(", ") : "",
     description: g ? `Planning a modular home with smart systems in ${g.name}: what the ${g.short} climate means for your home, which systems suit it, and how Cube Smart Building can help.` : "",
     jsonLd: g ? guideLd(g) : null,
@@ -136,7 +146,7 @@ export default function GuidePage() {
           </dl>
           <p className="mt-6 text-sm text-[#5F6368]">General information only. Building rules, mapping and approvals differ between councils and change over time, so check what applies to your block.</p>
           <div className="mt-10 flex flex-wrap gap-2" data-testid="guide-others">
-            {GUIDES.filter((x) => x.id !== g.id).map((x) => <Link key={x.id} to={`/guides/${x.id}`} className="rounded-full border border-[#DADADA] px-4 py-2 text-sm font-medium hover:border-[#F26A1B]">{x.short}</Link>)}
+            {[...GUIDES, ...CITIES].filter((x) => x.id !== g.id).map((x) => <Link key={x.id} to={`/guides/${x.id}`} className="rounded-full border border-[#DADADA] px-4 py-2 text-sm font-medium hover:border-[#F26A1B]">{x.short}</Link>)}
           </div>
         </div>
       </section>

@@ -27,11 +27,13 @@ try:
     from backend.emailer import EMAIL_FROM_NAME, send_email
     from backend.portfolio import build_router as build_portfolio_router, seed_projects
     from backend.blog import build_router as build_blog_router
+    from backend.chat import build_router as build_chat_router
 except ModuleNotFoundError:
     from clerk_auth import clerk_router, require_user
     from emailer import EMAIL_FROM_NAME, send_email
     from portfolio import build_router as build_portfolio_router, seed_projects
     from blog import build_router as build_blog_router
+    from chat import build_router as build_chat_router
 
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
@@ -47,6 +49,7 @@ INDEXES: dict[str, list[IndexModel]] = {
     "projects": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
     "posts": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
     "cron_runs": [IndexModel([("run_id", ASCENDING)], name="run_id", unique=True)],
+    "chat_messages": [IndexModel([("session_id", ASCENDING), ("at", ASCENDING)], name="session_at")],
     "blog_settings": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
     "files": [IndexModel([("storage_path", ASCENDING)], name="storage_path")],
 }
@@ -282,6 +285,7 @@ async def notify_admins(subject: str, html: str) -> None:
 
 
 app.include_router(build_blog_router(db, require_admin, notify_admins))
+app.include_router(build_chat_router(db))
 app.include_router(clerk_router)
 
 app.add_middleware(

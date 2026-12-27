@@ -12,6 +12,7 @@ import { Enquiry } from "../components/site/Enquiry";
 import { ProjectsStrip } from "../components/site/ProjectsStrip";
 import { Footer } from "../components/site/Footer";
 import { HomesTeaser } from "../components/site/HomesTeaser";
+import { HomeFaq, homeFaqLd } from "../components/site/HomeFaq";
 import { BlogStrip } from "../components/site/BlogStrip";
 import { DETAILS } from "../lib/homeDetails";
 import { SmoothScroll } from "../components/site/SmoothScroll";
@@ -31,7 +32,7 @@ export default function HomePage() {
     const t = setTimeout(() => scrollToId(id), 400);
     return () => clearTimeout(t);
   }, [location.hash]);
-  useSeo({ title: DEFAULT_TITLE, description: DEFAULT_DESC, keywords: "ABB free@home installer, Ajax alarm, NYX CCTV, UniFi WiFi 6, Sigenergy battery, EV charging, smart home upgrade, 95% factory built homes" });
+  useSeo({ title: DEFAULT_TITLE, description: DEFAULT_DESC, jsonLd: homeFaqLd, keywords: "ABB free@home installer, Ajax alarm, NYX CCTV, UniFi WiFi 6, Sigenergy battery, EV charging, smart home upgrade, 95% factory built homes" });
   const goTo = useGoTo();
   const pick = (id, target) => { setType(id); goTo(target); };
   const home = HOMES.find((h) => h.id === build.homeId);
@@ -57,6 +58,7 @@ export default function HomePage() {
       <ProjectsStrip />
       <About />
       <BlogStrip />
+      <HomeFaq />
       <Enquiry type={type} setType={setType} pkg={pkg} project={project} clearProject={() => setProject("")} />
       <Footer />
     </main>
