@@ -35,7 +35,8 @@ const guideLd = (g) => ({
 export function GuidesPage() {
   useTop("index");
   useSeo({
-    title: "Modular and Smart Home Guides by State | Cube Smart Building",
+    title: "Modular and Smart Home Guides for Every Australian State | Cube Smart Building",
+    keywords: "modular homes NSW, modular homes Victoria, modular homes Queensland, modular homes Western Australia, modular homes South Australia, modular homes Tasmania, modular homes ACT, modular homes Northern Territory, smart home by state",
     description: "Guides to planning a smart modular home in every Australian state and territory: NSW, Victoria, Queensland, WA, SA, Tasmania, the ACT and the NT.",
   });
   return (
@@ -70,6 +71,7 @@ export default function GuidePage() {
   useTop(id);
   useSeo({
     title: g ? `Smart Modular Homes in ${g.name} (${g.short}) | Cube Smart Building` : "",
+    keywords: g ? [`modular homes ${g.name}`, `modular homes ${g.short}`, `smart home ${g.name}`, `home automation ${g.short}`, `home security ${g.short}`, `solar and battery ${g.short}`, ...g.places.map((p) => `modular homes ${p}`)].join(", ") : "",
     description: g ? `Planning a modular home with smart systems in ${g.name}: what the ${g.short} climate means for your home, which systems suit it, and how Cube Smart Building can help.` : "",
     jsonLd: g ? guideLd(g) : null,
   });

@@ -16,6 +16,7 @@ import { BlogStrip } from "../components/site/BlogStrip";
 import { DETAILS } from "../lib/homeDetails";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { scrollToId, useGoTo } from "../lib/api";
+import { useSeo, DEFAULT_TITLE, DEFAULT_DESC } from "../lib/seo";
 import { HOMES, AUTOMATION, ADDONS } from "../lib/content";
 
 export default function HomePage() {
@@ -30,6 +31,7 @@ export default function HomePage() {
     const t = setTimeout(() => scrollToId(id), 400);
     return () => clearTimeout(t);
   }, [location.hash]);
+  useSeo({ title: DEFAULT_TITLE, description: DEFAULT_DESC, keywords: "ABB free@home installer, Ajax alarm, NYX CCTV, UniFi WiFi 6, Sigenergy battery, EV charging, smart home upgrade, 95% factory built homes" });
   const goTo = useGoTo();
   const pick = (id, target) => { setType(id); goTo(target); };
   const home = HOMES.find((h) => h.id === build.homeId);

@@ -3,7 +3,10 @@ import { LayoutPanelTop, ShieldCheck, Wifi, Sun } from "lucide-react";
 // Service pages. General descriptions only: no prices, savings, warranties or project claims.
 export const SERVICES = [
   {
-    id: "automation", name: "Automation", video: "https://cubeautomation.com.au/public/front/video/Cube-N.mp4", icon: LayoutPanelTop, short: "ABB free@home lighting, climate, blinds and music",
+    id: "automation", name: "Automation",
+    seoTitle: "Home Automation and ABB-free@home Installers, Australia-Wide",
+    seoDescription: "Smart home automation by Cube Smart Building: ABB-free@home lighting, climate, blinds, music and voice control for new and existing homes. Servicing Australia-wide.",
+    keywords: "home automation Australia, smart home installer Australia, ABB free@home, ABB free@home installer, smart lighting control, motorised blinds, multi-room audio, climate control, smart home app, Alexa Google HomeKit", video: "https://cubeautomation.com.au/public/front/video/Cube-N.mp4", icon: LayoutPanelTop, short: "ABB free@home lighting, climate, blinds and music",
     title: "Home automation", accent: "that just works.",
     intro: "Lighting, climate, blinds, music and door access brought together in one ABB-free@home system, controlled from wall panels, one app or your voice.",
     features: [
@@ -29,6 +32,7 @@ export const SERVICES = [
     banner: "https://customer-assets-v7afamib.emergentagent.net/job_cubesmart-modular--8y1kmw41/artifacts/6aec30adfe4ca33e_Gemini_Generated_Image_8c8b92eccc33c6a6.webp",
     bannerAlt: "Total protection, smart control: Ajax wireless alarm hub and motion detector beside an NYX pan-tilt-zoom CCTV camera",
     seoTitle: "Ajax Alarms and NYX 24-Hour Colour CCTV, Australia-Wide",
+    keywords: "home security Australia, Ajax alarm installer Australia, Ajax wireless alarm, NYX CCTV, 24 hour colour CCTV, PTZ camera, security cameras, video intercom, smart locks, access control",
     seoDescription: "Home security by Cube Smart Building: Ajax wireless intrusion alarms, NYX 24-hour colour CCTV with 360° PTZ cameras, and instant mobile alerts. Servicing Australia-wide.",
     title: "Home security", accent: "with Ajax and NYX.",
     intro: "An Ajax wireless intrusion alarm and NYX 24-hour colour CCTV, planned together with intercom and door access, so you can see and control your home's security from your phone.",
@@ -53,6 +57,9 @@ export const SERVICES = [
   },
   {
     id: "networking", name: "Networking",
+    seoTitle: "UniFi WiFi 6 Home Networking and Data Cabling, Australia-Wide",
+    seoDescription: "Home networking by Cube Smart Building: UniFi WiFi 6 access points, seamless mesh coverage, structured data cabling and network racks for new and existing homes. Servicing Australia-wide.",
+    keywords: "home networking Australia, UniFi installer Australia, WiFi 6 home network, mesh WiFi, data cabling, structured cabling, network rack, whole home Wi-Fi, home office network",
     banner: "https://customer-assets-v7afamib.emergentagent.net/job_cubesmart-modular--8y1kmw41/artifacts/838f3ff11c4aa0cb_Gemini_Generated_Image_f5a35eb86c573934.webp",
     bannerAlt: "UniFi WiFi 6 networking: ceiling access point, network switch and gateway, with high-speed WiFi 6, mesh coverage, security and app control", icon: Wifi, short: "Data cabling and strong Wi-Fi in every room",
     title: "Home networking", accent: "behind every smart system.",
@@ -78,6 +85,9 @@ export const SERVICES = [
   },
   {
     id: "energy", name: "Energy",
+    seoTitle: "Solar, Sigenergy Battery Storage and EV Charging, Australia-Wide",
+    seoDescription: "Home energy by Cube Smart Building: rooftop solar, Sigenergy LFP battery storage with backup power, energy monitoring and EV charging for new and existing homes. Servicing Australia-wide.",
+    keywords: "solar and battery Australia, home battery installer Australia, Sigenergy battery, LFP home battery, backup power, solar panels, energy monitoring, EV charger installation, ABB EV charger",
     banner: "https://customer-assets-v7afamib.emergentagent.net/job_cubesmart-modular--8y1kmw41/artifacts/c22f34f248817b63_Gemini_Generated_Image_b1f1d036766f8a25.webp",
     bannerAlt: "Solar and battery: rooftop solar panels and a Sigenergy home battery, with 48 kWh LFP capacity, backup power and mySigen app control", icon: Sun, short: "Solar, battery, monitoring and EV charging",
     title: "Home energy", accent: "you can see and manage.",

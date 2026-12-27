@@ -111,7 +111,7 @@ export default function ProjectDetailPage() {
       .catch(() => live && setState({ loading: false, p: null }));
     return () => { live = false; };
   }, [id]);
-  useSeo({ title: state.p ? `${state.p.title} | Cube Smart Building` : "", description: state.p ? (state.p.summary || "").slice(0, 160) : "" });
+  useSeo({ title: state.p ? `${state.p.title} | Cube Smart Building` : "", description: state.p ? (state.p.summary || "").slice(0, 160) : "", keywords: state.p ? [state.p.title, state.p.category, ...(state.p.systems ?? [])].filter(Boolean).join(", ") : "" });
   return (
     <main data-testid="project-detail-page" className="bg-[#FAFAF8]">
       <SmoothScroll />

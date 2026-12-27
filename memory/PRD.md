@@ -177,3 +177,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Energy page: user banner image (solar + Sigenergy battery), full width under header. Page copy not yet rewritten for Sigenergy.
 
 - GEO FAQs: each service page now has 6-7 questions (FAQPage JSON-LD), Modular Homes page has 7 (MODULAR_FAQ + JSON-LD). Mentions UniFi and Sigenergy per user banners.
+
+- Sitewide SEO/GEO pass: per-page keywords meta (page phrases + Australia-wide base set), canonical + og:url set at runtime, Australia-wide in titles/descriptions, service seoTitle/description/keywords for all four, home JSON-LD with all states, knowsAbout brands and OfferCatalog, llms.txt service area + products.

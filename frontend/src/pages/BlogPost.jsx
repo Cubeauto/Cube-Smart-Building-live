@@ -105,6 +105,7 @@ export default function BlogPostPage() {
   useSeo({
     title: p ? `${p.meta_title || p.title} | Cube Smart Building` : "",
     description: p ? p.meta_description || p.excerpt : "",
+    keywords: p ? (p.keywords ?? []).join(", ") : "",
     jsonLd: p ? articleLd(p) : null,
   });
   return (

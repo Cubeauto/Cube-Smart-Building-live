@@ -30,7 +30,8 @@ export const PostCard = ({ p, large = false }) => (
 export default function BlogPage() {
   const [state, setState] = useState({ loading: true, items: [] });
   useSeo({
-    title: "Smart Home and Modular Building Blog | Cube Smart Building",
+    title: "Smart Home and Modular Building Blog Australia | Cube Smart Building",
+    keywords: "smart home blog Australia, modular home guides, home automation tips, home security advice, solar battery guide Australia",
     description: "Plain-English guides to modular homes, ABB-free@home automation, security, networking, solar and battery for homeowners and builders across Australia.",
   });
   useEffect(() => {

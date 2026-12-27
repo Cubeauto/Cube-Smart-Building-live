@@ -18,8 +18,9 @@ const STORY = [
 export default function AboutPage() {
   useEffect(() => { window.scrollTo(0, 0); window.__lenis?.scrollTo(0, { immediate: true }); }, []);
   useSeo({
-    title: "About Us: Our Story | Cube Smart Building",
-    description: "Cube started in 2020 as Cube Automation on the Gold Coast, added electrical in 2024, and is now Cube Smart Building: modular homes with a full smart fit-out done in the factory.",
+    title: "About Cube Smart Building: Our Story | Smart Building Australia-Wide",
+    keywords: "about Cube Smart Building, Cube Automation Gold Coast, smart building company Australia, modular home builder Australia",
+    description: "Cube started in 2020 as Cube Automation on the Gold Coast, added electrical in 2024, and is now Cube Smart Building: modular homes with a full smart fit-out done in the factory, servicing Australia-wide.",
   });
   return (
     <main data-testid="about-page" className="bg-[#FAFAF8] text-[#111111]">

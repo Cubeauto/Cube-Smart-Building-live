@@ -26,3 +26,13 @@
 ## Notes
 - Home designs, floor plans and images on the site are indicative samples.
 - Blog articles are general information, not advice; rules, rebates and costs differ between Australian states.
+
+## Service area
+- Australia-wide: New South Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania, the Australian Capital Territory and the Northern Territory.
+
+## Products and topics
+- Automation: ABB-free@home (lighting, climate, blinds, music, wall panels, app and voice control).
+- Security: Ajax wireless intrusion alarms, NYX 24-hour colour CCTV and PTZ cameras, video intercom, smart locks.
+- Networking: UniFi WiFi 6 access points, mesh coverage, structured data cabling, network racks.
+- Energy: rooftop solar, Sigenergy LFP battery storage with backup power, energy monitoring, EV charging.
+- Modular homes: about 95% built in the factory and 5% on site; around 5 months start to finish.

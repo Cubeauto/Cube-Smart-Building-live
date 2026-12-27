@@ -26,6 +26,7 @@ export default function ServicePage() {
   useSeo({
     title: s ? `${s.seoTitle || `${s.title} for Australian Homes`} | Cube Smart Building` : "",
     description: s ? s.seoDescription || s.intro : "",
+    keywords: s ? s.keywords : "",
     jsonLd: s ? serviceLd(s) : null,
   });
   if (!s) return <Navigate to="/" replace />;
