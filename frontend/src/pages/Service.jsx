@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import { Check } from "lucide-react";
 import { SERVICES } from "../lib/services";
 import { useSeo } from "../lib/seo";
@@ -24,8 +24,8 @@ export default function ServicePage() {
   const s = SERVICES.find((x) => x.id === id);
   useEffect(() => { window.scrollTo(0, 0); window.__lenis?.scrollTo(0, { immediate: true }); }, [id]);
   useSeo({
-    title: s ? `${s.title} for Australian Homes | Cube Smart Building` : "",
-    description: s ? s.intro : "",
+    title: s ? `${s.seoTitle || `${s.title} for Australian Homes`} | Cube Smart Building` : "",
+    description: s ? s.seoDescription || s.intro : "",
     jsonLd: s ? serviceLd(s) : null,
   });
   if (!s) return <Navigate to="/" replace />;
@@ -34,7 +34,12 @@ export default function ServicePage() {
     <main data-testid="service-page" className="bg-[#FAFAF8] text-[#111111]">
       <SmoothScroll />
       <Nav />
-      <section className={`relative overflow-hidden pb-16 pt-36 text-center lg:pt-44 ${s.video ? "bg-[#1A1A1A] text-white lg:pb-24 lg:pt-56" : ""}`}>
+      {s.banner && (
+        <div data-testid="service-banner" className="bg-[#0B0D12] pt-[84px]">
+          <img src={s.banner} alt={s.bannerAlt} className="mx-auto block w-full max-w-[2000px]" />
+        </div>
+      )}
+      <section className={`relative overflow-hidden pb-16 text-center ${s.banner ? "pt-16 lg:pt-20" : "pt-36 lg:pt-44"} ${s.video ? "bg-[#1A1A1A] text-white lg:pb-24 lg:pt-56" : ""}`}>
         {s.video ? (
           <>
             <video key={s.video} data-testid="service-video" src={s.video} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
@@ -46,12 +51,6 @@ export default function ServicePage() {
           <div className="mt-6"><Eyebrow light={!s.video}>Smart building · {s.name}</Eyebrow></div>
           <h1 data-testid="service-heading" className="font-display mt-6 text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">{s.title} <span className="text-[#F26A1B]">{s.accent}</span></h1>
           <p className={`mx-auto mt-6 max-w-2xl text-base md:text-lg ${s.video ? "text-zinc-200" : "text-[#5F6368]"}`}>{s.intro}</p>
-          <nav aria-label="Services" className="mt-10 inline-flex flex-wrap justify-center rounded-full border border-[#EDEDED] bg-white p-1" data-testid="service-tabs">
-            {SERVICES.map((x) => (
-              <Link key={x.id} to={`/services/${x.id}`} data-testid={`service-tab-${x.id}`} aria-current={x.id === s.id ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${x.id === s.id ? "bg-[#F26A1B] text-[#111111]" : "text-[#5F6368] hover:text-[#111111]"}`}>{x.name}</Link>
-            ))}
-          </nav>
         </div>
       </section>
       {s.id === "automation" && (

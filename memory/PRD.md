@@ -169,3 +169,5 @@ User choices: own homes (stock images until own photos), quote/enquiry form + on
 - Modular Homes page: HomeTypeCompare (Container / Metal Frame / Modular; user-supplied indicative costs, build times, sizes). 5-month wording kept alongside ~25 week timeline at user request.
 
 - Automation service page: ABB "Everything connected in one app" block (AbbIntro, shared with home page) under the video header.
+
+- Service pages: tab selector removed from banners. Security page: user banner image (Ajax + NYX), content rewritten for Ajax wireless alarm and NYX 24-hour colour CCTV / PTZ, custom SEO title/description, llms.txt line.
