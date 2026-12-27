@@ -35,7 +35,7 @@ export default function ServicePage() {
       <SmoothScroll />
       <Nav />
       {s.banner && (
-        <div data-testid="service-banner" className="mx-auto max-w-[1440px] px-5 pt-[108px] sm:px-8 lg:px-12">
+        <div data-testid="service-banner" className="bg-[#0B0D12] pt-[84px]">
           <img src={s.banner} alt={s.bannerAlt} className="block w-full" />
         </div>
       )}
