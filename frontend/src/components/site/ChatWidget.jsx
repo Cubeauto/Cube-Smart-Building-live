@@ -122,7 +122,7 @@ export const ChatWidget = () => {
             <button type="submit" data-testid="chat-send-button" disabled={busy || ended || !text.trim()} aria-label="Send" className="bg-[#F26A1B] px-3 text-[#111111] disabled:opacity-50"><Send className="h-4 w-4" /></button>
           </form>
           {lead.step === "idle" && <button type="button" data-testid="chat-lead-open" onClick={() => setLead((l) => ({ ...l, step: "form" }))} className="mx-3 mb-2 border border-[#F26A1B] px-3 py-2 text-sm font-semibold text-[#111111] hover:bg-[#F26A1B]/10">Request a call back</button>}
-          <p className="px-3 pb-3 text-[11px] text-[#5F6368]">AI answers can be wrong. Chats are saved so the Cube team can review them.</p>
+          <p className="px-3 pb-3 text-[11px] text-[#5F6368]">AI answers can be wrong. Chats are saved so the Cube team can review them. <a href="/privacy" data-testid="chat-privacy-link" className="underline">Privacy</a></p>
         </div>
       )}
       {!open && !nudgeOff && items.length === 1 && pageTopic(pathname) && (

@@ -13,6 +13,7 @@ import ModularHomesPage from "@/pages/ModularHomes";
 import ServicePage from "@/pages/Service";
 import BlogPage from "@/pages/Blog";
 import BlogPostPage from "@/pages/BlogPost";
+import { PrivacyPage, TermsPage } from "@/pages/Legal";
 import GuidePage, { GuidesPage } from "@/pages/Guides";
 
 function App() {
@@ -27,6 +28,8 @@ function App() {
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:id" element={<BlogPostPage />} />
         <Route path="/services/:id" element={<ServicePage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         <Route path="/guides" element={<GuidesPage />} />
         <Route path="/guides/:id" element={<GuidePage />} />
         <Route path="/*" element={
