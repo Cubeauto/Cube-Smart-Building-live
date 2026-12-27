@@ -6,6 +6,13 @@ import { API } from "../../lib/api";
 import { CONTACT } from "../../lib/content";
 
 const HELLO = { role: "assistant", content: "Hi, I'm Cube's AI assistant. I'm here 24 hours a day. Ask me about modular homes, automation, security, networking or energy." };
+const TOPICS = [
+  { name: "Modular Homes", questions: ["How long does a modular home take to build?", "What does 95% built in the factory mean?", "Which home designs do you offer?"] },
+  { name: "Automation", questions: ["What can a smart home system control?", "Can automation be added to an existing home?", "Can I control everything from one app?"] },
+  { name: "Security", questions: ["What security systems do you install?", "Do the cameras record in colour at night?", "Can I check my alarm and cameras from my phone?"] },
+  { name: "Networking", questions: ["How do I get strong Wi-Fi in every room?", "What is UniFi WiFi 6?", "Should I plan data cabling before building?"] },
+  { name: "Energy", questions: ["Can solar and a battery run my home in a blackout?", "What battery systems do you install?", "Can I see my energy use in an app?"] },
+];
 const sessionId = () => {
   let id = sessionStorage.getItem("cube-chat-id");
   if (!id) { id = crypto.randomUUID(); sessionStorage.setItem("cube-chat-id", id); }
@@ -19,14 +26,15 @@ export const ChatWidget = () => {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [ended, setEnded] = useState(false);
+  const [topic, setTopic] = useState(null);
   const [lead, setLead] = useState({ step: "idle", name: "", phone: "", email: "" });
   const endRef = useRef(null);
   useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [items, busy, open, lead.step]);
   if (/^\/(admin|sign-in|sign-up)/.test(pathname)) return null;
 
-  const send = async (e) => {
-    e.preventDefault();
-    const message = text.trim();
+  const send = async (e, quick) => {
+    e?.preventDefault();
+    const message = (quick || text).trim();
     if (!message || busy || ended) return;
     setItems((m) => [...m, { role: "user", content: message }]);
     setText("");
@@ -71,6 +79,23 @@ export const ChatWidget = () => {
             {items.map((m, i) => (
               <p key={i} data-testid={`chat-message-${m.role}`} className={`max-w-[85%] whitespace-pre-wrap px-3.5 py-2.5 text-sm leading-relaxed ${m.role === "user" ? "ml-auto bg-[#F26A1B] text-[#111111]" : "border border-[#EDEDED] bg-white text-[#111111]"}`}>{m.content}</p>
             ))}
+            {items.length === 1 && !busy && (
+              <div data-testid="chat-quick-options" className="space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#5F6368]">{topic ? `${topic.name}: tap a question` : "What would you like to know about?"}</p>
+                {topic
+                  ? <>
+                      {topic.questions.map((q, i) => (
+                        <button key={q} type="button" data-testid={`chat-quick-question-${i + 1}`} onClick={() => send(null, q)} className="block w-full border border-[#F26A1B] bg-white px-3 py-2 text-left text-sm text-[#111111] transition-colors hover:bg-[#F26A1B]/10">{q}</button>
+                      ))}
+                      <button type="button" data-testid="chat-quick-back" onClick={() => setTopic(null)} className="text-xs text-[#5F6368] underline">Back to topics</button>
+                    </>
+                  : TOPICS.map((t, i) => (
+                      <button key={t.name} type="button" data-testid={`chat-topic-${i + 1}`} onClick={() => setTopic(t)} className="flex w-full items-center gap-3 border border-[#DADADA] bg-white px-3 py-2 text-left text-sm font-medium text-[#111111] transition-colors hover:border-[#F26A1B]">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center bg-[#1A1A1A] text-xs font-bold text-white">{i + 1}</span>{t.name}
+                      </button>
+                    ))}
+              </div>
+            )}
             {busy && <p data-testid="chat-typing" className="flex w-fit items-center gap-2 border border-[#EDEDED] bg-white px-3.5 py-2.5 text-sm text-[#5F6368]"><Loader2 className="h-4 w-4 animate-spin" /> Typing…</p>}
             {(lead.step === "form" || lead.step === "sending") && (
               <form onSubmit={sendLead} data-testid="chat-lead-form" className="space-y-2 border border-[#F26A1B] bg-white p-3">

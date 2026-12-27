@@ -97,7 +97,13 @@ export default function BlogPostPage() {
     window.__lenis?.scrollTo(0, { immediate: true });
     setState({ loading: true, p: null });
     if (!API) { setState({ loading: false, p: null }); return undefined; }
-    axios.get(`${API}/blog/${id}`).then((r) => live && setState({ loading: false, p: r.data }))
+    axios.get(`${API}/blog/${id}`).then((r) => {
+      if (!live) return;
+      setState({ loading: false, p: r.data });
+      let visitor = localStorage.getItem("cube-visitor");
+      if (!visitor) { visitor = crypto.randomUUID(); localStorage.setItem("cube-visitor", visitor); }
+      axios.post(`${API}/blog/${id}/view`, { visitor }).catch(() => {});
+    })
       .catch(() => live && setState({ loading: false, p: null }));
     return () => { live = false; };
   }, [id]);

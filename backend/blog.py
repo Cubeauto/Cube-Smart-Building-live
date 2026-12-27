@@ -120,6 +120,10 @@ class GenerateIn(BaseModel):
     topic: str = Field(default="", max_length=200)
 
 
+class ViewIn(BaseModel):
+    visitor: str = Field(min_length=8, max_length=64, pattern=r"^[A-Za-z0-9-]+$")
+
+
 class SettingsIn(BaseModel):
     auto_enabled: Optional[bool] = None
     auto_publish: Optional[bool] = None
@@ -178,6 +182,15 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
             slug, n = f"{base}-{n}", n + 1
         return slug
 
+    async def readers_line() -> str:
+        """One line for the Monday email: how many visitors opened the latest published article in the last 7 days."""
+        last = await db.posts.find_one(PUBLIC, {"_id": 0, "id": 1, "title": 1}, sort=[("published_at", -1)])
+        if not last:
+            return ""
+        since = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+        n = await db.blog_views.count_documents({"post_id": last["id"], "at": {"$gte": since}})
+        return f"<p>Your latest published article, <strong>{escape(last['title'])}</strong>, was opened by {n} visitor{'' if n == 1 else 's'} in the last 7 days.</p>"
+
     async def write_draft(topic: str, weekly: bool = False) -> None:
         """Runs in the background: asks the model for one article and saves it as a draft."""
         try:
@@ -193,6 +206,7 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
                         keywords=[str(k)[:60] for k in data.get("keywords", [])][:12],
                         faq=[Faq(q=str(f["q"])[:200], a=str(f["a"])[:800]) for f in data.get("faq", [])][:8])
             # Only the weekly article can go live on its own, only when the admin switched that on, and never if it came back thin.
+            report = await readers_line() if weekly else ""
             live = weekly and (await settings())["auto_publish"] and len(post.body) >= 1500
             if live:
                 post.status, post.published_at = "published", _now()
@@ -200,10 +214,10 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
             await set_settings(generating=False, last_error="", last_run_at=_now())
             if live:
                 await notify("New blog article published", f"<p>This week's article was published automatically:</p><p><strong>{escape(post.title)}</strong></p>"
-                             "<p>You can read, edit or hide it from the Blog tab on your website's admin page.</p>")
+                             "<p>You can read, edit or hide it from the Blog tab on your website's admin page.</p>" + report)
                 return
             await notify("New blog draft ready to review", f"<p>A new blog draft is waiting for your approval:</p><p><strong>{escape(post.title)}</strong></p>"
-                         "<p>Open the Blog tab on your website's admin page to read, edit and publish it. It is not visible to visitors until you publish.</p>")
+                         "<p>Open the Blog tab on your website's admin page to read, edit and publish it. It is not visible to visitors until you publish.</p>" + report)
         except Exception as exc:
             logger.error("Blog draft failed: %s", exc)
             message = "Your AI balance has run out. Top up the Universal Key in your Emergent profile." if "budget" in str(exc).lower() else "The article could not be written. Please try again."
@@ -231,6 +245,12 @@ def build_router(db, require_admin: Callable, notify: Callable) -> APIRouter:
         if not doc:
             raise HTTPException(404, "Article not found")
         return doc
+
+    @router.post("/blog/{post_id}/view", status_code=204)
+    async def count_view(post_id: str, data: ViewIn):
+        # One row per browser per article, so reloading the page does not inflate the count.
+        if await db.posts.find_one({**PUBLIC, "id": post_id}, {"_id": 0, "id": 1}):
+            await db.blog_views.update_one({"post_id": post_id, "visitor": data.visitor}, {"$setOnInsert": {"at": _now()}}, upsert=True)
 
     @router.get("/share/blog/{post_id}", response_class=HTMLResponse)
     async def share_page(post_id: str, request: Request):

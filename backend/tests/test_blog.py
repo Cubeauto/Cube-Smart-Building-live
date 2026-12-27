@@ -93,3 +93,12 @@ def test_auto_publish_switch_and_chat_summary_cron(c):
     finally:
         c.put("/api/admin/blog/settings", json={"auto_publish": before["auto_publish"]})
     assert c.post("/api/cron/chat-summary", json={}).status_code == 401
+
+
+def test_view_counted_once_per_visitor(c):
+    posts = c.get("/api/blog").json()
+    assert c.post("/api/blog/TEST_missing/view", json={"visitor": "TEST-visitor-1"}).status_code == 204
+    assert c.post("/api/blog/x/view", json={"visitor": "<bad>"}).status_code == 422
+    if posts:
+        for _ in range(2):
+            assert c.post(f"/api/blog/{posts[0]['id']}/view", json={"visitor": "TEST-visitor-1"}).status_code == 204
