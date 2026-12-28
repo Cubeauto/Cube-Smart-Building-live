@@ -33,14 +33,14 @@ export const Hero = () => {
       <div className="absolute inset-0 bg-[#1A1A1A]/70" />
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#1A1A1A] to-transparent" />
       <div className="relative mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 text-center sm:px-8">
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="font-mono text-xs uppercase tracking-[0.3em] text-[#F26A1B]">
-          <span className="mr-3 inline-block h-2 w-2 bg-[#F26A1B]" />Cube Smart Building · {CONTACT.coverage}
-        </motion.p>
-        <h1 data-testid="hero-heading" className="font-display mt-6 text-[2.5rem] font-extrabold uppercase leading-[0.95] tracking-[-0.03em] sm:text-6xl lg:text-[5.2rem]">
+        <motion.h1 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} data-testid="hero-heading" className="font-mono text-xs uppercase tracking-[0.3em] text-[#F26A1B]">
+          <span className="mr-3 inline-block h-2 w-2 bg-[#F26A1B]" />Smart modular homes and home automation, {CONTACT.coverage}
+        </motion.h1>
+        <p data-testid="hero-tagline" className="font-display mt-6 text-[2.5rem] font-extrabold uppercase leading-[0.95] tracking-[-0.03em] sm:text-6xl lg:text-[5.2rem]">
           {LINES.map((l, i) => <MaskLine key={l} text={l} i={i} />)}
-        </h1>
+        </p>
         <motion.p {...fadeUp(1.7)} data-testid="hero-subtitle" className="mt-7 max-w-2xl text-base leading-relaxed text-zinc-300 md:text-lg">
-          Smart building systems designed and installed as one: automation, security, networking and energy, for the home you already live in and for our modular homes, which are 95% factory built.
+          Cube Smart Building supplies modular homes, 95% factory built, and installs smart home systems across Australia. Automation, security, networking and energy are designed as one system, for a new modular home or the home you already live in.
         </motion.p>
         <motion.div {...fadeUp(1.85)} className="mt-9 flex flex-wrap justify-center gap-3">
           <button data-testid="hero-cta-configure" onClick={() => scrollToId("builder")} className="btn-primary">Build your package <ArrowDownRight className="h-4 w-4" /></button>

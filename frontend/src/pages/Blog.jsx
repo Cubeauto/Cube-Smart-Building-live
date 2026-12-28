@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import { ArrowUpRight, Loader2 } from "lucide-react";
 import { API } from "../lib/api";
+import { serverData } from "../lib/serverData";
 import { photoUrl } from "../lib/portfolio";
 import { useSeo } from "../lib/seo";
 import { Nav } from "../components/site/Nav";
@@ -11,7 +12,7 @@ import { SmoothScroll } from "../components/site/SmoothScroll";
 import { PageCTA } from "../components/site/PageCTA";
 import { Eyebrow } from "../components/site/Reveal";
 
-export const formatDate = (iso) => (iso ? new Date(iso).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" }) : "");
+export const formatDate = (iso) => (iso ? new Date(iso).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "Australia/Brisbane" }) : "");
 
 export const PostCard = ({ p, large = false }) => (
   <Link to={`/blog/${p.id}`} data-testid={`blog-card-${p.id}`} className={`group block ${large ? "md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-2 lg:gap-10" : ""}`}>
@@ -28,7 +29,7 @@ export const PostCard = ({ p, large = false }) => (
 );
 
 export default function BlogPage() {
-  const [state, setState] = useState({ loading: true, items: [] });
+  const [state, setState] = useState(() => { const items = serverData("/api/blog"); return { loading: !items, items: items ?? [] }; });
   useSeo({
     title: "Smart Home and Modular Building Blog Australia | Cube Smart Building",
     keywords: "smart home blog Australia, modular home guides, home automation tips, home security advice, solar battery guide Australia",
@@ -38,7 +39,7 @@ export default function BlogPage() {
     window.scrollTo(0, 0);
     window.__lenis?.scrollTo(0, { immediate: true });
     axios.get(`${API}/blog`).then((r) => setState({ loading: false, items: Array.isArray(r.data) ? r.data : [] }))
-      .catch(() => setState({ loading: false, items: [] }));
+      .catch(() => setState((s) => ({ ...s, loading: false })));
   }, []);
   const { loading, items } = state;
   return (

@@ -5,8 +5,9 @@ import { cookieChoice } from "../components/site/CookieBanner";
 import ReactMarkdown from "react-markdown";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { API } from "../lib/api";
+import { serverData } from "../lib/serverData";
 import { photoUrl } from "../lib/portfolio";
-import { useSeo } from "../lib/seo";
+import { useSeo, BUSINESS_REF, SITE_URL } from "../lib/seo";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
@@ -47,9 +48,10 @@ const articleLd = (p) => ({
   "@graph": [
     {
       "@type": "BlogPosting", headline: p.title, description: p.meta_description || p.excerpt, datePublished: p.published_at,
+      mainEntityOfPage: `${SITE_URL}/blog/${p.id}`,
       inLanguage: "en-AU", keywords: (p.keywords ?? []).join(", "),
-      author: { "@type": "Organization", name: "Cube Smart Building Group" },
-      publisher: { "@type": "Organization", name: "Cube Smart Building Group" },
+      author: BUSINESS_REF,
+      publisher: BUSINESS_REF,
     },
     ...(p.faq?.length ? [{ "@type": "FAQPage", mainEntity: p.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
   ],
@@ -91,12 +93,13 @@ const Article = ({ p }) => (
 
 export default function BlogPostPage() {
   const { id } = useParams();
-  const [state, setState] = useState({ loading: true, p: null });
+  const [state, setState] = useState(() => { const p = serverData(`/api/blog/${id}`) ?? null; return { loading: !p, p }; });
   useEffect(() => {
     let live = true;
     window.scrollTo(0, 0);
     window.__lenis?.scrollTo(0, { immediate: true });
-    setState({ loading: true, p: null });
+    const ready = serverData(`/api/blog/${id}`) ?? null;
+    setState({ loading: !ready, p: ready });
     axios.get(`${API}/blog/${id}`).then((r) => {
       if (!live) return;
       setState({ loading: false, p: r.data });
@@ -105,7 +108,7 @@ export default function BlogPostPage() {
       if (!visitor) { visitor = crypto.randomUUID(); localStorage.setItem("cube-visitor", visitor); }
       axios.post(`${API}/blog/${id}/view`, { visitor }).catch(() => {});
     })
-      .catch(() => live && setState({ loading: false, p: null }));
+      .catch(() => live && setState({ loading: false, p: ready }));
     return () => { live = false; };
   }, [id]);
   const { loading, p } = state;

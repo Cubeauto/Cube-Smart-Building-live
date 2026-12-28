@@ -4,10 +4,10 @@ import { LayoutPanelTop, ShieldCheck, Wifi, Sun } from "lucide-react";
 export const SERVICES = [
   {
     id: "automation", name: "Automation",
-    seoTitle: "Home Automation and ABB-free@home Installers, Australia-Wide",
+    seoTitle: "Smart Home Automation with ABB-free@home",
     seoDescription: "Smart home automation by Cube Smart Building: ABB-free@home lighting, climate, blinds, music and voice control for new and existing homes. Servicing Australia-wide.",
     keywords: "home automation Australia, smart home installer Australia, ABB free@home, ABB free@home installer, smart lighting control, motorised blinds, multi-room audio, climate control, smart home app, Alexa Google HomeKit", video: "https://cubeautomation.com.au/public/front/video/Cube-N.mp4", icon: LayoutPanelTop, short: "ABB free@home lighting, climate, blinds and music",
-    title: "Home automation", accent: "that just works.",
+    title: "Smart home automation", accent: "that just works.",
     intro: "Lighting, climate, blinds, music and door access brought together in one ABB-free@home system, controlled from wall panels, one app or your voice.",
     features: [
       ["Smart lighting", "Dimming, scenes and schedules in every room."],
@@ -31,7 +31,7 @@ export const SERVICES = [
     id: "security", name: "Security", icon: ShieldCheck, short: "Ajax alarm, NYX colour CCTV, intercom and access",
     banner: "/images/security-ajax-nyx-banner.webp",
     bannerAlt: "Total protection, smart control: Ajax wireless alarm hub and motion detector beside an NYX pan-tilt-zoom CCTV camera",
-    seoTitle: "Ajax Alarms and NYX 24-Hour Colour CCTV, Australia-Wide",
+    seoTitle: "Home Security: Ajax Alarms, NYX CCTV",
     keywords: "home security Australia, Ajax alarm installer Australia, Ajax wireless alarm, NYX CCTV, 24 hour colour CCTV, PTZ camera, security cameras, video intercom, smart locks, access control",
     seoDescription: "Home security by Cube Smart Building: Ajax wireless intrusion alarms, NYX 24-hour colour CCTV with 360° PTZ cameras, and instant mobile alerts. Servicing Australia-wide.",
     title: "Home security", accent: "with Ajax and NYX.",
@@ -57,7 +57,7 @@ export const SERVICES = [
   },
   {
     id: "networking", name: "Networking",
-    seoTitle: "UniFi WiFi 6 Home Networking and Data Cabling, Australia-Wide",
+    seoTitle: "UniFi Home Wi-Fi and Data Cabling",
     seoDescription: "Home networking by Cube Smart Building: UniFi WiFi 6 access points, seamless mesh coverage, structured data cabling and network racks for new and existing homes. Servicing Australia-wide.",
     keywords: "home networking Australia, UniFi installer Australia, WiFi 6 home network, mesh WiFi, data cabling, structured cabling, network rack, whole home Wi-Fi, home office network",
     banner: "/images/networking-banner.webp",
@@ -85,7 +85,7 @@ export const SERVICES = [
   },
   {
     id: "energy", name: "Energy",
-    seoTitle: "Solar, Sigenergy Battery Storage and EV Charging, Australia-Wide",
+    seoTitle: "Solar, Home Battery and EV Charging",
     seoDescription: "Home energy by Cube Smart Building: rooftop solar, Sigenergy LFP battery storage with backup power, energy monitoring and EV charging for new and existing homes. Servicing Australia-wide.",
     keywords: "solar and battery Australia, home battery installer Australia, Sigenergy battery, LFP home battery, backup power, solar panels, energy monitoring, EV charger installation, ABB EV charger",
     banner: "/images/energy-banner.webp",

@@ -148,7 +148,7 @@ export const CITIES = [
     smart: "Solar with a battery, energy monitoring and automated blinds fit well. Scenes that pre-cool the home before a hot afternoon are a simple addition.",
   },
   {
-    id: "gold-coast", name: "Gold Coast", short: "Gold Coast", city: true, state: "queensland",
+    id: "gold-coast", name: "Gold Coast", in: "on the", short: "Gold Coast", city: true, state: "queensland",
     places: ["Southport", "Burleigh Heads", "Coomera", "Robina", "Hinterland", "Tweed Heads"],
     intro: "The Gold Coast is where Cube began. It is warm and humid, with salt air near the beaches and cooler, wetter hinterland behind.",
     climate: [
@@ -183,8 +183,8 @@ export const CITIES = [
 ];
 
 export const guideFaq = (g) => [
-  { q: `Does Cube Smart Building service ${g.name}?`, a: `Yes. Cube Smart Building services customers Australia-wide, including ${g.name}. Tell us where your block is and we will talk through delivery and site access.` },
+  { q: `Does Cube Smart Building service ${g.in ? "the " : ""}${g.name}?`, a: `Yes. Cube Smart Building services customers Australia-wide, including ${g.in ? "the " : ""}${g.name}. Tell us where your block is and we will talk through delivery and site access.` },
   { q: `Can a modular home be designed for the ${g.short} climate?`, a: "Yes. Insulation, glazing, shading and exterior finishes are chosen to suit your site. Final plans are drawn for your block and its conditions." },
-  { q: `What approvals does a modular home need in ${g.short}?`, a: "Approval requirements differ between states and councils and change over time. Check with your local council or a building certifier for what applies to your block." },
+  { q: `What approvals does a modular home need ${g.in ?? "in"} ${g.short}?`, a: "Approval requirements differ between states and councils and change over time. Check with your local council or a building certifier for what applies to your block." },
   { q: "Can smart systems be added to an existing home?", a: "Yes. Automation, security, networking and energy systems can be added to an existing home as well as built into a new modular one." },
 ];

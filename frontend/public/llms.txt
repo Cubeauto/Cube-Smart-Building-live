@@ -13,6 +13,8 @@
 ## Key pages
 - /: overview of homes, smart systems, process and enquiry form
 - /services/automation, /services/security, /services/networking, /services/energy: what each smart building service includes, how it works and common questions
+- /smart-home: guide to smart homes in Australia: what one includes, wired or wireless, planning steps and questions to ask an installer
+- /smart-home/brisbane, /smart-home/gold-coast: smart home installation in Brisbane and on the Gold Coast, local planning points, past work and common questions
 - /modular-homes: all single and double storey modular home designs
 - /homes/monolith-60: compact single storey home
 - /homes/monolith-120: single storey family home
@@ -26,7 +28,13 @@
 - Home designs, floor plans and images on the site are indicative samples.
 - Blog articles are general information, not advice; rules, rebates and costs differ between Australian states.
 
+## Contact
+- Website: https://www.cubesmartbuilding.com.au
+- Phone: 1300 991 272
+- Email: 101@cubesmartbuilding.com.au
+
 ## Service area
+- Smart home installation in Brisbane and on the Gold Coast, Queensland, where Cube began.
 - Australia-wide: New South Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania, the Australian Capital Territory and the Northern Territory.
 
 ## Products and topics

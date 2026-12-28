@@ -5,11 +5,11 @@ import { CONTACT } from "../../lib/content";
 import { Logo } from "./Logo";
 import { useGoTo } from "../../lib/api";
 
-const SITE = [["smart", "Smart systems"], ["upgrade", "Upgrades"], ["process", "Process"], ["builder", "Build your package"], ["/portfolio", "Portfolio"], ["/blog", "Blog"], ["/guides", "State & city guides"], ["faq", "FAQ"]];
+const SITE = [["smart", "Smart systems"], ["upgrade", "Upgrades"], ["process", "Process"], ["builder", "Build your package"], ["/portfolio", "Portfolio"], ["/blog", "Blog"], ["/smart-home", "Smart home guide"], ["/smart-home/brisbane", "Smart homes Brisbane"], ["/smart-home/gold-coast", "Smart homes Gold Coast"], ["/guides", "State & city guides"], ["faq", "FAQ"]];
 const linkClass = "whitespace-nowrap text-left text-[13px] leading-5 text-zinc-400 transition-colors hover:text-white";
 
 const SiteLink = ({ id, label, goTo }) => (id.startsWith("/")
-  ? <Link to={id} data-testid={`footer-link-${id.slice(1)}`} className={linkClass}>{label}</Link>
+  ? <Link to={id} data-testid={`footer-link-${id.slice(1).replace("/", "-")}`} className={linkClass}>{label}</Link>
   : <button data-testid={`footer-link-${id}`} onClick={() => goTo(id)} className={linkClass}>{label}</button>);
 
 export const Footer = () => {
@@ -26,7 +26,7 @@ export const Footer = () => {
           </div>
           <nav aria-label="Site" data-testid="footer-site-links" className="md:col-span-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Site</p>
-            <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 md:grid-flow-col md:auto-cols-max md:grid-cols-none md:grid-rows-2 md:justify-start md:gap-x-9">
+            <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 md:grid-cols-1 lg:grid-cols-2 xl:grid-flow-col xl:auto-cols-max xl:grid-cols-none xl:grid-rows-4 xl:justify-start xl:gap-x-9">
               {SITE.map(([id, l]) => <SiteLink key={id} id={id} label={l} goTo={goTo} />)}
             </div>
           </nav>

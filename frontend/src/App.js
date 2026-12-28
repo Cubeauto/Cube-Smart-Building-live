@@ -10,6 +10,8 @@ import PortfolioPage from "@/pages/Portfolio";
 import ProjectDetailPage from "@/pages/ProjectDetail";
 import ModularHomesPage from "@/pages/ModularHomes";
 import ServicePage from "@/pages/Service";
+import SmartHomePage from "@/pages/SmartHome";
+import SmartCityPage from "@/pages/SmartCity";
 import BlogPage from "@/pages/Blog";
 import BlogPostPage from "@/pages/BlogPost";
 import { PrivacyPage, TermsPage } from "@/pages/Legal";
@@ -32,6 +34,8 @@ function App() {
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:id" element={<BlogPostPage />} />
         <Route path="/services/:id" element={<ServicePage />} />
+        <Route path="/smart-home" element={<SmartHomePage />} />
+        <Route path="/smart-home/:id" element={<SmartCityPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/guides" element={<GuidesPage />} />
