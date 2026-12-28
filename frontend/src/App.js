@@ -1,5 +1,5 @@
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "sonner";
 import { CookieBanner } from "@/components/site/CookieBanner";
 import { ChatWidget } from "@/components/site/ChatWidget";
@@ -15,11 +15,11 @@ import ServicePage from "@/pages/Service";
 import BlogPage from "@/pages/Blog";
 import BlogPostPage from "@/pages/BlogPost";
 import { PrivacyPage, TermsPage } from "@/pages/Legal";
-import GuidePage, { GuidesPage } from "@/pages/Guides";
+import GuidesPage, { GuidesPage as Guides } from "@/pages/Guides";
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/modular-homes" element={<ModularHomesPage />} />
@@ -32,7 +32,7 @@ function App() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/guides" element={<GuidesPage />} />
-        <Route path="/guides/:id" element={<GuidePage />} />
+        <Route path="/guides/:id" element={<Guides />} />
         <Route path="/*" element={
           <ClerkAuthProvider>
             <Routes>
@@ -47,7 +47,7 @@ function App() {
       <ChatWidget />
       <CookieBanner />
       <Toaster position="bottom-right" theme="light" richColors />
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
