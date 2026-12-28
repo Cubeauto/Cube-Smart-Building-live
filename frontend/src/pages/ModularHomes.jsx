@@ -62,7 +62,7 @@ export default function ModularHomesPage() {
         <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <Eyebrow light>Modular homes</Eyebrow>
           <h1 data-testid="modular-homes-heading" className="font-display mt-6 max-w-4xl text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">Modular homes, <span className="text-[#F26A1B]">ready to think.</span></h1>
-          <p className="mt-6 max-w-2xl text-base text-[#5F6368] md:text-lg">Four sample designs to start from. Open any home to see its floor plan, room sizes, facades and interiors, or send it straight to the package builder.</p>
+          <p className="mt-6 max-w-2xl text-base text-[#5F6368] md:text-lg">Prefab modular homes for families, granny flats and dual living, for sites in Brisbane, on the Gold Coast and Australia-wide. Start with four sample designs. Open any home to see its floor plan, room sizes, facades and interiors, or send it straight to the package builder.</p>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-testid="modular-homes-points">
             {POINTS.map(([Icon, t, d]) => (
               <div key={t} className="rounded-[24px] border border-[#EDEDED] bg-white p-6">

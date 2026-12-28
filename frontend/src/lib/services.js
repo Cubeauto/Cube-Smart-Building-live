@@ -9,6 +9,10 @@ export const SERVICES = [
     keywords: "home automation Australia, smart home installer Australia, ABB free@home, ABB free@home installer, smart lighting control, motorised blinds, multi-room audio, climate control, smart home app, Alexa Google HomeKit", video: "https://cubeautomation.com.au/public/front/video/Cube-N.mp4", icon: LayoutPanelTop, short: "ABB free@home lighting, climate, blinds and music",
     title: "Smart home automation", accent: "that just works.",
     intro: "Lighting, climate, blinds, music and door access brought together in one ABB-free@home system, controlled from wall panels, one app or your voice.",
+    about: { heading: "Smart home installers for new builds and existing homes", text: [
+      "Cube Smart Building is a smart home installer working with ABB free@home. We design and install home automation for new builds, renovations and homes you already live in, using wired or wireless devices to suit the building.",
+      "One home automation system can cover smart lighting control, motorised blinds, climate control, multi-room audio, door entry and voice control. You can start with a few rooms and add more later.",
+    ] },
     features: [
       ["Smart lighting", "Dimming, scenes and schedules in every room."],
       ["Heating and cooling", "Climate zones you can set room by room and control from anywhere."],
@@ -36,6 +40,10 @@ export const SERVICES = [
     seoDescription: "Home security by Cube Smart Building: Ajax wireless intrusion alarms, NYX 24-hour colour CCTV with 360° PTZ cameras, and instant mobile alerts. Servicing Australia-wide.",
     title: "Home security", accent: "with Ajax and NYX.",
     intro: "An Ajax wireless intrusion alarm and NYX 24-hour colour CCTV, planned together with intercom and door access, so you can see and control your home's security from your phone.",
+    about: { heading: "Alarm, security camera and access control installation", text: [
+      "Cube Smart Building installs home security systems for new and existing homes: wireless alarms, CCTV and security cameras, video intercoms, smart locks and access control for doors, garages and gates.",
+      "We plan security camera positions, alarm sensors and door access together, and link the intercom and smart locks with your home automation. Alerts and camera views come to your phone.",
+    ] },
     features: [
       ["Ajax wireless intrusion alarm", "An Ajax hub with wireless sensors on doors, windows and living areas, so there is no cabling through finished walls."],
       ["Motion detectors with photo", "Ajax motion detectors can take a photo when triggered, so you can see what set the alarm off."],
@@ -64,6 +72,10 @@ export const SERVICES = [
     bannerAlt: "UniFi WiFi 6 networking: ceiling access point, network switch and gateway, with high-speed WiFi 6, mesh coverage, security and app control", icon: Wifi, short: "UniFi WiFi 6, mesh coverage and data cabling",
     title: "UniFi WiFi 6 networking", accent: "for the whole home.",
     intro: "A UniFi network with WiFi 6 access points, seamless mesh coverage and proper data cabling, secured and managed from one app, so every room and every smart device stays connected.",
+    about: { heading: "Home networking, data cabling and Wi-Fi installation", text: [
+      "Cube Smart Building installs home networking for new and existing homes: data cabling, network racks, switches and Wi-Fi access points. If you have Wi-Fi black spots, we check the coverage first, then recommend where a cabled access point will help.",
+      "A home office, streaming TVs, security cameras and smart home devices all share the same home network, so we plan it around everything you want to connect, indoors and outdoors.",
+    ] },
     features: [
       ["High-speed WiFi 6", "UniFi WiFi 6 access points built to handle many phones, TVs, cameras and smart devices at once."],
       ["Seamless mesh coverage", "Access points placed through the home and outdoors work as one network, so you stay connected as you move."],
@@ -92,6 +104,10 @@ export const SERVICES = [
     bannerAlt: "Solar and battery: rooftop solar panels and a Sigenergy home battery, with 48 kWh LFP capacity, backup power and mySigen app control", icon: Sun, short: "Solar, battery, monitoring and EV charging",
     title: "Home energy", accent: "you can see and manage.",
     intro: "Rooftop solar, battery storage, energy monitoring and EV charging designed as one system, so you can see what your home makes and uses.",
+    about: { heading: "Solar panel, home battery and EV charger installation", text: [
+      "Cube Smart Building installs solar panels, home batteries, EV chargers and home energy management for new and existing homes. We size the system from your power use, your roof and what you plan to add later.",
+      "Energy management brings it together. It shows what your solar panels make and what your home uses, and can run larger loads such as EV charging when solar power is available.",
+    ] },
     features: [
       ["Rooftop solar", "Panels sized and positioned to suit your roof and how you use power."],
       ["Battery storage", "Store solar energy for the evening, with backup options to discuss."],
@@ -114,7 +130,7 @@ export const SERVICES = [
 ];
 
 export const MODULAR_FAQ = [
-  ["What is a modular home?", "A modular home is built as finished sections, called modules, in a factory. The modules are then transported to your block, set in place, joined and connected."],
+  ["What is a modular home?", "A modular home, sometimes called a prefab or prefabricated home, is built as finished sections, called modules, in a factory. The modules are then transported to your block, set in place, joined and connected."],
   ["How much of a Cube modular home is built in the factory?", "About 95% of the construction is completed in the factory, including the steel frame, cladding, services, linings, kitchen and smart systems. The remaining 5% or so is finished on your site."],
   ["How long does a modular home take to build?", "Around 5 months from start to finish, compared with around 12 months for a typical site build. Times vary with the design, approvals and your site."],
   ["Do you build single and double storey modular homes?", "Yes. The Monolith designs are single storey and the Apex designs are double storey, and layouts can be adjusted to suit your block and how you live."],
