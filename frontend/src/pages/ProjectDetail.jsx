@@ -5,6 +5,7 @@ import axios from "axios";
 import { motion } from "framer-motion";
 import { ArrowLeft, Check, Loader2, MapPin, Quote } from "lucide-react";
 import { API } from "../lib/api";
+import { serverData } from "../lib/serverData";
 import { photoUrl, hasReview, useProjects } from "../lib/portfolio";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
@@ -100,14 +101,15 @@ const More = ({ id }) => {
 
 export default function ProjectDetailPage() {
   const { id } = useParams();
-  const [state, setState] = useState({ loading: true, p: null });
+  const [state, setState] = useState(() => { const p = serverData(`/api/projects/${id}`) ?? null; return { loading: !p, p }; });
   useEffect(() => {
     let live = true;
     window.scrollTo(0, 0);
     window.__lenis?.scrollTo(0, { immediate: true });
-    setState({ loading: true, p: null });
+    const ready = serverData(`/api/projects/${id}`) ?? null;
+    setState({ loading: !ready, p: ready });
     axios.get(`${API}/projects/${id}`).then((r) => live && setState({ loading: false, p: r.data }))
-      .catch(() => live && setState({ loading: false, p: null }));
+      .catch(() => live && setState({ loading: false, p: ready }));
     return () => { live = false; };
   }, [id]);
   useSeo({ title: state.p ? `${state.p.title} | Cube Smart Building` : "", description: state.p ? (state.p.summary || "").slice(0, 160) : "", keywords: state.p ? [state.p.title, state.p.category, ...(state.p.systems ?? [])].filter(Boolean).join(", ") : "" });

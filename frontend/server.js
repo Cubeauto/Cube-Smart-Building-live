@@ -2,6 +2,7 @@ const http = require("http");
 const https = require("https");
 const fs = require("fs");
 const path = require("path");
+const { renderPage } = require("./render");
 
 const root = path.join(__dirname, "build");
 const port = Number(process.env.PORT || 3000);
@@ -28,7 +29,7 @@ const types = {
   ".woff2": "font/woff2"
 };
 
-// These pages are only built in the browser. Any other address without its own file is a real "not found".
+// If the backend is slow, these pages are built in the browser instead. Any other address without its own file is a real "not found".
 const browserOnly = /^\/(blog|portfolio)\/[^/]+\/?$/;
 
 // Addresses used by the previous website.
@@ -100,7 +101,7 @@ function proxyApi(req, res) {
   req.pipe(upstream);
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   const [rawPath, query] = (req.url || "/").split("?");
   let requestPath;
   try {
@@ -122,13 +123,21 @@ const server = http.createServer((req, res) => {
     return res.end();
   }
 
+  // Blog and portfolio pages are filled with the latest content from the backend.
+  const page = await renderPage(requestPath.replace(/\/+$/, ""), backend.origin);
+  if (page) {
+    res.writeHead(200, { "Content-Type": types[".html"], "Cache-Control": "no-cache" });
+    return res.end(page.html);
+  }
+
   const requestedFile = path.join(root, path.normalize(requestPath).replace(/^([.][.][\\/])+/, ""));
+  if (requestedFile.startsWith(path.join(root, "server-render"))) return sendText(res, 404, "Not found");
   // Each public page has its own index.html, written by scripts/prerender.js.
   const found = [requestedFile, path.join(requestedFile, "index.html")]
     .find((file) => file.startsWith(root + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile());
   if (found) return sendFile(res, found);
   if (/\.[a-z0-9]{2,5}$/i.test(requestPath)) return sendText(res, 404, "Not found");
-  return sendFile(res, path.join(root, "app.html"), browserOnly.test(requestPath) ? 200 : 404);
+  return sendFile(res, path.join(root, "app.html"), browserOnly.test(requestPath) && page !== false ? 200 : 404);
 });
 
 server.listen(port, "0.0.0.0", () => {

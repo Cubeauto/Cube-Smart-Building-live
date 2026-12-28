@@ -8,6 +8,7 @@ import { useSeo, BUSINESS_REF } from "../lib/seo";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
+import { LinHome } from "../components/site/LinHome";
 import { PageCTA } from "../components/site/PageCTA";
 import { Eyebrow } from "../components/site/Reveal";
 
@@ -80,6 +81,7 @@ export default function SmartCityPage() {
               </div>
             ))}
           </div>
+          {c.id === "gold-coast" && <div className="mt-4"><LinHome /></div>}
           <Link to="/portfolio" className="btn-ghost mt-8 inline-flex">See the full portfolio <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
       </section>
@@ -95,6 +97,7 @@ export default function SmartCityPage() {
             ))}
           </dl>
           <div className="mt-8 flex flex-wrap gap-2">
+            <Link to="/smart-home" className="rounded-full border border-[#DADADA] px-4 py-2 text-sm font-medium hover:border-[#F26A1B]">Smart home guide</Link>
             <Link to={c.guide} className="rounded-full border border-[#DADADA] px-4 py-2 text-sm font-medium hover:border-[#F26A1B]">Building a modular home {c.in ?? "in"} {c.name}</Link>
             {SMART_CITIES.filter((x) => x.id !== c.id).map((x) => <Link key={x.id} to={`/smart-home/${x.id}`} className="rounded-full border border-[#DADADA] px-4 py-2 text-sm font-medium hover:border-[#F26A1B]">Smart homes {x.name}</Link>)}
           </div>

@@ -101,6 +101,7 @@ export default function ServicePage() {
           </dl>
           {s.id === "automation" && (
             <div className="mt-8 flex flex-wrap justify-center gap-2" data-testid="service-cities">
+              <Link to="/smart-home" className="rounded-full border border-[#DADADA] px-4 py-2 text-sm font-medium hover:border-[#F26A1B]">Smart home guide</Link>
               {SMART_CITIES.map((c) => <Link key={c.id} to={`/smart-home/${c.id}`} className="rounded-full border border-[#DADADA] px-4 py-2 text-sm font-medium hover:border-[#F26A1B]">Smart homes {c.name}</Link>)}
             </div>
           )}

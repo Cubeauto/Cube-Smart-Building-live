@@ -13,6 +13,7 @@
 ## Key pages
 - /: overview of homes, smart systems, process and enquiry form
 - /services/automation, /services/security, /services/networking, /services/energy: what each smart building service includes, how it works and common questions
+- /smart-home: guide to smart homes in Australia: what one includes, wired or wireless, planning steps and questions to ask an installer
 - /smart-home/brisbane, /smart-home/gold-coast: smart home installation in Brisbane and on the Gold Coast, local planning points, past work and common questions
 - /modular-homes: all single and double storey modular home designs
 - /homes/monolith-60: compact single storey home
