@@ -3,7 +3,8 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
 import { GUIDES, CITIES, guideFaq } from "../lib/guides";
 import { HOMES } from "../lib/content";
-import { useSeo } from "../lib/seo";
+import { useSeo, BUSINESS_REF } from "../lib/seo";
+import { SMART_CITIES } from "../lib/smartCities";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
@@ -25,8 +26,8 @@ const Shell = ({ testid, cta, children }) => (
 const guideLd = (g) => ({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Service", name: `Smart modular homes in ${g.name}`, serviceType: "Modular homes and smart home systems",
-      provider: { "@type": "HomeAndConstructionBusiness", name: "Cube Smart Building Group Pty Ltd" },
+    { "@type": "Service", name: `Smart modular homes ${g.in ?? "in"} ${g.name}`, serviceType: "Modular homes and smart home systems",
+      provider: BUSINESS_REF,
       areaServed: { "@type": g.city ? "City" : "State", name: g.name, containedInPlace: { "@type": "Country", name: "Australia" } } },
     { "@type": "FAQPage", mainEntity: guideFaq(g).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ],
@@ -35,7 +36,7 @@ const guideLd = (g) => ({
 export function GuidesPage() {
   useTop("index");
   useSeo({
-    title: "Modular and Smart Home Guides for Every Australian State | Cube Smart Building",
+    title: "Smart and Modular Home Guides by State | Cube Smart Building",
     keywords: "modular homes NSW, modular homes Victoria, modular homes Queensland, modular homes Western Australia, modular homes South Australia, modular homes Tasmania, modular homes ACT, modular homes Northern Territory, smart home by state",
     description: "Guides to planning a smart modular home in every Australian state and territory: NSW, Victoria, Queensland, WA, SA, Tasmania, the ACT and the NT.",
   });
@@ -80,19 +81,19 @@ export default function GuidePage() {
   const g = [...GUIDES, ...CITIES].find((x) => x.id === id);
   useTop(id);
   useSeo({
-    title: g ? `Smart Modular Homes in ${g.city ? g.name : `${g.name} (${g.short})`} | Cube Smart Building` : "",
+    title: g ? `Smart Modular Homes ${g.in ?? "in"} ${g.name} | Cube Smart Building` : "",
     keywords: g ? [`modular homes ${g.name}`, `modular homes ${g.short}`, `smart home ${g.name}`, `home automation ${g.short}`, `home security ${g.short}`, `solar and battery ${g.short}`, ...g.places.map((p) => `modular homes ${p}`)].join(", ") : "",
-    description: g ? `Planning a modular home with smart systems in ${g.name}: what the ${g.short} climate means for your home, which systems suit it, and how Cube Smart Building can help.` : "",
+    description: g ? `Planning a modular home with smart systems ${g.in ?? "in"} ${g.name}: what the ${g.short} climate means for your home, which systems suit it, and how Cube Smart Building can help.` : "",
     jsonLd: g ? guideLd(g) : null,
   });
   if (!g) return <Navigate to="/guides" replace />;
   return (
-    <Shell testid="guide-page" cta={`Building in ${g.name}?`}>
+    <Shell testid="guide-page" cta={`Building ${g.in ?? "in"} ${g.name}?`}>
       <section className="relative overflow-hidden pb-16 pt-36 lg:pt-44">
         <div className="blueprint absolute inset-0 opacity-60" />
         <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <Link to="/guides" data-testid="guide-back-link" className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#5F6368] hover:text-[#111111]"><ArrowLeft className="h-4 w-4" /> All state guides</Link>
-          <h1 data-testid="guide-heading" className="font-display mt-8 max-w-4xl text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">Smart modular homes in <span className="text-[#F26A1B]">{g.name}.</span></h1>
+          <h1 data-testid="guide-heading" className="font-display mt-8 max-w-4xl text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">Smart modular homes {g.in ?? "in"} <span className="text-[#F26A1B]">{g.name}.</span></h1>
           <p className="mt-6 max-w-3xl text-base text-[#5F6368] md:text-lg">{g.intro}</p>
           <ul className="mt-8 flex flex-wrap gap-2" data-testid="guide-places">
             {g.places.map((p) => <li key={p} className="inline-flex items-center gap-1.5 rounded-full border border-[#DADADA] bg-white px-3 py-1.5 text-sm"><MapPin className="h-3.5 w-3.5 text-[#F26A1B]" />{p}</li>)}
@@ -101,7 +102,7 @@ export default function GuidePage() {
       </section>
       <section className="border-t border-[#EDEDED] py-20">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">What to plan for in {g.short}</h2>
+          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">What to plan for {g.in ?? "in"} {g.short}</h2>
           <div className="mt-10 grid gap-4 md:grid-cols-3" data-testid="guide-climate">
             {g.climate.map(([t, d], i) => (
               <div key={t} className="rounded-[24px] border border-[#EDEDED] bg-white p-6">
@@ -146,6 +147,7 @@ export default function GuidePage() {
           </dl>
           <p className="mt-6 text-sm text-[#5F6368]">General information only. Building rules, mapping and approvals differ between councils and change over time, so check what applies to your block.</p>
           <div className="mt-10 flex flex-wrap gap-2" data-testid="guide-others">
+            {SMART_CITIES.filter((c) => c.id === g.id || g.id === "queensland").map((c) => <Link key={`smart-${c.id}`} to={`/smart-home/${c.id}`} className="rounded-full border border-[#F26A1B] px-4 py-2 text-sm font-medium">Smart home installers {c.name}</Link>)}
             {[...GUIDES, ...CITIES].filter((x) => x.id !== g.id).map((x) => <Link key={x.id} to={`/guides/${x.id}`} className="rounded-full border border-[#DADADA] px-4 py-2 text-sm font-medium hover:border-[#F26A1B]">{x.short}</Link>)}
           </div>
         </div>

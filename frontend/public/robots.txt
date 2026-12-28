@@ -26,3 +26,5 @@ Disallow: /admin
 Allow: /api/sitemap.xml
 Allow: /api/share/
 Allow: /api/portfolio/files/
+
+Sitemap: https://www.cubesmartbuilding.com.au/sitemap.xml

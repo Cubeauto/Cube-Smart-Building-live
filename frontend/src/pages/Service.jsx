@@ -1,8 +1,9 @@
 import { useEffect } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { Check } from "lucide-react";
 import { SERVICES } from "../lib/services";
-import { useSeo } from "../lib/seo";
+import { useSeo, BUSINESS_REF } from "../lib/seo";
+import { SMART_CITIES } from "../lib/smartCities";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { SmoothScroll } from "../components/site/SmoothScroll";
@@ -14,7 +15,7 @@ const serviceLd = (s) => ({
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "Service", name: s.title, serviceType: s.title, description: s.intro,
-      provider: { "@type": "HomeAndConstructionBusiness", name: "Cube Smart Building Group Pty Ltd" }, areaServed: { "@type": "Country", name: "Australia" } },
+      provider: BUSINESS_REF, areaServed: { "@type": "Country", name: "Australia" } },
     { "@type": "FAQPage", mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ],
 });
@@ -98,6 +99,11 @@ export default function ServicePage() {
               </div>
             ))}
           </dl>
+          {s.id === "automation" && (
+            <div className="mt-8 flex flex-wrap justify-center gap-2" data-testid="service-cities">
+              {SMART_CITIES.map((c) => <Link key={c.id} to={`/smart-home/${c.id}`} className="rounded-full border border-[#DADADA] px-4 py-2 text-sm font-medium hover:border-[#F26A1B]">Smart homes {c.name}</Link>)}
+            </div>
+          )}
         </div>
       </section>
       <PageCTA title={`Talk to us about ${s.name.toLowerCase()}`} />

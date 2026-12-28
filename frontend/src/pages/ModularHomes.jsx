@@ -24,9 +24,9 @@ export default function ModularHomesPage() {
   const navigate = useNavigate();
   useEffect(() => { window.scrollTo(0, 0); window.__lenis?.scrollTo(0, { immediate: true }); }, []);
   useSeo({
-    title: "Modular Homes Australia-Wide: Single and Double Storey | Cube Smart Building",
+    title: "Single and Double Storey Modular Homes | Cube Smart Building",
     keywords: "modular homes Australia, prefab homes Australia, factory built homes, single storey modular home, double storey modular home, steel frame modular homes, container homes Australia, metal frame homes, smart modular homes, modular home build time",
-    description: "Browse Cube Smart Building's single and double storey modular home designs for Australia, 95% built in the factory and 5% finished on site, each with indicative floor plans, facade options and smart systems built in.",
+    description: "Single and double storey modular homes for Australia, 95% factory built with smart systems included. See indicative floor plans, facades and build times.",
     jsonLd: { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: MODULAR_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   });
   return (

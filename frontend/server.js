@@ -19,20 +19,30 @@ const types = {
   ".mp4": "video/mp4",
   ".webm": "video/webm",
   ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
   ".woff": "font/woff",
   ".woff2": "font/woff2"
 };
 
-function sendFile(res, filePath) {
+// Pages that are only built in the browser. Any other address without its own file is a real "not found".
+const browserOnly = /^\/(blog|portfolio)\/[^/]+\/?$|^\/(admin|sign-in|sign-up)(\/|$)/;
+
+function cacheFor(filePath) {
+  if (path.extname(filePath) === ".html") return "no-cache";
+  // Only files under /static have a fingerprint in their name, so only those can be kept for good.
+  return filePath.startsWith(path.join(root, "static") + path.sep) ? "public, max-age=31536000, immutable" : "public, max-age=3600";
+}
+
+function sendFile(res, filePath, status = 200) {
   fs.readFile(filePath, (error, data) => {
     if (error) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
       res.end("Not found");
       return;
     }
-    res.writeHead(200, {
+    res.writeHead(status, {
       "Content-Type": types[path.extname(filePath).toLowerCase()] || "application/octet-stream",
-      "Cache-Control": path.basename(filePath) === "index.html" ? "no-cache" : "public, max-age=31536000, immutable"
+      "Cache-Control": cacheFor(filePath)
     });
     res.end(data);
   });
@@ -49,8 +59,10 @@ const server = http.createServer((req, res) => {
   }
   const relativePath = path.normalize(requestPath).replace(/^([.][.][\\/])+/, "");
   const requestedFile = path.join(root, relativePath);
-  const isFile = fs.existsSync(requestedFile) && fs.statSync(requestedFile).isFile();
-  sendFile(res, isFile ? requestedFile : path.join(root, "index.html"));
+  const candidates = [requestedFile, path.join(requestedFile, "index.html")];
+  const found = candidates.find((file) => fs.existsSync(file) && fs.statSync(file).isFile());
+  if (found) sendFile(res, found);
+  else sendFile(res, path.join(root, "app.html"), browserOnly.test(requestPath) ? 200 : 404);
 });
 
 server.listen(port, "0.0.0.0", () => {
