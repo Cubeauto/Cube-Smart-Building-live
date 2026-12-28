@@ -14,7 +14,6 @@ export function useProjects(query = "") {
   const [state, setState] = useState({ loading: true, items: [] });
   useEffect(() => {
     let live = true;
-    if (!API) { setState({ loading: false, items: [] }); return undefined; }
     axios.get(`${API}/projects${query}`)
       .then((r) => live && setState({ loading: false, items: Array.isArray(r.data) ? r.data : [] }))
       .catch(() => live && setState({ loading: false, items: [] }));

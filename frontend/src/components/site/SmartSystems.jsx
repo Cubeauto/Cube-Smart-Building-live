@@ -24,8 +24,8 @@ export const SYSTEMS = [
   [PlugZap, "EV charging", "ABB home EV charging that can run on your solar."],
 ];
 const SWITCHES = [
-  ["https://customer-assets-v7afamib.emergentagent.net/job_cubesmart-modular--8y1kmw41/artifacts/ef3c0f7c388feeb9_image.png", "Room controller with temperature display, scenes and room buttons", "Room controller"],
-  ["https://customer-assets-v7afamib.emergentagent.net/job_cubesmart-modular--8y1kmw41/artifacts/506455837a48d4de_image.png", "Black wall switch with illuminated light guides", "Wall switch"],
+  ["/images/abb-room-controller.webp", "Room controller with temperature display, scenes and room buttons", "Room controller"],
+  ["/images/abb-wall-switch.webp", "Black wall switch with illuminated light guides", "Wall switch"],
 ];
 const PANEL_ALT = "ABB-free@home OneTouch smart control panels in black and white glass";
 

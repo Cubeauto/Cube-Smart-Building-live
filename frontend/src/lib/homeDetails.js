@@ -1,12 +1,11 @@
 // Indicative sample layouts (grid units) — replace with Cube's real floor plans.
 // Room: [name, x, y, w, h, type] where type is living | bed | wet | service
-const IMG = "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/";
 
 export const DETAILS = {
   "monolith-60": {
     summary: "A compact two-module home for a backyard secondary dwelling, holiday retreat or downsizer. Open living at one end, two bedrooms at the other, with the smart systems fitted during the factory build.",
-    interiors: [["Kitchen & living", IMG + "989b80db699b611e7bdf041fe1378dbeae2d23c6c1bb6bfb0eea97824ba6ad9c.jpeg"], ["Bedroom 1", IMG + "5fe083f26fd5ccb79539046152a83f81399d5a0fb9dcefd712068aa2cfda043c.jpeg"], ["Kitchen", IMG + "a21a49161da023747acfe078c2181207eb2fead4ce863424c3df738beb2443c8.jpeg"], ["Bathroom", IMG + "fcdf08e0624b514d46d7ee206ead584b5c97fe5e8a342b00fad98221babf09c9.jpeg"], ["Alfresco", IMG + "5650fac943e4c8354ed4f1266f15fa93811608850f2461e23572ea1cc30695a2.jpeg"]],
-    facades: [["Timber & Charcoal", IMG + "32fa23a02bd1ecce71f4c5d278ccfa6b57faf0cf43bce4d6c77270a1e210dcb9.jpeg"], ["Coastal White", IMG + "10d245b3d5eb4a0c53faeac505ec3c64e9273f194052a531ff0d9e45da9bfb4f.jpeg"], ["Brick & Bronze", IMG + "9fc4fd2054064798e2a71d881799a6263f8e8962d565c49d7b0de9581a67e56b.jpeg"]],
+    interiors: [["Kitchen & living", "/images/monolith-60-kitchen-living.jpg"], ["Bedroom 1", "/images/monolith-60-bedroom-1.jpg"], ["Kitchen", "/images/monolith-60-kitchen.jpg"], ["Bathroom", "/images/monolith-60-bathroom.jpg"], ["Alfresco", "/images/monolith-60-alfresco.jpg"]],
+    facades: [["Timber & Charcoal", "/images/monolith-60-facade-timber-charcoal.jpg"], ["Coastal White", "/images/monolith-60-facade-coastal-white.jpg"], ["Brick & Bronze", "/images/monolith-60-facade-brick-bronze.jpg"]],
     grid: [18, 10],
     levels: [{
       name: "Ground floor",
@@ -22,8 +21,8 @@ export const DETAILS = {
   },
   "monolith-120": {
     summary: "A single-storey family home across four modules. Living, kitchen and dining flow to the outdoors, with the main suite separated from the kids' bedrooms.",
-    interiors: [["Living area", IMG + "a424eb9698cccaca48e6626e901559c0388cf989b6293c5dffd36c6a501c6d82.jpeg"], ["Main bedroom", IMG + "cef1f8ff718a4107a9afff7acd3075d25200327abf887a6de7c59c34d0897ea8.jpeg"], ["Kitchen", IMG + "8f2677ecd7b9c357a36dd58ea0fe1b5f792406b5756237e68db2e014f94360ab.jpeg"], ["Bathroom", IMG + "1e7eb74242fea2a2a215994e3c3f584d6b49c9e2f2f13bb059762801591e90c8.jpeg"], ["Alfresco", IMG + "b2564e33adbfc0e8fe5ae25a977d2c79a1acc09628a31e4f37c07e3d5e2d59ac.jpeg"]],
-    facades: [["Timber & Charcoal", IMG + "281851de06b9d8eb1739f201d21be83ea143540c9e9f665165e781768e3e163b.jpeg"], ["Coastal White", IMG + "c1a72682a031bb89d21c47ee61a3dab521b362d1d217b3edcee2b62bd5192145.jpeg"], ["Brick & Bronze", IMG + "55139cca62bf00ae088195a83adeb354b3b5b322e8af2d91728b92263a793ca3.jpeg"]],
+    interiors: [["Living area", "/images/monolith-120-living-area.jpg"], ["Main bedroom", "/images/monolith-120-main-bedroom.jpg"], ["Kitchen", "/images/monolith-120-kitchen.jpg"], ["Bathroom", "/images/monolith-120-bathroom.jpg"], ["Alfresco", "/images/monolith-120-alfresco.jpg"]],
+    facades: [["Timber & Charcoal", "/images/monolith-120-facade-timber-charcoal.jpg"], ["Coastal White", "/images/monolith-120-facade-coastal-white.jpg"], ["Brick & Bronze", "/images/monolith-120-facade-brick-bronze.jpg"]],
     grid: [24, 15],
     levels: [{
       name: "Ground floor",
@@ -41,8 +40,8 @@ export const DETAILS = {
   },
   "apex-220": {
     summary: "A double-storey home built from stacked modules. Open living and a guest bedroom downstairs, with the main suite and two bedrooms upstairs.",
-    interiors: [["Living area", IMG + "8a68d8c5feb987d441520a8a435304308985a68591840107194edd60732b74ac.jpeg"], ["Main bedroom", IMG + "691c00b7d76785ac80b38a0fdb1b8f286e070ab646a0944aa8e65cda248699c4.jpeg"], ["Kitchen", IMG + "eaf18a90dd0d6d42ac9794df030dc28e65168aa36bbfa557e8edec7c97c0d6b7.jpeg"], ["Bathroom", IMG + "bab23d437527c2723c4058c826694b1323468434182cde4d6b9e60279049c6f9.jpeg"], ["Alfresco", IMG + "75bd39cdc06b415bc1a99c7effb9da88a6e293e5ff5b0c695211b812629a8ea8.jpeg"]],
-    facades: [["Timber & Charcoal", IMG + "cb3c0b72d73bcbf1d34870d646aad3988bac9aa212aac6ec591775ad0ec27597.jpeg"], ["Coastal White", IMG + "1e84411c9d2d1c8601b137b0ce46e08f651e7fda110ce48ef87a3c51e3606e56.jpeg"], ["Brick & Bronze", IMG + "776589932d9dd1572efcb9d8d255991cc33b57b34195c887e36539cd970c7076.jpeg"]],
+    interiors: [["Living area", "/images/apex-220-living-area.jpg"], ["Main bedroom", "/images/apex-220-main-bedroom.jpg"], ["Kitchen", "/images/apex-220-kitchen.jpg"], ["Bathroom", "/images/apex-220-bathroom.jpg"], ["Alfresco", "/images/apex-220-alfresco.jpg"]],
+    facades: [["Timber & Charcoal", "/images/apex-220-facade-timber-charcoal.jpg"], ["Coastal White", "/images/apex-220-facade-coastal-white.jpg"], ["Brick & Bronze", "/images/apex-220-facade-brick-bronze.jpg"]],
     grid: [21, 15],
     levels: [
       { name: "Ground floor", rooms: [["Living", 0, 0, 10, 9, "living"], ["Kitchen & Dining", 10, 0, 11, 9, "living"], ["Bedroom 4", 0, 9, 6, 6, "bed"],
@@ -61,8 +60,8 @@ export const DETAILS = {
   },
   "apex-280": {
     summary: "A double-storey home with a self-contained dual-living wing downstairs — ideal for multi-generational families or a teenager's retreat.",
-    interiors: [["Living area", IMG + "ef6267074556c31ca8c45bb4a03de586fb287d6e51e4c349fb4644e9bb43d6e5.jpeg"], ["Main bedroom", IMG + "de05a8d46e5517e6e62fdf15dfdcf52bedbae8f95a3bada7f4b53a3dd7f6ec81.jpeg"], ["Kitchen", IMG + "cf7dff3514141e2dc5895d43280cfab2a74038ec2323b974362310ce12c8b1d2.jpeg"], ["Bathroom", IMG + "846f917e5c06334b04465f36fabdae52ee29284b2e43b67570723d91c5019e7c.jpeg"], ["Alfresco", IMG + "d1695a72e33a08f67710c635d7366682c92ebf2c327535f023ed848a2bd4e671.jpeg"]],
-    facades: [["Timber & Charcoal", IMG + "4e3d047faaa1cdcd2d300f909fca36e343b19299ea7c90a3fffbaf64d8227d8b.jpeg"], ["Coastal White", IMG + "054cdb1f6d83d2a136f425d16da05bf57a1522ea004c11b1c26d7d5b43091352.jpeg"], ["Brick & Bronze", IMG + "9410996e111cba1cc7d174c6d8c11dbf08b28cabd4995a28c791db8564ada281.jpeg"]],
+    interiors: [["Living area", "/images/apex-280-living-area.jpg"], ["Main bedroom", "/images/apex-280-main-bedroom.jpg"], ["Kitchen", "/images/apex-280-kitchen.jpg"], ["Bathroom", "/images/apex-280-bathroom.jpg"], ["Alfresco", "/images/apex-280-alfresco.jpg"]],
+    facades: [["Timber & Charcoal", "/images/apex-280-facade-timber-charcoal.jpg"], ["Coastal White", "/images/apex-280-facade-coastal-white.jpg"], ["Brick & Bronze", "/images/apex-280-facade-brick-bronze.jpg"]],
     grid: [25, 16],
     levels: [
       { name: "Ground floor", rooms: [["Living", 0, 0, 9, 9, "living"], ["Kitchen & Dining", 9, 0, 9, 9, "living"], ["Dual-living kitchenette", 18, 0, 7, 6, "living"],

@@ -18,7 +18,7 @@ const PRIVACY = {
     ["What we collect", [
       "Details you give us in an enquiry or package request: your name, email address, phone number, suburb or location, the home, package or project you are interested in, and anything you write in your message.",
       "Chat conversations: the questions you type into the 24-hour chat and the AI assistant's answers. If you request a call back through the chat we also collect your name, phone number and, if you provide it, your email address.",
-      "Basic usage information: pages visited, approximate device and browser details, and a random identifier stored in your browser so that a blog article you open is counted once.",
+      "Basic usage information: if you accept, a random identifier stored in your browser so that a blog article you open is counted once. Our servers also process your IP address to keep the website secure.",
       "We do not ask for payment details, identity documents or sensitive information through this website. Please do not put sensitive information into the enquiry form or chat.",
     ]],
     ["How we use it", [
@@ -33,7 +33,7 @@ const PRIVACY = {
       "Your chat messages are sent to an AI service provider to generate a reply and are saved so the Cube team can read them.",
     ]],
     ["Who we share it with", [
-      "Service providers that help us run this website, such as hosting, database, email delivery, sign-in, analytics and AI providers. Some of these providers may store or process information outside Australia.",
+      "Service providers that help us run this website, such as hosting, database, email delivery, sign-in and AI providers. Some of these providers may store or process information outside Australia.",
       "Cube staff and contractors who need the information to respond to you or deliver a project.",
       "Authorities or other parties where the law requires or permits it.",
     ]],
@@ -44,7 +44,7 @@ const PRIVACY = {
     ]],
     ["Cookies and browser storage", [
       "Essential cookies and browser storage keep the website working: they hold the chat session together, remember your cookie choice and remember prompts you have dismissed. These are always on.",
-      "Analytics cookies and storage measure how the website is used and count each blog article view once per browser. These are only used if you choose \"Accept all\" on the cookie notice. If you choose \"Essential only\", they are switched off.",
+      "Optional browser storage counts each blog article view once per browser. It is only used if you choose \"Accept all\" on the cookie notice. If you choose \"Essential only\", it is switched off.",
       "To change your choice, clear this website's data in your browser settings and the cookie notice will appear again.",
     ]],
     ["Links to other sites", [

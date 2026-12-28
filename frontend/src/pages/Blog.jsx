@@ -37,7 +37,6 @@ export default function BlogPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
     window.__lenis?.scrollTo(0, { immediate: true });
-    if (!API) { setState({ loading: false, items: [] }); return; }
     axios.get(`${API}/blog`).then((r) => setState({ loading: false, items: Array.isArray(r.data) ? r.data : [] }))
       .catch(() => setState({ loading: false, items: [] }));
   }, []);

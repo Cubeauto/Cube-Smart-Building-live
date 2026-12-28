@@ -8,7 +8,7 @@ import { Reveal, Eyebrow } from "./Reveal";
 
 const TYPES = [["new", "New modular home"], ["upgrade", "Upgrade my existing home"], ["builder", "Builder / developer project"]];
 const EMPTY = { name: "", phone: "", email: "", location: "", message: "", date: "", time: "" };
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => new Date().toLocaleDateString("en-CA"); // local date as YYYY-MM-DD
 
 const Field = ({ label, children }) => (
   <label className="block"><span className="text-sm font-medium text-[#111111]">{label}</span><div className="mt-1.5">{children}</div></label>

@@ -15,7 +15,7 @@ export const CONTACT = {
 };
 
 export const IMG = {
-  hero: "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/8a20b5363033eed7a9ff9adb50c85262731c152a319238682f565b912aa248a2.jpeg",
+  hero: "/images/hero-smart-modular-home.jpg",
   heroOld: "https://images.unsplash.com/photo-1706164971302-e30c0640cc3b?crop=entropy&cs=srgb&fm=jpg&q=85&w=1800",
   night: "https://images.unsplash.com/photo-1657346088167-b982455bf29a?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
   panel: "https://images.pexels.com/photos/16423104/pexels-photo-16423104.jpeg?auto=compress&cs=tinysrgb&w=1200",
@@ -30,27 +30,27 @@ export const HOMES = [
     id: "monolith-60", storeys: "single", series: "Monolith", name: "Monolith 60",
     tagline: "Compact single-storey retreat or secondary dwelling",
     area: "65 m²", beds: 2, baths: 1, modules: 2,
-    image: "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/32fa23a02bd1ecce71f4c5d278ccfa6b57faf0cf43bce4d6c77270a1e210dcb9.jpeg",
+    image: "/images/monolith-60-facade-timber-charcoal.jpg",
     oldImage: "https://images.unsplash.com/photo-1712924833046-1c54abac2840?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
   },
   {
     id: "monolith-120", storeys: "single", series: "Monolith", name: "Monolith 120",
     tagline: "Contemporary single-storey family home",
     area: "130 m²", beds: 3, baths: 2, modules: 4,
-    image: "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/281851de06b9d8eb1739f201d21be83ea143540c9e9f665165e781768e3e163b.jpeg",
+    image: "/images/monolith-120-facade-timber-charcoal.jpg",
     oldImage: "https://images.unsplash.com/photo-1726471809607-b7f016a1696e?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
   },
   {
     id: "apex-220", storeys: "double", series: "Apex", name: "Apex 220",
     tagline: "Double-storey home with stacked modules and terrace",
     area: "227 m²", beds: 4, baths: 3, modules: 8,
-    image: "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/cb3c0b72d73bcbf1d34870d646aad3988bac9aa212aac6ec591775ad0ec27597.jpeg",
+    image: "/images/apex-220-facade-timber-charcoal.jpg",
   },
   {
     id: "apex-280", storeys: "double", series: "Apex", name: "Apex 280 Dual Living",
     tagline: "Double-storey home with dual-living layout",
     area: "288 m²", beds: 5, baths: 4, modules: 10,
-    image: "https://static.prod-images.emergentagent.com/jobs/4eefcdf8-fb91-4836-96b8-87a2ff766e69/images/4e3d047faaa1cdcd2d300f909fca36e343b19299ea7c90a3fffbaf64d8227d8b.jpeg",
+    image: "/images/apex-280-facade-timber-charcoal.jpg",
   },
 ];
 
