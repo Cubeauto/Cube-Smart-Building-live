@@ -1,4 +1,4 @@
-import { toMm } from "../../lib/brochure";
+import { toMm } from "../../lib/roomDims";
 
 const FILL = { living: "#FDE6D4", bed: "#FFFFFF", wet: "#EDEDED", service: "#F5F5F2" };
 const MONO = "JetBrains Mono, monospace";

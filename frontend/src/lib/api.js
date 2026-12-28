@@ -1,11 +1,11 @@
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-export const API = BACKEND_URL ? `${BACKEND_URL}/api` : null;
+// Empty on the public site: frontend/server.js passes /api requests on to the backend.
+export const BACKEND_URL = process.env.REACT_APP_BACKEND_URL ?? "";
+export const API = `${BACKEND_URL}/api`;
 
 export async function submitEnquiry(payload) {
-  if (!API) throw new Error("The enquiry service is unavailable right now.");
   try {
     const res = await axios.post(`${API}/enquiries`, payload);
     return res.data;

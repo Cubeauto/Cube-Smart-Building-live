@@ -1,12 +1,10 @@
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import { Toaster } from "sonner";
 import { CookieBanner } from "@/components/site/CookieBanner";
 import { ChatWidget } from "@/components/site/ChatWidget";
-import ClerkAuthProvider from "@/components/auth/ClerkAuthProvider";
 import HomePage from "@/pages/Home";
-import AdminPage from "@/pages/Admin";
-import AuthPage from "@/pages/AuthPage";
 import HomeDetailPage from "@/pages/HomeDetail";
 import PortfolioPage from "@/pages/Portfolio";
 import ProjectDetailPage from "@/pages/ProjectDetail";
@@ -16,6 +14,11 @@ import BlogPage from "@/pages/Blog";
 import BlogPostPage from "@/pages/BlogPost";
 import { PrivacyPage, TermsPage } from "@/pages/Legal";
 import GuidePage, { GuidesPage } from "@/pages/Guides";
+import NotFoundPage from "@/pages/NotFound";
+
+// Staff pages load on demand, so visitors do not download the sign-in code.
+const StaffPages = lazy(() => import("@/pages/Staff"));
+const staff = <Suspense fallback={null}><StaffPages /></Suspense>;
 
 function App() {
   return (
@@ -33,16 +36,14 @@ function App() {
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/guides" element={<GuidesPage />} />
         <Route path="/guides/:id" element={<GuidePage />} />
-        <Route path="/*" element={
-          <ClerkAuthProvider>
-            <Routes>
-              <Route path="/admin" element={<AdminPage />} />
-              <Route path="/sign-in/*" element={<AuthPage mode="sign-in" />} />
-              <Route path="/sign-up/*" element={<AuthPage mode="sign-up" />} />
-              <Route path="*" element={<HomePage />} />
-            </Routes>
-          </ClerkAuthProvider>
-        } />
+        <Route path="/about" element={<Navigate to="/#about" replace />} />
+        <Route path="/container-homes" element={<Navigate to="/modular-homes" replace />} />
+        <Route path="/metal-frame-homes" element={<Navigate to="/modular-homes" replace />} />
+        <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+        <Route path="/admin" element={staff} />
+        <Route path="/sign-in/*" element={staff} />
+        <Route path="/sign-up/*" element={staff} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <ChatWidget />
       <CookieBanner />

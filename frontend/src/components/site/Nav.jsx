@@ -7,7 +7,7 @@ import { CONTACT } from "../../lib/content";
 import { useGoTo } from "../../lib/api";
 
 const LINKS = [
-  ["top", "Home"], ["/modular-homes", "Modular Home"], ["/services/automation", "Automation"], ["/services/security", "Security"],
+  ["top", "Home"], ["/modular-homes", "Modular Homes"], ["/services/automation", "Automation"], ["/services/security", "Security"],
   ["/services/networking", "Networking"], ["/services/energy", "Energy"], ["consult", "Contact"],
 ];
 

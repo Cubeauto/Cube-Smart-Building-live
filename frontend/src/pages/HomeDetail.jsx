@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, BedDouble, Bath, Ruler, Boxes, Cpu, ShieldCheck, Wifi, Sun, Zap, Phone, Download, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { downloadBrochure, roomDims, cellMm } from "../lib/brochure";
+import { roomDims, cellMm } from "../lib/roomDims";
 import { HOMES, CONTACT } from "../lib/content";
 import { DETAILS } from "../lib/homeDetails";
 import { useSeo } from "../lib/seo";
@@ -21,7 +21,7 @@ const BrochureButton = ({ home, testid, className = "btn-ghost" }) => {
   const [busy, setBusy] = useState(false);
   const go = async () => {
     setBusy(true);
-    try { await downloadBrochure(home); } catch { toast.error("Could not create the brochure. Please try again."); } finally { setBusy(false); }
+    try { await (await import("../lib/brochure")).downloadBrochure(home); } catch { toast.error("Could not create the brochure. Please try again."); } finally { setBusy(false); }
   };
   return (
     <button data-testid={testid} onClick={go} disabled={busy} className={`${className} disabled:opacity-60`}>
