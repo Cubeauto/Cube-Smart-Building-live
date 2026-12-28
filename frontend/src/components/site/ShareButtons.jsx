@@ -5,7 +5,7 @@ import { toast } from "sonner";
 // Shares the backend preview URL so WhatsApp/Facebook can read the page's photo and title.
 export const ShareButtons = ({ p, kind = "portfolio" }) => {
   const [copied, setCopied] = useState(false);
-  const url = `${process.env.REACT_APP_BACKEND_URL ?? window.location.origin}/api/share/${kind}/${encodeURIComponent(p.id)}`;
+  const url = `${process.env.REACT_APP_BACKEND_URL || window.location.origin}/api/share/${kind}/${encodeURIComponent(p.id)}`;
   const text = `${p.title} by Cube Smart Building`;
   const copy = async () => {
     try { await navigator.clipboard.writeText(url); setCopied(true); toast.success("Link copied"); } catch { toast.error("Could not copy the link"); }

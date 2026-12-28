@@ -1,12 +1,11 @@
-import { ShieldCheck, BadgeCheck, FileCheck, Images } from "lucide-react";
+import { ShieldCheck, BadgeCheck, Images } from "lucide-react";
 import { Reveal, Eyebrow } from "./Reveal";
 
-// Bracketed items are placeholders until the business supplies the real details.
+// Add the licence number, ABB partner status and warranty terms here once the business supplies them.
 const TRUST = [
-  [ShieldCheck, "Licensed installers", "Licence no. [to be added]"],
-  [BadgeCheck, "ABB-free@home installer", "ABB partner status [to be confirmed]"],
-  [FileCheck, "Workmanship warranty", "[Warranty terms to be added]"],
-  [Images, "Projects & reviews", "Real projects in our portfolio, from Byron Bay homes to Ipswich Hospital"],
+  [ShieldCheck, "Licensed installers", "The systems in your home are designed, installed and commissioned by our own team"],
+  [BadgeCheck, "ABB-free@home installer", "Automation for new modular homes and the home you already live in"],
+  [Images, "Real projects", "See our portfolio, from Byron Bay homes to Ipswich Hospital"],
 ];
 
 export const About = () => (
@@ -17,7 +16,7 @@ export const About = () => (
         <h2 className="font-display mt-6 text-4xl font-extrabold leading-[1] tracking-tight sm:text-5xl">One team, from first plan to smart home.</h2>
         <p className="mt-6 text-lg leading-relaxed text-[#5F6368]">Cube Smart Building is a team of licensed installers and smart-home specialists. We design, install and commission the automation, security, networking and energy systems in new modular homes, existing homes and builder projects.</p>
       </Reveal>
-      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-14 grid gap-4 md:grid-cols-3">
         {TRUST.map(([Icon, title, detail]) => (
           <div key={title} data-testid={`trust-${title.toLowerCase().replace(/[^a-z]+/g, "-")}`} className="flex flex-col items-center border border-[#EDEDED] bg-white p-7 text-center">
             <Icon className="h-6 w-6 text-[#F26A1B]" strokeWidth={1.5} />

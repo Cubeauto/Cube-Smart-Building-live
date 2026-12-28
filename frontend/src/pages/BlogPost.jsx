@@ -97,7 +97,6 @@ export default function BlogPostPage() {
     window.scrollTo(0, 0);
     window.__lenis?.scrollTo(0, { immediate: true });
     setState({ loading: true, p: null });
-    if (!API) { setState({ loading: false, p: null }); return undefined; }
     axios.get(`${API}/blog/${id}`).then((r) => {
       if (!live) return;
       setState({ loading: false, p: r.data });

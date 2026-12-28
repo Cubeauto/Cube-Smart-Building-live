@@ -41,11 +41,10 @@ export const Footer = () => {
           </div>
         </div>
         <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pb-20 pt-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:pb-4">
-          <p>© 2026 {CONTACT.company}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {CONTACT.company}. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 whitespace-nowrap">
             <Link to="/privacy" data-testid="footer-privacy-link" className="hover:text-white">Privacy</Link>
             <Link to="/terms" data-testid="footer-terms-link" className="hover:text-white">Terms &amp; Conditions</Link>
-            <Link to="/admin?tab=blog" data-testid="footer-blog-admin-link" className="hover:text-white">Blog admin</Link>
             <button onClick={() => (window.__lenis ? window.__lenis.scrollTo(0) : window.scrollTo(0, 0))} data-testid="footer-back-to-top" className="flex items-center gap-2 hover:text-white">Back to top <ArrowUp className="h-3.5 w-3.5" /></button>
           </div>
         </div>

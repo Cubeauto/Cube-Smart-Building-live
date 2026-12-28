@@ -10,7 +10,6 @@ import { Eyebrow } from "./Reveal";
 export const BlogStrip = () => {
   const [items, setItems] = useState([]);
   useEffect(() => {
-    if (!API) return;
     axios.get(`${API}/blog`).then((r) => setItems(Array.isArray(r.data) ? r.data.slice(0, 3) : [])).catch(() => setItems([]));
   }, []);
   if (!items.length) return null;

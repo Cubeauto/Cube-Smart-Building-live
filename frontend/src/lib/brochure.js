@@ -1,13 +1,9 @@
 import { jsPDF } from "jspdf";
 import { CONTACT } from "./content";
+import { roomDims } from "./roomDims";
 
 const INK = [17, 17, 17], MUTED = [95, 99, 104], TIMBER = [17, 17, 17], LIME = [242, 106, 27];
 const FILL = { living: [253, 230, 212], bed: [255, 255, 255], wet: [237, 237, 237], service: [245, 245, 242] };
-
-// Plans are drawn on a 600 mm building grid, with rooms set to typical Australian sizes.
-export const cellMm = () => 600;
-export const toMm = (cells, cell) => cells * cell;
-export const roomDims = (home, w, h) => `${toMm(w, cellMm(home))} × ${toMm(h, cellMm(home))} mm`;
 
 const toDataUrl = async (src) => {
   const blob = await (await fetch(src, { mode: "cors" })).blob();
