@@ -60,6 +60,15 @@ export default function ServicePage() {
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12"><Reveal><AbbIntro /></Reveal></div>
         </section>
       )}
+      <section data-testid="service-about" className="border-t border-[#EDEDED] bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{s.about.heading}</h2>
+          {s.about.text.map((t) => <p key={t} className="mt-5 text-[#5F6368] md:text-lg">{t}</p>)}
+          <p className="mt-5 text-[#5F6368] md:text-lg">
+            We work in {SMART_CITIES.map((c, i) => <span key={c.id}>{i > 0 && " and "}{c.in ? "the " : ""}<Link to={`/smart-home/${c.id}`} className="font-semibold text-[#111111] underline decoration-[#F26A1B] underline-offset-4">{c.name}</Link></span>)}, and Australia-wide.
+          </p>
+        </div>
+      </section>
       <section className="border-t border-[#EDEDED] py-20">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <h2 className="font-display text-center text-3xl font-extrabold tracking-tight sm:text-4xl">What's included</h2>
