@@ -16,6 +16,9 @@ const types = {
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".ico": "image/x-icon",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".txt": "text/plain; charset=utf-8",
   ".woff": "font/woff",
   ".woff2": "font/woff2"
 };
@@ -36,7 +39,14 @@ function sendFile(res, filePath) {
 }
 
 const server = http.createServer((req, res) => {
-  const requestPath = decodeURIComponent((req.url || "/").split("?")[0]);
+  let requestPath;
+  try {
+    requestPath = decodeURIComponent((req.url || "/").split("?")[0]);
+  } catch {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Bad request");
+    return;
+  }
   const relativePath = path.normalize(requestPath).replace(/^([.][.][\\/])+/, "");
   const requestedFile = path.join(root, relativePath);
   const isFile = fs.existsSync(requestedFile) && fs.statSync(requestedFile).isFile();
