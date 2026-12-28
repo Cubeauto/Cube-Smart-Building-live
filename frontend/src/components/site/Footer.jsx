@@ -26,7 +26,7 @@ export const Footer = () => {
           </div>
           <nav aria-label="Site" data-testid="footer-site-links" className="md:col-span-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">Site</p>
-            <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 xl:grid-flow-col xl:auto-cols-max xl:grid-cols-none xl:grid-rows-3 xl:justify-start xl:gap-x-9">
+            <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 md:grid-cols-1 lg:grid-cols-2 xl:grid-flow-col xl:auto-cols-max xl:grid-cols-none xl:grid-rows-3 xl:justify-start xl:gap-x-9">
               {SITE.map(([id, l]) => <SiteLink key={id} id={id} label={l} goTo={goTo} />)}
             </div>
           </nav>
