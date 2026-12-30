@@ -1,3 +1,10 @@
+// Shown in the footer. Only add licences and logos the business has confirmed, with the licence holder's exact name.
+export const LICENCES = []; // { type: "Security firm licence (Qld)", number: "", holder: "" }
+export const FOOTER_LOGOS = [
+  { id: "abb", src: "/logos/abb.png", alt: "ABB", caption: "free@home", height: "h-6" },
+  { id: "knx", src: "/logos/knx.png", alt: "KNX", height: "h-9" },
+];
+
 export const CONTACT = {
   company: "Cube Smart Building Group Pty Ltd",
   phone: "1300 991 272",

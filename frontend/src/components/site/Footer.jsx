@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
 import { Socials } from "./Socials";
-import { CONTACT } from "../../lib/content";
+import { CONTACT, LICENCES, FOOTER_LOGOS } from "../../lib/content";
 import { Logo } from "./Logo";
 import { useGoTo } from "../../lib/api";
 
@@ -40,7 +40,22 @@ export const Footer = () => {
             <Socials prefix="footer" dark brand className="mt-5" />
           </div>
         </div>
-        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pb-20 pt-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:pb-4">
+        <div className="mt-8 flex flex-col gap-5 border-t border-white/10 pt-6 lg:flex-row lg:items-center lg:justify-between" data-testid="footer-credentials">
+          <ul className="flex flex-wrap gap-3">
+            {FOOTER_LOGOS.map((l) => (
+              <li key={l.id} data-testid={`footer-logo-${l.id}`} className="flex h-14 items-center gap-2 rounded-lg bg-white px-4 text-[#111111]">
+                <img src={`${process.env.PUBLIC_URL || ""}${l.src}`} alt={l.alt} loading="lazy" className={`${l.height} w-auto`} />
+                {l.caption && <span className="text-sm font-semibold">{l.caption}</span>}
+              </li>
+            ))}
+          </ul>
+          {LICENCES.length > 0 && (
+            <ul data-testid="footer-licences" className="space-y-1 text-xs leading-5 text-zinc-300 lg:text-right">
+              {LICENCES.map((l) => <li key={l.type}>{l.type} {l.number}, held by {l.holder}</li>)}
+            </ul>
+          )}
+        </div>
+        <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pb-20 pt-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:pb-4">
           <p>© {new Date().getFullYear()} {CONTACT.company}. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 whitespace-nowrap">
             <Link to="/privacy" data-testid="footer-privacy-link" className="hover:text-white">Privacy</Link>
