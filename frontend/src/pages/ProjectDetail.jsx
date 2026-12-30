@@ -125,7 +125,7 @@ export default function ProjectDetailPage() {
         </div>
       )}
       {state.p && <><Body p={state.p} /><More id={id} /></>}
-      <PageCTA title="Want a project like this?" project={state.p?.title ?? ""} />
+      <PageCTA title="Want a project like this?" about={state.p?.title ?? ""} type="upgrade" />
       <Footer />
     </main>
   );

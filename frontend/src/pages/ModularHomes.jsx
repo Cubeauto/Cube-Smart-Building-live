@@ -91,7 +91,7 @@ export default function ModularHomesPage() {
           </dl>
         </div>
       </section>
-      <PageCTA title="Found a home you like?" />
+      <PageCTA title="Found a home you like?" about="Modular homes" type="new" />
       <Footer />
     </main>
   );

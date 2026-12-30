@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import axios from "axios";
 import { MessageCircle, X, Send, Loader2 } from "lucide-react";
-import { API } from "../../lib/api";
+import { API, PHONE_RULE } from "../../lib/api";
 import { CONTACT } from "../../lib/content";
 
 const HELLO = { role: "assistant", content: "Hi, I'm Cube's AI assistant. I'm here 24 hours a day. Ask me about modular homes, automation, security, networking or energy." };
@@ -106,7 +106,7 @@ export const ChatWidget = () => {
               <form onSubmit={sendLead} data-testid="chat-lead-form" className="space-y-2 border border-[#F26A1B] bg-white p-3">
                 <p className="text-sm font-semibold text-[#111111]">Request a call back</p>
                 <input data-testid="chat-lead-name" required minLength={2} maxLength={120} autoComplete="name" placeholder="Your name" aria-label="Your name" value={lead.name} onChange={(e) => setLead((l) => ({ ...l, name: e.target.value }))} className={field} />
-                <input data-testid="chat-lead-phone" required type="tel" minLength={6} maxLength={30} pattern="[0-9+() \-]+" autoComplete="tel" placeholder="Phone number" aria-label="Phone number" value={lead.phone} onChange={(e) => setLead((l) => ({ ...l, phone: e.target.value }))} className={field} />
+                <input data-testid="chat-lead-phone" required {...PHONE_RULE} autoComplete="tel" placeholder="Phone number" aria-label="Phone number" value={lead.phone} onChange={(e) => setLead((l) => ({ ...l, phone: e.target.value }))} className={field} />
                 <input data-testid="chat-lead-email" type="email" maxLength={120} autoComplete="email" placeholder="Email (optional)" aria-label="Email, optional" value={lead.email} onChange={(e) => setLead((l) => ({ ...l, email: e.target.value }))} className={field} />
                 <div className="flex gap-2">
                   <button type="submit" data-testid="chat-lead-submit" disabled={lead.step === "sending"} className="flex-1 bg-[#F26A1B] px-3 py-2 text-sm font-semibold text-[#111111] disabled:opacity-60">{lead.step === "sending" ? "Sending…" : "Send to the team"}</button>

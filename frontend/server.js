@@ -101,8 +101,15 @@ function proxyApi(req, res) {
   req.pipe(upstream);
 }
 
+const host = (req) => String(req.headers["x-forwarded-host"] || req.headers.host || "").split(":")[0].toLowerCase();
+
 const server = http.createServer(async (req, res) => {
   const [rawPath, query] = (req.url || "/").split("?");
+  // One public address: the bare domain forwards to www. API calls from pages that are already open still go through.
+  if (host(req) === "cubesmartbuilding.com.au" && !rawPath.startsWith("/api/")) {
+    res.writeHead(301, { Location: `https://www.cubesmartbuilding.com.au/${rawPath.replace(/^[/\\]+/, "")}${query ? `?${query}` : ""}` });
+    return res.end();
+  }
   let requestPath;
   try {
     requestPath = decodeURIComponent(rawPath);

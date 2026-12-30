@@ -109,7 +109,7 @@ export default function SmartHomePage() {
           </div>
         </div>
       </section>
-      <PageCTA title="Planning a smart home?" />
+      <PageCTA title="Planning a smart home?" about="Smart home" type="upgrade" />
       <Footer />
     </main>
   );

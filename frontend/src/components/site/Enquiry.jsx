@@ -2,13 +2,14 @@ import { useState } from "react";
 import { Loader2, Phone, Mail, Clock, X } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, TIMES } from "../../lib/content";
-import { submitEnquiry } from "../../lib/api";
+import { submitEnquiry, PHONE_RULE } from "../../lib/api";
 import { Socials } from "./Socials";
 import { Reveal, Eyebrow } from "./Reveal";
 
 const TYPES = [["new", "New modular home"], ["upgrade", "Upgrade my existing home"], ["builder", "Builder / developer project"]];
 const EMPTY = { name: "", phone: "", email: "", location: "", message: "", date: "", time: "" };
 const today = () => new Date().toLocaleDateString("en-CA"); // local date as YYYY-MM-DD
+const isWeekend = (date) => [0, 6].includes(new Date(`${date}T12:00:00`).getDay());
 
 const Field = ({ label, children }) => (
   <label className="block"><span className="text-sm font-medium text-[#111111]">{label}</span><div className="mt-1.5">{children}</div></label>
@@ -94,14 +95,14 @@ export const Enquiry = ({ type, setType, pkg, project = "", clearProject }) => {
               <Field label="I'm looking for"><Pills options={TYPES} value={type} onChange={setType} prefix="enquiry-type" /></Field>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Full name"><input required minLength={2} value={v.name} onChange={set("name")} className="field-light" data-testid="enquiry-name-input" /></Field>
-                <Field label="Phone"><input required minLength={6} value={v.phone} onChange={set("phone")} className="field-light" data-testid="enquiry-phone-input" /></Field>
+                <Field label="Phone"><input required {...PHONE_RULE} autoComplete="tel" value={v.phone} onChange={set("phone")} className="field-light" data-testid="enquiry-phone-input" /></Field>
                 <Field label="Email"><input required type="email" value={v.email} onChange={set("email")} className="field-light" data-testid="enquiry-email-input" /></Field>
                 <Field label="Suburb & state"><input value={v.location} onChange={set("location")} className="field-light" data-testid="enquiry-location-input" /></Field>
               </div>
               <Field label="How should we reach you?"><Pills options={[["call", "Call me back"], ["consult", "Book a consultation"]]} value={reach} onChange={setReach} prefix="enquiry-reach" /></Field>
               {reach === "consult" && (
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Preferred date"><input type="date" required min={today()} value={v.date} onChange={set("date")} className="field-light" data-testid="enquiry-date-input" /></Field>
+                  <Field label="Preferred date"><input type="date" required min={today()} value={v.date} onChange={(e) => { e.target.setCustomValidity(isWeekend(e.target.value) ? "We take consultations Monday to Friday. Please pick a weekday." : ""); set("date")(e); }} className="field-light" data-testid="enquiry-date-input" /></Field>
                   <Field label="Preferred time">
                     <select required value={v.time} onChange={set("time")} className="field-light" data-testid="enquiry-time-select"><option value="">Select</option>{TIMES.map((t) => <option key={t}>{t}</option>)}</select>
                   </Field>

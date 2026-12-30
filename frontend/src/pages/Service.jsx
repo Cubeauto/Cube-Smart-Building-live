@@ -116,7 +116,7 @@ export default function ServicePage() {
           )}
         </div>
       </section>
-      <PageCTA title={`Talk to us about ${s.name.toLowerCase()}`} />
+      <PageCTA title={`Talk to us about ${s.name.toLowerCase()}`} about={`${s.name} service`} type="upgrade" />
       <Footer />
     </main>
   );

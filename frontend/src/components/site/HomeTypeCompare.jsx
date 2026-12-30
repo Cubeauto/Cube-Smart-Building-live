@@ -1,5 +1,6 @@
+import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { scrollToId, useGoTo } from "../../lib/api";
+import { landOnId, enquiryPath } from "../../lib/api";
 import { Reveal, Eyebrow } from "./Reveal";
 
 // Figures supplied by Cube. Indicative only and confirmed per project.
@@ -11,7 +12,7 @@ const TYPES = [
 ];
 
 export const HomeTypeCompare = () => {
-  const goTo = useGoTo();
+  const navigate = useNavigate();
   return (
     <section data-testid="home-type-compare" className="border-t border-[#EDEDED] bg-[#FAFAF8] py-20 text-[#111111] lg:py-28">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
@@ -27,7 +28,7 @@ export const HomeTypeCompare = () => {
                 <div className="min-h-[9.5rem] border-b border-[#EDEDED] p-6">
                   <p className="font-display text-2xl font-extrabold text-[#F26A1B]">0{i + 1}</p>
                   <h3 className="font-display mt-1 text-2xl font-bold">{t.name}</h3>
-                  {t.view && <button type="button" data-testid={`home-type-view-${t.id}`} onClick={() => scrollToId(t.view)} className="mt-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] hover:text-[#F26A1B]">View <ArrowRight className="h-3.5 w-3.5" /></button>}
+                  {t.view && <button type="button" data-testid={`home-type-view-${t.id}`} onClick={() => landOnId(t.view)} className="mt-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] hover:text-[#F26A1B]">View <ArrowRight className="h-3.5 w-3.5" /></button>}
                 </div>
                 <dl className="flex-1 divide-y divide-[#EDEDED] px-6">
                   {LABELS.map((l, n) => (
@@ -38,7 +39,7 @@ export const HomeTypeCompare = () => {
                   ))}
                 </dl>
                 <div className="p-6 pt-2">
-                  <button type="button" data-testid={`home-type-enquire-${t.id}`} onClick={() => goTo("consult")} className="btn-primary w-full justify-center">Enquire about this <ArrowRight className="h-4 w-4" /></button>
+                  <button type="button" data-testid={`home-type-enquire-${t.id}`} onClick={() => navigate(enquiryPath(t.name, "new"))} className="btn-primary w-full justify-center">Enquire about this <ArrowRight className="h-4 w-4" /></button>
                 </div>
               </div>
             </Reveal>

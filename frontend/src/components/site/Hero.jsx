@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowDownRight, ArrowUpRight, Phone } from "lucide-react";
 import { SERVICES } from "../../lib/services";
 import { IMG, CONTACT } from "../../lib/content";
-import { scrollToId } from "../../lib/api";
+import { landOnId } from "../../lib/api";
 
 const LINES = ["Engineered to think.", "Built to last."];
 const ease = [0.22, 1, 0.36, 1];
@@ -43,7 +43,7 @@ export const Hero = () => {
           Cube Smart Building supplies modular homes, 95% factory built, and installs smart home systems across Australia. Automation, security, networking and energy are designed as one system, for a new modular home or the home you already live in.
         </motion.p>
         <motion.div {...fadeUp(1.85)} className="mt-9 flex flex-wrap justify-center gap-3">
-          <button data-testid="hero-cta-configure" onClick={() => scrollToId("builder")} className="btn-primary">Build your package <ArrowDownRight className="h-4 w-4" /></button>
+          <button data-testid="hero-cta-configure" onClick={() => landOnId("builder")} className="btn-primary">Build your package <ArrowDownRight className="h-4 w-4" /></button>
           <a data-testid="hero-cta-call" href={CONTACT.phoneHref} className="btn-ghost"><Phone className="h-4 w-4" /> {CONTACT.phone}</a>
         </motion.div>
         <motion.div {...fadeUp(2)} data-testid="hero-services" className="mt-12 grid w-full grid-cols-2 gap-3 lg:grid-cols-4">

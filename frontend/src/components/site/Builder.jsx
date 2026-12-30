@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import { HOMES, AUTOMATION, ADDONS } from "../../lib/content";
 import { DETAILS } from "../../lib/homeDetails";
 import { Reveal, Eyebrow } from "./Reveal";
-import { scrollToId } from "../../lib/api";
+import { landOnId } from "../../lib/api";
 
 const Step = ({ n, title, children, testid }) => (
   <div data-testid={testid} className="border-t border-[#DADADA] pt-8">
@@ -85,7 +85,7 @@ export const Builder = ({ state, setState }) => {
               </div>
             </Step>
           </div>
-          <div className="lg:col-span-5"><div className="lg:sticky lg:top-28"><Summary home={home} facade={facade} auto={auto} addons={addonNames} onContinue={() => { setState(state); scrollToId("consult"); }} /></div></div>
+          <div className="lg:col-span-5"><div className="lg:sticky lg:top-28"><Summary home={home} facade={facade} auto={auto} addons={addonNames} onContinue={() => { setState(state); landOnId("consult"); }} /></div></div>
         </div>
       </div>
     </section>
