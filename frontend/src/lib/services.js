@@ -6,7 +6,7 @@ export const SERVICES = [
     id: "automation", name: "Automation",
     seoTitle: "Smart Home Automation with ABB-free@home",
     seoDescription: "Smart home automation by Cube Smart Building: ABB-free@home lighting, climate, blinds, music and voice control for new and existing homes. Servicing Australia-wide.",
-    keywords: "home automation Australia, smart home installer Australia, ABB free@home, ABB free@home installer, smart lighting control, motorised blinds, multi-room audio, climate control, smart home app, Alexa Google HomeKit", video: "https://cubeautomation.com.au/public/front/video/Cube-N.mp4", icon: LayoutPanelTop, short: "ABB free@home lighting, climate, blinds and music",
+    keywords: "home automation Australia, smart home installer Australia, ABB free@home, ABB free@home installer, smart lighting control, motorised blinds, multi-room audio, climate control, smart home app, Alexa Google HomeKit", video: "/automation.mp4", icon: LayoutPanelTop, short: "ABB free@home lighting, climate, blinds and music",
     title: "Smart home automation", accent: "that just works.",
     intro: "Lighting, climate, blinds, music and door access brought together in one ABB-free@home system, controlled from wall panels, one app or your voice.",
     about: { heading: "Smart home installers for new builds and existing homes", text: [

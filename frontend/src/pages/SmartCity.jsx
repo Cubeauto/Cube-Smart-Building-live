@@ -103,7 +103,7 @@ export default function SmartCityPage() {
           </div>
         </div>
       </section>
-      <PageCTA title={`Planning a smart home ${c.in ?? "in"} ${c.name}?`} />
+      <PageCTA title={`Planning a smart home ${c.in ?? "in"} ${c.name}?`} about={`Smart home ${c.in ?? "in"} ${c.name}`} type="upgrade" />
       <Footer />
     </main>
   );

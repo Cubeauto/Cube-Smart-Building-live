@@ -1,10 +1,11 @@
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
 import { CONTACT } from "../../lib/content";
+import { enquiryPath } from "../../lib/api";
 
-export const PageCTA = ({ title, project = "" }) => {
+export const PageCTA = ({ title, about = "", type = "" }) => {
   const navigate = useNavigate();
-  const enquire = () => navigate(project ? `/?project=${encodeURIComponent(project)}#consult` : "/#consult");
+  const enquire = () => navigate(enquiryPath(about, type));
   return (
     <section className="bg-[#FAFAF8] pb-24">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">

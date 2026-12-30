@@ -16,7 +16,7 @@ import { HomeFaq, homeFaqLd } from "../components/site/HomeFaq";
 import { BlogStrip } from "../components/site/BlogStrip";
 import { DETAILS } from "../lib/homeDetails";
 import { SmoothScroll } from "../components/site/SmoothScroll";
-import { scrollToId, useGoTo } from "../lib/api";
+import { landOnId, useGoTo } from "../lib/api";
 import { useSeo, DEFAULT_TITLE, DEFAULT_DESC } from "../lib/seo";
 import { HOMES, AUTOMATION, ADDONS } from "../lib/content";
 
@@ -25,12 +25,11 @@ export default function HomePage() {
   const presetHome = new URLSearchParams(location.search).get("home") ?? "";
   const [project, setProject] = useState(new URLSearchParams(location.search).get("project") ?? "");
   const [build, setBuild] = useState({ homeId: presetHome, facade: new URLSearchParams(location.search).get("facade") ?? "", autoId: "advanced", addons: ["security", "networking", "solar", "battery"], touched: !!presetHome });
-  const [type, setType] = useState("new");
+  const [type, setType] = useState(new URLSearchParams(location.search).get("type") ?? "new");
   useEffect(() => {
     const id = location.hash.slice(1);
     if (!id) return undefined;
-    const t = setTimeout(() => scrollToId(id), 400);
-    return () => clearTimeout(t);
+    return landOnId(id, 400);
   }, [location.hash]);
   useSeo({ title: DEFAULT_TITLE, description: DEFAULT_DESC, jsonLd: homeFaqLd, keywords: "ABB free@home installer, Ajax alarm, NYX CCTV, UniFi WiFi 6, Sigenergy battery, EV charging, smart home upgrade, 95% factory built homes" });
   const goTo = useGoTo();
