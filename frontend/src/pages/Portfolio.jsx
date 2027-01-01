@@ -45,7 +45,7 @@ export default function PortfolioPage() {
   const { loading, items } = useProjects();
   const [cat, setCat] = useState("All");
   useEffect(() => { window.scrollTo(0, 0); window.__lenis?.scrollTo(0, { immediate: true }); }, []);
-  useSeo({ title: "Smart Home and Automation Projects in Australia | Cube Smart Building", keywords: "smart home projects Australia, home automation portfolio, lighting control projects, access control projects, building management projects", description: "Browse smart home, lighting, security, access control, energy and building management projects in Australia, with photos and the systems installed in each." });
+  useSeo({ title: "Smart Home and Automation Projects | Cube Smart Building", keywords: "smart home projects Australia, home automation portfolio, lighting control projects, access control projects, building management projects", description: "Browse smart home, lighting, security, access control, energy and building management projects in Australia, with photos and the systems installed in each." });
   const featured = items[0];
   const cats = ["All", ...CATEGORIES.filter((c) => items.some((p) => p.category === c)), ...new Set(items.map((p) => p.category).filter((c) => !CATEGORIES.includes(c)))];
   const list = items.filter((p) => (cat === "All" ? p !== featured : p.category === cat));

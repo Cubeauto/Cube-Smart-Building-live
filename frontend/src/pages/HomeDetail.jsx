@@ -164,9 +164,9 @@ export default function HomeDetailPage() {
   const base = HOMES.find((h) => h.id === id);
   useEffect(() => { window.scrollTo(0, 0); window.__lenis?.scrollTo(0, { immediate: true }); }, [id]);
   useSeo({
-    title: base ? `${base.name}: ${base.storeys === "single" ? "Single" : "Double"} Storey Modular Home | Cube Smart Building` : "",
+    title: base ? `${base.name}: ${base.storeys === "single" ? "Single" : "Double"} Storey Modular Home | Cube` : "",
     keywords: base ? `${base.name}, ${base.storeys} storey modular home, ${base.beds} bedroom modular home Australia, modular home floor plan, prefab home Australia` : "",
-    description: base ? `${base.name} is a ${base.beds} bedroom, ${base.baths} bathroom ${base.storeys} storey modular home design with smart systems built in. See the indicative floor plan, facades and interiors. Available Australia-wide.` : "",
+    description: base ? `${base.name}: a ${base.beds} bedroom, ${base.baths} bathroom ${base.storeys} storey modular home with smart systems built in. See the floor plan, facades and interiors.` : "",
   });
   if (!base || !DETAILS[id]) return <Navigate to="/" replace />;
   const home = { ...base, ...DETAILS[id] };

@@ -67,7 +67,7 @@ export const GUIDES = [
     smart: "Room-by-room heating control, schedules that warm the home before you arrive and energy monitoring are the most asked-for features.",
   },
   {
-    id: "australian-capital-territory", name: "Australian Capital Territory", short: "ACT",
+    id: "australian-capital-territory", name: "Australian Capital Territory", in: "in the", short: "ACT",
     places: ["Canberra", "Belconnen", "Gungahlin", "Tuggeranong", "Woden Valley", "Molonglo Valley"],
     intro: "Canberra has frosty winters, hot summers and big swings between day and night temperatures. A home here has to handle both extremes well.",
     climate: [
@@ -78,7 +78,7 @@ export const GUIDES = [
     smart: "Heating and cooling schedules, automated blinds that follow the sun and solar with a battery are common choices. Many households also plan for EV charging.",
   },
   {
-    id: "northern-territory", name: "Northern Territory", short: "NT",
+    id: "northern-territory", name: "Northern Territory", in: "in the", short: "NT",
     places: ["Darwin", "Palmerston", "Katherine", "Alice Springs", "Tennant Creek", "Nhulunbuy"],
     intro: "The Northern Territory has a tropical Top End with wet and dry seasons, and a desert centre with hot days and cold winter nights. The two need quite different homes.",
     climate: [
