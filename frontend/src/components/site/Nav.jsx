@@ -8,7 +8,7 @@ import { useGoTo } from "../../lib/api";
 
 const LINKS = [
   ["top", "Home"], ["/modular-homes", "Modular Homes"], ["/services/automation", "Automation"], ["/services/security", "Security"],
-  ["/services/networking", "Networking"], ["/services/energy", "Energy"], ["consult", "Contact"],
+  ["/services/networking", "Networking"], ["/services/energy", "Energy"], ["/blog", "Blog"], ["consult", "Contact"],
 ];
 
 // Pages are real links so search engines can follow them; sections of the home page stay as buttons.

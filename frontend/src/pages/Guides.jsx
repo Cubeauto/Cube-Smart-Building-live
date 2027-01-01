@@ -81,9 +81,9 @@ export default function GuidePage() {
   const g = [...GUIDES, ...CITIES].find((x) => x.id === id);
   useTop(id);
   useSeo({
-    title: g ? `Smart Modular Homes ${g.in ?? "in"} ${g.name} | Cube Smart Building` : "",
+    title: g ? `Smart Modular Homes ${g.in ?? "in"} ${g.name} | Cube` : "",
     keywords: g ? [`modular homes ${g.name}`, `modular homes ${g.short}`, `smart home ${g.name}`, `home automation ${g.short}`, `home security ${g.short}`, `solar and battery ${g.short}`, ...g.places.map((p) => `modular homes ${p}`)].join(", ") : "",
-    description: g ? `Planning a modular home with smart systems ${g.in ?? "in"} ${g.name}: what the ${g.short} climate means for your home, which systems suit it, and how Cube Smart Building can help.` : "",
+    description: g ? `Planning a smart modular home ${g.in ?? "in"} ${g.name}: what the climate means for your design, which smart systems suit it, and how Cube can help.` : "",
     jsonLd: g ? guideLd(g) : null,
   });
   if (!g) return <Navigate to="/guides" replace />;
