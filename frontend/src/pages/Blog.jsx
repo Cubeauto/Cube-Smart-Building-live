@@ -5,6 +5,7 @@ import { ArrowUpRight, Loader2 } from "lucide-react";
 import { API } from "../lib/api";
 import { serverData } from "../lib/serverData";
 import { photoUrl } from "../lib/portfolio";
+import { withFileArticles } from "../lib/articles";
 import { useSeo } from "../lib/seo";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
@@ -29,7 +30,7 @@ export const PostCard = ({ p, large = false }) => (
 );
 
 export default function BlogPage() {
-  const [state, setState] = useState(() => { const items = serverData("/api/blog"); return { loading: !items, items: items ?? [] }; });
+  const [state, setState] = useState(() => { const items = withFileArticles(serverData("/api/blog") ?? []); return { loading: !items.length, items }; });
   useSeo({
     title: "Smart Home and Modular Building Blog | Cube Smart Building",
     keywords: "smart home blog Australia, modular home guides, home automation tips, home security advice, solar battery guide Australia",
@@ -38,7 +39,7 @@ export default function BlogPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
     window.__lenis?.scrollTo(0, { immediate: true });
-    axios.get(`${API}/blog`).then((r) => setState({ loading: false, items: Array.isArray(r.data) ? r.data : [] }))
+    axios.get(`${API}/blog`).then((r) => setState({ loading: false, items: withFileArticles(Array.isArray(r.data) ? r.data : []) }))
       .catch(() => setState((s) => ({ ...s, loading: false })));
   }, []);
   const { loading, items } = state;

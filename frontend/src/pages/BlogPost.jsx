@@ -7,6 +7,7 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 import { API } from "../lib/api";
 import { serverData } from "../lib/serverData";
 import { photoUrl } from "../lib/portfolio";
+import { fileArticle, withFileArticles } from "../lib/articles";
 import { useSeo, BUSINESS_REF, SITE_URL } from "../lib/seo";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
@@ -29,7 +30,8 @@ const Related = ({ id }) => {
   const [items, setItems] = useState([]);
   useEffect(() => {
     let live = true;
-    axios.get(`${API}/blog`).then((r) => live && setItems((Array.isArray(r.data) ? r.data : []).filter((x) => x.id !== id).slice(0, 2))).catch(() => {});
+    setItems(withFileArticles().filter((x) => x.id !== id).slice(0, 2));
+    axios.get(`${API}/blog`).then((r) => live && setItems(withFileArticles(Array.isArray(r.data) ? r.data : []).filter((x) => x.id !== id).slice(0, 2))).catch(() => {});
     return () => { live = false; };
   }, [id]);
   if (!items.length) return null;
@@ -85,7 +87,7 @@ const Article = ({ p }) => (
           </dl>
         </section>
       )}
-      <ShareButtons p={p} kind="blog" />
+      <ShareButtons p={p} kind="blog" direct={Boolean(fileArticle(p.id))} />
       <p className="mt-8 text-sm text-[#5F6368]">General information only. Rules, rebates and costs differ between states and change over time, so check what applies to your home.</p>
     </div>
   </article>
@@ -93,11 +95,14 @@ const Article = ({ p }) => (
 
 export default function BlogPostPage() {
   const { id } = useParams();
-  const [state, setState] = useState(() => { const p = serverData(`/api/blog/${id}`) ?? null; return { loading: !p, p }; });
+  const [state, setState] = useState(() => { const p = fileArticle(id) ?? serverData(`/api/blog/${id}`) ?? null; return { loading: !p, p }; });
   useEffect(() => {
     let live = true;
     window.scrollTo(0, 0);
     window.__lenis?.scrollTo(0, { immediate: true });
+    // Articles kept in GitHub (lib/articles.js) are already in the page, so the backend is not asked for them.
+    const file = fileArticle(id);
+    if (file) { setState({ loading: false, p: file }); return () => { live = false; }; }
     const ready = serverData(`/api/blog/${id}`) ?? null;
     setState({ loading: !ready, p: ready });
     axios.get(`${API}/blog/${id}`).then((r) => {
