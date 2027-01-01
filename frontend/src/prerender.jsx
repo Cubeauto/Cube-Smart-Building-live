@@ -19,6 +19,7 @@ import { HOMES } from "@/lib/content";
 import { SERVICES } from "@/lib/services";
 import { GUIDES, CITIES } from "@/lib/guides";
 import { SMART_CITIES } from "@/lib/smartCities";
+import { ARTICLES } from "@/lib/articles";
 import { takeSeo } from "@/lib/seo";
 import { setServerData } from "@/lib/serverData";
 
@@ -31,6 +32,7 @@ export const PATHS = [
   ...SMART_CITIES.map((c) => `/smart-home/${c.id}`),
   ...HOMES.map((h) => `/homes/${h.id}`),
   ...[...GUIDES, ...CITIES].map((g) => `/guides/${g.id}`),
+  ...ARTICLES.map((a) => `/blog/${a.id}`),
 ];
 
 // data holds backend replies by address, such as { "/api/blog": [...] }.

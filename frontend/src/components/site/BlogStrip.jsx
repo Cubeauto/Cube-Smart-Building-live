@@ -4,13 +4,14 @@ import axios from "axios";
 import { ArrowRight } from "lucide-react";
 import { API } from "../../lib/api";
 import { PostCard } from "../../pages/Blog";
+import { withFileArticles } from "../../lib/articles";
 import { Eyebrow } from "./Reveal";
 
-// Latest three published articles. Hidden until at least one article is live.
+// Latest three published articles, from the backend and from lib/articles.js. Hidden until at least one article is live.
 export const BlogStrip = () => {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState(() => withFileArticles().slice(0, 3));
   useEffect(() => {
-    axios.get(`${API}/blog`).then((r) => setItems(Array.isArray(r.data) ? r.data.slice(0, 3) : [])).catch(() => setItems([]));
+    axios.get(`${API}/blog`).then((r) => setItems(withFileArticles(Array.isArray(r.data) ? r.data : []).slice(0, 3))).catch(() => {});
   }, []);
   if (!items.length) return null;
   return (
